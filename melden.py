@@ -87,6 +87,39 @@ def chancen():
                 continue
             out.append(dict(id=iid, name=s.get("n") or iid, p=p, kauf_bis=kauf_bis, ziel=ziel, n=menge, gewinn=gewinn,
                             rabatt=int((1 - p / ref) * 100), erh=erh, dip=dip))
+    # Zyklus-Käufe (Alex 29.11. 20:25: „wann kommen endlich mal Zyklus-Käufe“): liegt die aktuelle Stunde (deutsche Zeit) im
+    # Kauffenster eines Wächter-Zyklus und der Preis ist bis „kaufBis“, zählt das auch als Chance. Verkauf im Verkaufsfenster.
+    try:
+        W = json.load(open(os.path.join(ORDNER, "waechter.json"), encoding="utf-8"))
+        h = (time.gmtime().tm_hour + 1) % 24  # Europe/Berlin Winterzeit
+        akt = {}
+        with open(os.path.join(ORDNER, "aktuell.csv"), encoding="utf-8") as f:
+            for z in csv.DictReader(f):
+                akt[z["item_id"]] = z
+        schon = {x["id"] for x in out}
+        for zy in W.get("zyklen") or []:
+            iid = str(zy["id"]); kh = zy.get("kh") or [0, 0]
+            if iid in schon or not (kh[0] <= h < kh[1]) or (zy.get("quote") or 0) < 70:
+                continue
+            z = akt.get(iid)
+            if not z:
+                continue
+            try:
+                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)
+            except ValueError:
+                continue
+            if p > zy["kaufBis"] or p < 100:
+                continue
+            menge = max(1, min(int(zy.get("menge") or 1), da or 1))
+            gewinn = int((zy["verkauf"] * 0.95 - p) * menge)
+            if gewinn < P["minGewinn"]:
+                continue
+            s_ = stamm.get(iid) or {}
+            out.append(dict(id=iid, name=(s_.get("n") if isinstance(s_, dict) else None) or iid, p=p, kauf_bis=zy["kaufBis"], ziel=zy["verkauf"],
+                            n=menge, gewinn=gewinn, rabatt=0, erh=zy.get("treffer"), dip=zy.get("tage"), zyklus=True,
+                            vh=zy.get("vh")))
+    except Exception as e:
+        print("melden: Zyklen nicht lesbar", e)
     out.sort(key=lambda x: -x["gewinn"])
     return out
 
@@ -115,7 +148,8 @@ def main():
         print(f"  {x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} (jetzt {geld(x['p'])}), Ziel {geld(x['ziel'])}, +{geld(x['gewinn'])}")
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic and knaller and neu and jetzt - letzte >= PAUSE:
-        zeilen = [f"{'★ ' if x in neu else ''}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])} (+{geld(x['gewinn'])})" for x in liste[:8]]
+        zeilen = [f"{'★ ' if x in neu else ''}{'Zyklus · ' if x.get('zyklus') else ''}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])}"
+                  f"{(' (Verkauf ' + str(x['vh'][0]) + '–' + str(x['vh'][1]) + ' Uhr)') if x.get('vh') else ''} (+{geld(x['gewinn'])})" for x in liste[:8]]
         if len(liste) > 8:
             zeilen.append(f"… und {len(liste) - 8} weitere")
         try:

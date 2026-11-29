@@ -6,7 +6,7 @@ Stündliche Auktionshaus-Daten für **WoW: Forever (EU)**. Sie werden über die 
 
 ## Einrichtung
 - Repo-Secrets: `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET` (develop.battle.net).
-- `konfig.json`: Region, Namespace (`dynamic-forever-eu`), Ruleset (`auto` = PvP) und Häuser. Eingestellt ist **Haus 113** (Horde). Am 15.11.2026 per Abgleich mit TSM bestimmt: Auktionszahl API/TSM 1,01, Preisabweichung im Median 2 %; die Horde-Häuser 114, 120 und 124 passen nicht.
+- `konfig.json`: Region, Namespace (`dynamic-forever-eu`), Ruleset (`auto` = PvP) und Häuser. Eingestellt sind **Haus 113** (Horde, unser AH), seit 29.11.2026 zusätzlich **116** (Schwarzwasser/neutral) und **110** (Allianz) desselben PvP-Regelsatzes – für Handelsrouten und Preisvergleich. Das Addon nutzt weiter nur daten/113. Am 15.11.2026 per Abgleich mit TSM bestimmt: Auktionszahl API/TSM 1,01, Preisabweichung im Median 2 %; die Horde-Häuser 114, 120 und 124 passen nicht.
 - Manuell starten: Actions → „Auktionshaus sammeln“ → *Run workflow*.
 
 ## API (inoffiziell, Stand Nov. 2026)
@@ -18,6 +18,7 @@ Stündliche Auktionshaus-Daten für **WoW: Forever (EU)**. Sie werden über die 
 | Datei | Inhalt |
 |---|---|
 | `daten/haeuser.json` | Rulesets, alle Häuser und das gewählte Haus mit Auktionszahl. Hinweis: Laut Blizzard-Forum liefert jedes Ruleset dieselben Häuser, das Ruleset filtert also nicht. |
+| `daten/haeuser.json` → `haeuser[].item_felder` | (ab 29.11.2026) welche Felder die API je Auktion/Item liefert, mit Häufigkeit und bis zu 10 Beispielen mit Zusatzfeldern – Grundlage für Ausrüstung (Engine B) |
 | `daten/status.json` | letzter Lauf je Haus (Zeit, Auktionen, Stück, geschätzte Verkäufe der Stunde) |
 | `daten/<haus>/aktuell.csv` | neueste Stunde |
 | `daten/<haus>/<JJJJ-MM-TT>.csv` | alle Stunden eines Tages (UTC), angehängt |
@@ -39,6 +40,9 @@ Die Rohdaten (kompakte Auktionsliste je Stunde) liegen nicht im Git. Sie werden 
 | `teilverkauf` | Rohstoffe: Menge einer weiterhin vorhandenen Auktion gesunken |
 | `verkauf_schaetzung` | `weg_lang + teilverkauf` (vorsichtig: `weg_mittel` enthält auch abgelaufene 2-Std-Auktionen; zurückgezogene Auktionen ohne Neueinstellung gleicher Stückzahl sind weiter enthalten) |
 | `verkauf_preis_median` / `verkauf_preis_min` / `verkauf_umsatz` | Stückpreis (mengengewichteter Median / Minimum) und Umsatz der geschätzten Verkäufe dieser Stunde (Preis aus der Vorstunde; ab 17.11.2026) |
+| `gebot_min` | (ab 29.11.2026) niedrigstes Gebot je Stück aller Auktionen mit Gebot |
+| `gebot_kurz_stueck` / `gebot_kurz_min` | (ab 29.11.2026) Stück und niedrigstes Gebot je Stück reiner Gebots-Auktionen (ohne Sofortkauf), die bald enden (Restzeit SHORT/MEDIUM) – für Gebots-Snipes |
+| `varianten` | (ab 29.11.2026) Anzahl verschiedener Item-Varianten (Zusatzfelder wie Zufallswerte) unter dieser Item-ID – > 0 heißt: Preise mischen z. B. „des Adlers“/„des Affen“ |
 | `zurueckgezogen` | Rohstoffe: verschwundene LONG-Auktionen, die teurer waren als ein Angebot, das stehen blieb → zurückgezogen, nicht verkauft (Käufer bekommen immer zuerst die billigsten Stücke). Zählt nicht mehr in `weg_lang`/`verkauf_schaetzung` (ab 17.11.2026) |
 | `neu_stueck` | seit der Vorstunde neu eingestellte Stück (einschließlich umgestellter) |
 | `umgestellt` | Stück, die zurückgezogen und neu eingestellt wurden: Eine verschwundene Auktion wird einer neuen Auktion desselben Items mit gleicher Stückzahl zugeordnet. Diese Stück zählen nicht als Verkauf |

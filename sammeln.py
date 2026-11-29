@@ -42,6 +42,8 @@ SPALTEN = [
     "weg_lang", "weg_mittel", "weg_kurz", "teilverkauf", "verkauf_schaetzung", "neu_stueck",
     "umgestellt", "verkauf_preis_median", "verkauf_preis_min", "verkauf_umsatz",
     "zurueckgezogen",
+    # ab 29.11.2026: Gebote (Gebots-Snipes) und Varianten (Ausrüstung mit Zufallswerten)
+    "gebot_min", "gebot_kurz_stueck", "gebot_kurz_min", "varianten",
 ]
 GESPEICHERT_TIME_LEFT = {"SHORT": "S", "MEDIUM": "M", "LONG": "L", "VERY_LONG": "V"}
 
@@ -145,10 +147,13 @@ def haeuser_waehlen(api, ruleset):
 # ---------------------------------------------------------------- Abruf
 
 def auktionen_holen(api, ruleset, haus_id):
-    """Liefert (liste, last_modified, rohstoff_items). Eintrag: (id, item, menge, stueckpreis|None, time_left)."""
+    """Liefert (liste, last_modified, rohstoff_items, item_felder).
+    Eintrag: (id, item, menge, stueckpreis|None, time_left, gebot_je_stueck|None, variante).
+    variante = Zusatzfelder des Items (alles außer "id", z. B. Zufallswerte) als kurzer Text, sonst ""."""
     daten, kopf = api.get(f"/data/wow/ruleset/{ruleset}/auctions/{haus_id}")
     lm = kopf.get("Last-Modified") or kopf.get("last-modified") or ""
     liste = []
+    felder = {"anzahl": 0, "item": {}, "auktion": {}, "beispiele": []}
     for a in daten.get("auctions") or []:
         menge = int(a.get("quantity") or 1)
         if a.get("unit_price") is not None:
@@ -157,7 +162,19 @@ def auktionen_holen(api, ruleset, haus_id):
             preis = int(a["buyout"]) // max(menge, 1)
         else:
             preis = None  # nur Gebot
-        liste.append((a["id"], a["item"]["id"], menge, preis, a.get("time_left", "")))
+        gebot = int(a["bid"]) // max(menge, 1) if a.get("bid") else None
+        it = a.get("item") or {}
+        extra = {k: v for k, v in it.items() if k != "id"}
+        variante = json.dumps(extra, sort_keys=True, separators=(",", ":")) if extra else ""
+        # Bestandsaufnahme: welche Felder liefert die API (für Ausrüstung/Engine B)?
+        felder["anzahl"] += 1
+        for k in it:
+            felder["item"][k] = felder["item"].get(k, 0) + 1
+        for k in a:
+            felder["auktion"][k] = felder["auktion"].get(k, 0) + 1
+        if extra and len(felder["beispiele"]) < 10:
+            felder["beispiele"].append(a)
+        liste.append((a["id"], it["id"], menge, preis, a.get("time_left", ""), gebot, variante))
     com = daten.get("commodities")
     if isinstance(com, list):
         com_liste = com
@@ -170,8 +187,8 @@ def auktionen_holen(api, ruleset, haus_id):
     for a in com_liste:
         rohstoffe.add(a["item"]["id"])
         liste.append((a["id"], a["item"]["id"], int(a.get("quantity") or 1),
-                      int(a["unit_price"]), a.get("time_left", "")))
-    return liste, lm, rohstoffe
+                      int(a["unit_price"]), a.get("time_left", ""), None, ""))
+    return liste, lm, rohstoffe, felder
 
 
 # ---------------------------------------------------------------- Auswertung
@@ -191,14 +208,26 @@ def gewichtetes_perzentil(paare, p):
 def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
     """vorher: {auktion_id: (item, menge, time_left[, stueckpreis])} der Vorstunde."""
     items = {}
-    for aid, item, menge, preis, _ in liste:
-        e = items.setdefault(item, {"stueck": 0, "auktionen": 0, "ohne": 0, "preise": []})
+    for a in liste:
+        aid, item, menge, preis, tl = a[:5]
+        gebot = a[5] if len(a) > 5 else None
+        variante = a[6] if len(a) > 6 else ""
+        e = items.setdefault(item, {"stueck": 0, "auktionen": 0, "ohne": 0, "preise": [],
+                                    "gebot_min": None, "gk_stueck": 0, "gk_min": None, "var": set()})
         e["stueck"] += menge
         e["auktionen"] += 1
+        e["var"].add(variante)
         if preis is None:
             e["ohne"] += menge
         else:
             e["preise"].append((preis, menge))
+        if gebot is not None:
+            if e["gebot_min"] is None or gebot < e["gebot_min"]:
+                e["gebot_min"] = gebot
+            if preis is None and tl in ("SHORT", "MEDIUM"):  # reine Gebots-Auktion, endet bald
+                e["gk_stueck"] += menge
+                if e["gk_min"] is None or gebot < e["gk_min"]:
+                    e["gk_min"] = gebot
 
     # Verkaufsschätzung aus dem Vergleich mit der Vorstunde
     # Zurückgezogen + neu eingestellt (Unterbieten) darf nicht als Verkauf zählen:
@@ -239,7 +268,8 @@ def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
                 w["T"] += menge - akt[2]
                 if vpreis is not None:
                     verkpreise.setdefault(item, []).append([vpreis, menge - akt[2]])
-        for aid, item, menge, _, _ in liste:
+        for a in liste:
+            aid, item, menge = a[:3]
             if aid not in vorher:
                 neu[item] = neu.get(item, 0) + menge
                 k = verschwunden.get(item, {}).get(menge)
@@ -262,7 +292,8 @@ def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
     mit_preis = vorher is not None and any(len(v) > 3 for v in vorher.values())
     zeilen = []
     for item in sorted(set(items) | set(weg)):
-        e = items.get(item, {"stueck": 0, "auktionen": 0, "ohne": 0, "preise": []})
+        e = items.get(item, {"stueck": 0, "auktionen": 0, "ohne": 0, "preise": [],
+                             "gebot_min": None, "gk_stueck": 0, "gk_min": None, "var": set()})
         p = sorted(e["preise"])
         w = weg.get(item, {"L": 0, "M": 0, "S": 0, "T": 0, "U": 0, "Z": 0})
         # MEDIUM (30 Min–2 Std) enthält auch Ablauf von 2-Std-Auktionen -> nicht mitzählen
@@ -284,7 +315,10 @@ def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
                        w["L"] if hat_vergleich else "", w["M"] if hat_vergleich else "",
                        w["S"] if hat_vergleich else "", w["T"] if hat_vergleich else "",
                        schaetz, neu.get(item, 0) if hat_vergleich else "",
-                       w["U"] if hat_vergleich else "", *vk, w.get("Z", 0) if (hat_vergleich and mit_preis) else ""])
+                       w["U"] if hat_vergleich else "", *vk, w.get("Z", 0) if (hat_vergleich and mit_preis) else "",
+                       e["gebot_min"] if e["gebot_min"] is not None else "", e["gk_stueck"],
+                       e["gk_min"] if e["gk_min"] is not None else "",
+                       len(e["var"] - {""}) if e["var"] else 0])
     return zeilen
 
 
@@ -303,7 +337,9 @@ def zustand_laden(haus_id):
 def zustand_speichern(haus_id, liste, zeit, lm):
     os.makedirs(ZUSTAND, exist_ok=True)
     z = {"zeit": zeit, "last_modified": lm,
-         "auktionen": {str(a[0]): [a[1], a[2], GESPEICHERT_TIME_LEFT.get(a[4], "?"), a[3]] for a in liste}}
+         "auktionen": {str(a[0]): [a[1], a[2], GESPEICHERT_TIME_LEFT.get(a[4], "?"), a[3]]
+                       + ([a[5], a[6]] if len(a) > 6 and (a[5] is not None or a[6]) else [])
+                       for a in liste}}
     with gzip.open(os.path.join(ZUSTAND, f"{haus_id}.json.gz"), "wt", encoding="utf-8") as f:
         json.dump(z, f, separators=(",", ":"))
 
@@ -364,7 +400,7 @@ def main():
     for h in gewaehlt:
         hid = h["id"]
         try:
-            liste, lm, rohstoffe = auktionen_holen(api, ruleset, hid)
+            liste, lm, rohstoffe, felder = auktionen_holen(api, ruleset, hid)
         except Exception as e:  # ein Haus darf die anderen nicht blockieren
             fehler += 1
             log(f"Haus {hid}: FEHLER {e}")
@@ -394,7 +430,8 @@ def main():
         status["haeuser"][str(hid)] = {"name": h["name"], "zeit": zeit, "last_modified": lm,
                                       "auktionen": len(liste), "stueck": stueck,
                                       "items": len(zeilen), "verkauf_schaetzung": verkauft if not luecke else None}
-        uebersicht["haeuser"].append({**h, "auktionen": len(liste), "items": len(zeilen), "stueck": stueck})
+        uebersicht["haeuser"].append({**h, "auktionen": len(liste), "items": len(zeilen), "stueck": stueck,
+                                      "item_felder": felder})
         log(f"Haus {hid} ({h['name']}): {len(liste)} Auktionen, {len(zeilen)} Items, "
             f"Verkauf geschätzt {verkauft if not luecke else '– (erste Stunde/Lücke)'}")
 

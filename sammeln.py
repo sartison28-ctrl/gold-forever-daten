@@ -373,7 +373,7 @@ def csv_schreiben(haus_id, zeilen, tag):
         w.writerows(zeilen)
 
 
-VAR_SPALTEN = ["zeit_utc", "item_id", "variante", "stueck", "auktionen", "min", "median",
+VAR_SPALTEN = ["zeit_utc", "item_id", "variante", "stueck", "auktionen", "min", "zweit", "median",
                "stufe_min", "stufe_max", "weg_lang", "verkauf_preis_min"]
 
 
@@ -402,7 +402,9 @@ def varianten_zeilen(liste, vorher, zeit, luecke, stufen):
     zeilen = []
     for (item, var), g in sorted(grp.items()):
         p = sorted(g["p"])
+        einzel = sorted(pr for pr, m in p for _ in range(min(m, 2)))  # zweitbilligstes Stück (Ausreißer-Suche)
         zeilen.append([zeit, item, var, g["st"], g["n"], p[0][0] if p else "",
+                       einzel[1] if len(einzel) > 1 else "",
                        gewichtetes_perzentil(p, .5) if p else "",
                        min(g["lv"]) if g["lv"] else "", max(g["lv"]) if g["lv"] else "",
                        g["weg"] if (vorher is not None and not luecke) else "",

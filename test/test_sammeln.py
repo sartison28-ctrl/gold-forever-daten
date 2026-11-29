@@ -112,5 +112,5 @@ hf = json.load(open(os.path.join(s.DATEN, "haeuser.json")))["haeuser"][0]["item_
 assert hf["item"].get("bonus_lists") == 2 and hf["auktion"].get("bid") == 2 and len(hf["beispiele"]) == 2, hf
 print("OK Gebote/Varianten")
 vz = list(csv.DictReader(open(os.path.join(s.DATEN, "111", "varianten", "aktuell.csv"))))
-assert len(vz) == 1 and vz[0]["variante"] == "b7" and vz[0]["min"] == "900" and vz[0]["stufe_min"] == "52", vz
+assert len(vz) == 1 and vz[0]["variante"] == "b7" and vz[0]["min"] == "900" and vz[0]["zweit"] == "" and vz[0]["stufe_min"] == "52", vz
 print("OK Varianten-Datei")

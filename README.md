@@ -19,7 +19,7 @@ Stündliche Auktionshaus-Daten für **WoW: Forever (EU)**. Sie werden über die 
 |---|---|
 | `daten/haeuser.json` | Rulesets, alle Häuser und das gewählte Haus mit Auktionszahl. Hinweis: Laut Blizzard-Forum liefert jedes Ruleset dieselben Häuser, das Ruleset filtert also nicht. |
 | `daten/haeuser.json` → `haeuser[].item_felder` | (ab 29.11.2026) welche Felder die API je Auktion/Item liefert, mit Häufigkeit und bis zu 10 Beispielen mit Zusatzfeldern – Grundlage für Ausrüstung (Engine B) |
-| `daten/<haus>/varianten/aktuell.csv`, `…/varianten/<JJJJ-MM-TT>.csv` | (ab 29.11.2026) Ausrüstung je Item-ID + Zufallswerte: Stück, Auktionen, min, Median, Fundstufe min/max (modifiers Typ 28), wohl verkauft (LONG verschwunden) mit günstigstem Preis. Tagesdatei nur für Haus 113 (konfig `varianten_tag`) |
+| `daten/<haus>/varianten/aktuell.csv`, `…/varianten/<JJJJ-MM-TT>.csv` | (ab 29.11.2026) Ausrüstung je Item-ID + Zufallswerte: Stück, Auktionen, min, zweitbilligstes Stück (für Einzel-Ausreißer), Median, Fundstufe min/max (modifiers Typ 28), wohl verkauft (LONG verschwunden) mit günstigstem Preis. Tagesdatei nur für Haus 113 (konfig `varianten_tag`) |
 | `daten/status.json` | letzter Lauf je Haus (Zeit, Auktionen, Stück, geschätzte Verkäufe der Stunde) |
 | `daten/<haus>/aktuell.csv` | neueste Stunde |
 | `daten/<haus>/<JJJJ-MM-TT>.csv` | alle Stunden eines Tages (UTC), angehängt |

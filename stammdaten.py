@@ -1,7 +1,9 @@
 """Stammdaten je Item (Name, Warenklasse, Unterklasse) aus der Blizzard-API – für Namen ohne „Item 12345“ und für
 Markt-Segmente (Kräuter, Tränke, Leder …) im Wächter. Läuft stündlich im Workflow, holt je Lauf höchstens MAX neue Items
 (meistgehandelte zuerst) und merkt sich, was es nicht gibt. Fehler brechen nie den Workflow ab.
-Ergebnis: daten/<haus>/basis/stamm.json = {id: {"n": Name, "k": Klasse, "u": Unterklasse, "kid": .., "uid": ..}}
+Ergebnis: daten/<haus>/basis/stamm.json = {id: {"n": Name, "k": Klasse, "u": Unterklasse, "kid": .., "uid": ..,
+  "vk"/"hk": Händlerpreise, "q": Qualität (P/C/U/R/E = grau/weiß/grün/blau/episch), "il": Gegenstandsstufe,
+  "rl": Mindeststufe, "slot": Platz, "bind": Bindung}}
 """
 import glob
 import json
@@ -29,8 +31,8 @@ def main():
         kpf = os.path.join(ordner, "kennzahlen.json")
         kenn = json.load(open(kpf, encoding="utf-8")).get("items", {}) if os.path.exists(kpf) else {}
         reihe = sorted(kenn, key=lambda k: -(kenn[k].get("vt") or 0))
-        # neue Items zuerst, dann ältere Einträge ohne Händlerpreis (Feld „vk“ kam später dazu)
-        offen = ([i for i in reihe if i not in stamm and i not in fehlt] + [i for i in reihe if i in stamm and "vk" not in stamm[i]])[:MAX]
+        # neue Items zuerst, dann ältere Einträge ohne Qualität (Felder „q“/„il“… kamen am 29.11.2026 für Ausrüstung dazu)
+        offen = ([i for i in reihe if i not in stamm and i not in fehlt] + [i for i in reihe if i in stamm and "q" not in stamm[i]])[:MAX]
         if not offen:
             continue
         ns = meta.get("ns")
@@ -62,7 +64,12 @@ def main():
                         "k": S.name_text((d.get("item_class") or {}).get("name")), "kid": (d.get("item_class") or {}).get("id"),
                         "u": S.name_text((d.get("item_subclass") or {}).get("name")), "uid": (d.get("item_subclass") or {}).get("id"),
                         # Händlerpreise: was der Händler zahlt (vk) / verlangt (hk) – sichere Untergrenze bzw. Händlerware
-                        "vk": d.get("sell_price"), "hk": d.get("purchase_price")}
+                        "vk": d.get("sell_price"), "hk": d.get("purchase_price"),
+                        # Ausrüstung (Engine B, ab 29.11.2026): Qualität, Gegenstandsstufe, Mindeststufe, Platz, Bindung
+                        "q": ((d.get("quality") or {}).get("type") or "")[:1],
+                        "il": d.get("level"), "rl": d.get("required_level"),
+                        "slot": (d.get("inventory_type") or {}).get("type"),
+                        "bind": ((d.get("preview_item") or {}).get("binding") or {}).get("type")}
             neu += 1
         meta["fehlt"] = sorted(fehlt)
         stamm["_meta"] = meta

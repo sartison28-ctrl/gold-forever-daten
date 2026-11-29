@@ -415,7 +415,7 @@ def signale_pruefen(ordner, reihen, jetzt, blick, zus, idx):
 # Ergebnis = Fahrplan „kaufen 21–24 Uhr, verkaufen 6–9 Uhr“ inkl. Trefferquote und Gold pro Tag. Weil Auktionen 24 Std. laufen,
 # lässt sich so ein Zyklus auch offline nutzen: abends kaufen, sofort zum Zielpreis einstellen.
 ZYK_MIN_TAGE = 7
-ZYK_QUOTE = 0.6
+ZYK_QUOTE = 0.4       # 29.11.: ehrliche Quote (Preis <= kaufBis UND Verkauf >= Ziel), Prüfstand Variante G
 ZYK_RENDITE = 0.10
 ZYK_MIN_GOLD = 5000      # 50s pro Tag (erwartet)
 
@@ -434,26 +434,27 @@ def zyklen(reihen, jetzt, kenn):
         verk = [(x[0], x[4]) for x in pk if x[4] > 0 and x[5] > 0]
         if len(verk) < 10:
             continue
-        bloecke = defaultdict(dict)   # block -> tag -> (kaufpreis, zeit)
+        # 29.11. 22:15 (Prüfstand zyk3, 7 Testtage): Tagespreis = MEDIAN der stündlichen Mindestpreise im Block (vorher das
+        # einzelne Tagestief = 1–2 Stück, im AH nie zu bekommen -> 0 von 40 Zyklen kaufbar). kaufBis = Median dieser Tagespreise,
+        # Quote ehrlich = Tage mit Tagespreis <= kaufBis UND danach echtem Verkauf >= Ziel. Ergebnis: Treffer je Fenster-Scan
+        # 9 % -> 19 %, Erwartung bei 1 Scan pro Fenster 3,1g -> 6,1g/Tag.
+        bloecke = defaultdict(lambda: defaultdict(list))   # block -> tag -> [(min, zeit)]
         for x in pk:
             lok = dt.datetime.fromtimestamp(x[0], dt.timezone.utc).astimezone(BERLIN)
-            bl = lok.hour // 3
-            tag = lok.strftime("%Y-%m-%d")
-            alt = bloecke[bl].get(tag)
-            if not alt or x[1] < alt[0]:
-                bloecke[bl][tag] = (x[1], x[0])
+            bloecke[lok.hour // 3][lok.strftime("%Y-%m-%d")].append((x[1], x[0]))
         menge = max(1, int(vt * 0.05))
         bester = None
+        vp7 = k.get("vp")
         for bl, tage in bloecke.items():
             erg = []
-            for tag, (p, t) in tage.items():
+            for tag, std in tage.items():
+                t = min(u for (_p, u) in std)
                 if t > jetzt - 24 * 3600:
                     continue            # Zukunft noch nicht bekannt
+                p = median([pp for (pp, _u) in std])
                 spaeter = [(u, v) for (u, v) in verk if t + 2 * 3600 <= u <= t + 24 * 3600]
                 if not spaeter:
                     continue
-                # 28.11. (Goldene Perle: „verkaufen für ~2g 26c“ bei üblich 1g 37c): nicht der eine teuerste Verkauf,
-                # sondern der Median im besten 3-Std.-Block – ein Preis, der eine Weile hält und sich wirklich verkauft
                 bl3 = defaultdict(list)
                 for (uu, vv) in spaeter:
                     bl3[_std(uu) // 3].append((uu, vv))
@@ -463,23 +464,22 @@ def zyklen(reihen, jetzt, kenn):
                 erg.append((v * 0.95 / p - 1, p, v, _std(u)))
             if len(erg) < ZYK_MIN_TAGE:
                 continue
-            treffer = [e for e in erg if e[0] >= ZYK_RENDITE]
-            quote = len(treffer) / len(erg)
-            rend = median([e[0] for e in erg])
-            if quote < ZYK_QUOTE or rend < ZYK_RENDITE * 0.8:
-                continue
             kauf = int(median([e[1] for e in erg]))
-            vk = int(median([e[2] for e in treffer] or [e[2] for e in erg]))
+            vk = int(median([e[2] for e in erg]))
             # Robuste Preise (28.11.): Verkaufspreis nie über 115 % vom echten 7-Tage-Verkaufspreis (kennzahlen vp)
-            vp7 = k.get("vp")
             if vp7 and vk > vp7 * 1.15:
                 vk = int(vp7 * 1.15)
+            treffer = [e for e in erg if e[1] <= kauf and e[2] >= vk]
+            quote = len(treffer) / len(erg)
+            rend = median([e[0] for e in erg])
+            if quote < ZYK_QUOTE:
+                continue
             vstd = defaultdict(int)
             for e in treffer:
                 vstd[e[3] // 3] += 1
             vb = max(vstd, key=vstd.get) if vstd else None
             gold = int((vk * 0.95 - kauf) * menge * quote)
-            if gold < ZYK_MIN_GOLD or vk * 0.95 < kauf * (1 + ZYK_RENDITE * 0.8):
+            if gold < ZYK_MIN_GOLD or vk * 0.95 < kauf * (1 + ZYK_RENDITE):
                 continue
             z = {"id": iid, "kh": [bl * 3, bl * 3 + 3], "vh": [vb * 3, vb * 3 + 3] if vb is not None else None,
                  "tage": len(erg), "treffer": len(treffer), "quote": round(quote * 100), "rendite": round(rend * 100),

@@ -11,9 +11,10 @@ regel = {
   verkauf = { ladenStd = 12, ladenEinst = 3, frist = 24, verlustMax = 10 }, -- 2.84: Ladenhueter-Regel (Analyse Verkaufen 27.11., OK Alex) -- 2.81: Grenzen vom aktuellen Niveau, kleiner Einstieg bei Trend
   trend = { m0 = 120, tr3 = 10 }, -- 2.80: Trend-Item automatisch (24 Std. >= 120 % vom 7-Tage-Median und 3-Tage-Trend >= +10 %)
   sniper = { margeFels = 10, felsSpanne = 110, felsUmsatz = 5000, spanneFisch = 125 },
-  dip = { flut = 175 }, -- Wächter 29.11.: Labor-Empfehlung (150 -> 175)
+  dip = { flut = 200, tiefs = 2, erh = 70, minGewinn = 1000, fall = 4 }, -- 29.11. 20:52 Alex „volle Fahrt, viele Vorschläge“: Labor-Kombination (Prüfen 181 statt 96 Käufe, 67g statt 54g, Quote 92,8 %)
 },
 aenderungen = {
+  { t = 1795982044, k = "dip.*", alt = "flut 175 · tiefs 3 · erh 80 · minGewinn 2000 · fall 3", neu = "flut 200 · tiefs 2 · erh 70 · minGewinn 1000 · fall 4", erwartung = "Prüfen 181 statt 96 Käufe, +67g statt +54g, Quote 92,8 %, Verluste −5,1g statt −3,6g", beleg = "Labor 29.11. 20:55 (Kombination)", von = "LOGIK auf Wunsch Alex" },
   { t = 1795967370, k = "dip.flut", alt = 150, neu = 175, erwartung = "Lernen +10g 91s 56c, Prüfen +4g 57s 96c, Quote 92.2 %", beleg = "Labor 29.11.", von = "Wächter" },
 },
 -- 2.81: Bericht (Waechter/Analyse) – Addon zeigt ihn einmal im Chat, /gf bericht zeigt alles

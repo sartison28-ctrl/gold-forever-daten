@@ -19,6 +19,12 @@ LEIT = dict(rabatt=(8, 30), tiefs=(1, 6), erh=(50, 95), flut=(100, 300), fall=(2
             minUmsatz=(10, 200), anteil=(1, 10), max=(20, 400), trendRef=(-30, 0))
 KEINE_STAPELWARE = ("Rüstung", "Waffe", "Rezept", "Behälter", "Schlüssel", "Köcher")
 SPERRE = 12 * 3600
+# Alex 29.11. 14:53: „nur Knaller … ab paar Gold Gewinn … am besten, wenn mehrere Vorschläge kommen“.
+# Gemeldet wird nur, wenn alle Chancen der Stunde zusammen >= 3g bringen UND es mind. 2 sind (oder eine allein >= 2g),
+# mindestens eine davon neu ist und die letzte Meldung >= 3 Std. her ist. Labor 22.–27.11.: etwa 2–3 Meldungen am Tag.
+SUMME = int(float(os.environ.get("GF_MELDEN_GOLD", "3")) * 10000)
+EINZEL = int(float(os.environ.get("GF_MELDEN_EINZEL", "2")) * 10000)
+PAUSE = 3 * 3600
 
 
 def regel():
@@ -99,26 +105,29 @@ def main():
     pfad = os.path.join(ORDNER, "melden.json")
     stand = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else {}
     jetzt = int(time.time())
-    stand = {k: v for k, v in stand.items() if jetzt - v < 2 * 86400}
-    neu = [x for x in liste if jetzt - stand.get(x["id"], 0) >= SPERRE]
-    print(f"melden: {len(liste)} Chancen, davon neu {len(neu)}")
+    items = {k: v for k, v in (stand.get("items") or {}).items() if jetzt - v < 2 * 86400}
+    letzte = stand.get("letzte", 0)
+    neu = [x for x in liste if jetzt - items.get(x["id"], 0) >= SPERRE]
+    summe = sum(x["gewinn"] for x in liste)
+    knaller = summe >= SUMME and (len(liste) >= 2 or (liste and liste[0]["gewinn"] >= EINZEL))
+    print(f"melden: {len(liste)} Chancen, zusammen {geld(summe)}, neu {len(neu)}, Knaller {knaller}, letzte Meldung vor {(jetzt - letzte) // 60} Min.")
     for x in liste:
         print(f"  {x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} (jetzt {geld(x['p'])}), Ziel {geld(x['ziel'])}, +{geld(x['gewinn'])}")
     topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if neu and topic:
-        zeilen = [f"{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])} (+{geld(x['gewinn'])}, −{x['rabatt']} %)" for x in neu[:6]]
-        if len(neu) > 6:
-            zeilen.append(f"… und {len(neu) - 6} weitere")
-        summe = sum(x["gewinn"] for x in neu)
+    if topic and knaller and neu and jetzt - letzte >= PAUSE:
+        zeilen = [f"{'★ ' if x in neu else ''}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])} (+{geld(x['gewinn'])})" for x in liste[:8]]
+        if len(liste) > 8:
+            zeilen.append(f"… und {len(liste) - 8} weitere")
         try:
-            senden(topic, f"Gold Forever: {len(neu)} Kaufchance{'n' if len(neu) > 1 else ''} (+{geld(summe)})",
-                   "\n".join(zeilen) + "\nIm AH: Vollscan, dann Gold Forever › Kaufen.")
-            for x in neu:
-                stand[x["id"]] = jetzt
+            senden(topic, f"Gold Forever: {len(liste)} Kaufchancen, zusammen +{geld(summe)}",
+                   "\n".join(zeilen) + "\nSchätzung ohne Gold-Limit. Im AH: Vollscan, dann Gold Forever › Kaufen.")
+            for x in liste:
+                items[x["id"]] = jetzt
+            letzte = jetzt
         except Exception as e:
             print("melden: Senden ging nicht", e)
     with open(pfad, "w", encoding="utf-8") as f:
-        json.dump(stand, f, separators=(",", ":"))
+        json.dump({"letzte": letzte, "items": items}, f, separators=(",", ":"))
     return 0
 
 

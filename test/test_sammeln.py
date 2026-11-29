@@ -40,8 +40,8 @@ def auktionen():
         {"id": 1, "item": {"id": 13423}, "quantity": 20, "buyout": 2000, "time_left": "VERY_LONG"},
         {"id": 5, "item": {"id": 13423}, "quantity": 8, "buyout": 880, "time_left": "VERY_LONG"},
         {"id": 8, "item": {"id": 999}, "quantity": 5, "buyout": 450, "time_left": "VERY_LONG"},
-        {"id": 9, "item": {"id": 15000, "rand": 5}, "quantity": 1, "bid": 300, "time_left": "SHORT"},
-        {"id": 11, "item": {"id": 15000, "rand": 7}, "quantity": 1, "buyout": 900, "bid": 400, "time_left": "LONG"},
+        {"id": 9, "item": {"id": 15000, "bonus_lists": [5]}, "quantity": 1, "bid": 300, "time_left": "SHORT"},
+        {"id": 11, "item": {"id": 15000, "bonus_lists": [7], "modifiers": [{"type": 28, "value": 52}]}, "quantity": 1, "buyout": 900, "bid": 400, "time_left": "LONG"},
     ], [{"id": 10, "item": {"id": 2589}, "quantity": 150, "unit_price": 30, "time_left": "LONG"},
          {"id": 20, "item": {"id": 3000}, "quantity": 50, "unit_price": 100, "time_left": "LONG"},
          {"id": 22, "item": {"id": 3000}, "quantity": 20, "unit_price": 140, "time_left": "VERY_LONG"},
@@ -109,5 +109,8 @@ assert g["gebot_min"] == "300" and g["gebot_kurz_stueck"] == "1" and g["gebot_ku
 assert g["varianten"] == "2" and g["min"] == "900" and g["stueck_ohne_sofortkauf"] == "1", g
 assert r["13423"]["varianten"] == "0" and r["13423"]["gebot_min"] == "", r["13423"]
 hf = json.load(open(os.path.join(s.DATEN, "haeuser.json")))["haeuser"][0]["item_felder"]
-assert hf["item"].get("rand") == 2 and hf["auktion"].get("bid") == 2 and len(hf["beispiele"]) == 2, hf
+assert hf["item"].get("bonus_lists") == 2 and hf["auktion"].get("bid") == 2 and len(hf["beispiele"]) == 2, hf
 print("OK Gebote/Varianten")
+vz = list(csv.DictReader(open(os.path.join(s.DATEN, "111", "varianten", "aktuell.csv"))))
+assert len(vz) == 1 and vz[0]["variante"] == "b7" and vz[0]["min"] == "900" and vz[0]["stufe_min"] == "52", vz
+print("OK Varianten-Datei")

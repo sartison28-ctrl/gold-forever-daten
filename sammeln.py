@@ -149,11 +149,12 @@ def haeuser_waehlen(api, ruleset):
 def auktionen_holen(api, ruleset, haus_id):
     """Liefert (liste, last_modified, rohstoff_items, item_felder).
     Eintrag: (id, item, menge, stueckpreis|None, time_left, gebot_je_stueck|None, variante).
-    variante = Zusatzfelder des Items (alles außer "id", z. B. Zufallswerte) als kurzer Text, sonst ""."""
+    variante = Zufallswerte der Ausrüstung (bonus_lists, z. B. „des Adlers“) als Text „b12721“ bzw. „b1-b2“, sonst "".
+    (modifiers Typ 28 = Stufe beim Fund und context unterscheiden sich je Fund und zählen nicht als Variante.)"""
     daten, kopf = api.get(f"/data/wow/ruleset/{ruleset}/auctions/{haus_id}")
     lm = kopf.get("Last-Modified") or kopf.get("last-modified") or ""
     liste = []
-    felder = {"anzahl": 0, "item": {}, "auktion": {}, "beispiele": []}
+    felder = {"anzahl": 0, "item": {}, "auktion": {}, "beispiele": [], "stufen": {}}
     for a in daten.get("auctions") or []:
         menge = int(a.get("quantity") or 1)
         if a.get("unit_price") is not None:
@@ -165,13 +166,17 @@ def auktionen_holen(api, ruleset, haus_id):
         gebot = int(a["bid"]) // max(menge, 1) if a.get("bid") else None
         it = a.get("item") or {}
         extra = {k: v for k, v in it.items() if k != "id"}
-        variante = json.dumps(extra, sort_keys=True, separators=(",", ":")) if extra else ""
+        bl = it.get("bonus_lists") or []
+        variante = "-".join(f"b{b}" for b in sorted(bl)) if bl else ""
         # Bestandsaufnahme: welche Felder liefert die API (für Ausrüstung/Engine B)?
         felder["anzahl"] += 1
         for k in it:
             felder["item"][k] = felder["item"].get(k, 0) + 1
         for k in a:
             felder["auktion"][k] = felder["auktion"].get(k, 0) + 1
+        for m in it.get("modifiers") or []:
+            if m.get("type") == 28:
+                felder["stufen"][a["id"]] = m.get("value")
         if extra and len(felder["beispiele"]) < 10:
             felder["beispiele"].append(a)
         liste.append((a["id"], it["id"], menge, preis, a.get("time_left", ""), gebot, variante))
@@ -368,6 +373,60 @@ def csv_schreiben(haus_id, zeilen, tag):
         w.writerows(zeilen)
 
 
+VAR_SPALTEN = ["zeit_utc", "item_id", "variante", "stueck", "auktionen", "min", "median",
+               "stufe_min", "stufe_max", "weg_lang", "verkauf_preis_min"]
+
+
+def varianten_zeilen(liste, vorher, zeit, luecke, stufen):
+    """Ausrüstung je Item-ID + Zufallswerte (bonus_lists): Angebot, Preise, Fundstufen, wohl verkauft.
+    stufen: {auktion_id: stufe} (modifiers Typ 28). Nur Auktionen mit Variante."""
+    grp = {}
+    for a in liste:
+        if len(a) < 7 or not a[6] or a[3] is None:
+            continue
+        g = grp.setdefault((a[1], a[6]), {"st": 0, "n": 0, "p": [], "lv": [], "weg": 0, "wp": None})
+        g["st"] += a[2]
+        g["n"] += 1
+        g["p"].append((a[3], a[2]))
+        if a[0] in stufen:
+            g["lv"].append(stufen[a[0]])
+    if vorher is not None and not luecke:
+        jetzt = {a[0] for a in liste}
+        for aid, v in vorher.items():
+            if aid in jetzt or len(v) < 6 or not v[5] or v[2] not in ("L", "V"):
+                continue
+            g = grp.setdefault((v[0], v[5]), {"st": 0, "n": 0, "p": [], "lv": [], "weg": 0, "wp": None})
+            g["weg"] += v[1]
+            if v[3] is not None and (g["wp"] is None or v[3] < g["wp"]):
+                g["wp"] = v[3]
+    zeilen = []
+    for (item, var), g in sorted(grp.items()):
+        p = sorted(g["p"])
+        zeilen.append([zeit, item, var, g["st"], g["n"], p[0][0] if p else "",
+                       gewichtetes_perzentil(p, .5) if p else "",
+                       min(g["lv"]) if g["lv"] else "", max(g["lv"]) if g["lv"] else "",
+                       g["weg"] if (vorher is not None and not luecke) else "",
+                       g["wp"] if g["wp"] is not None else ""])
+    return zeilen
+
+
+def varianten_schreiben(haus_id, zeilen, tag, tagesdatei=True):
+    ordner = os.path.join(DATEN, str(haus_id), "varianten")
+    os.makedirs(ordner, exist_ok=True)
+    with open(os.path.join(ordner, "aktuell.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(VAR_SPALTEN)
+        w.writerows(zeilen)
+    if tagesdatei:
+        pfad = os.path.join(ordner, f"{tag}.csv")
+        neu = not os.path.exists(pfad)
+        with open(pfad, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if neu:
+                w.writerow(VAR_SPALTEN)
+            w.writerows(zeilen)
+
+
 def json_schreiben(pfad, obj):
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
     with open(pfad, "w", encoding="utf-8") as f:
@@ -424,14 +483,21 @@ def main():
                 log(f"Haus {hid}: Abstand zum Vorstand {abstand} – keine Verkaufsschätzung")
         zeilen = zusammenfassen(liste, vorher["auktionen"] if vorher else None, zeit, luecke, rohstoffe)
         csv_schreiben(hid, zeilen, tag)
+        try:  # Ausrüstung je Variante; Tagesdatei nur fürs eigene Haus (Speicherplatz)
+            vz = varianten_zeilen(liste, vorher["auktionen"] if vorher else None, zeit, luecke,
+                                  felder.get("stufen", {}))
+            varianten_schreiben(hid, vz, tag, tagesdatei=(hid in KONFIG.get("varianten_tag", [113])))
+        except Exception as e:
+            log(f"Haus {hid}: Varianten-Fehler {e}")
         zustand_speichern(hid, liste, zeit, lm)
         stueck = sum(a[2] for a in liste)
         verkauft = sum(z[14] for z in zeilen if z[14] != "")
         status["haeuser"][str(hid)] = {"name": h["name"], "zeit": zeit, "last_modified": lm,
                                       "auktionen": len(liste), "stueck": stueck,
                                       "items": len(zeilen), "verkauf_schaetzung": verkauft if not luecke else None}
+        felder_kurz = {k: v for k, v in felder.items() if k != "stufen"}
         uebersicht["haeuser"].append({**h, "auktionen": len(liste), "items": len(zeilen), "stueck": stueck,
-                                      "item_felder": felder})
+                                      "item_felder": felder_kurz})
         log(f"Haus {hid} ({h['name']}): {len(liste)} Auktionen, {len(zeilen)} Items, "
             f"Verkauf geschätzt {verkauft if not luecke else '– (erste Stunde/Lücke)'}")
 

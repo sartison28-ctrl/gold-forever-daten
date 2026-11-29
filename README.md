@@ -19,6 +19,7 @@ Stündliche Auktionshaus-Daten für **WoW: Forever (EU)**. Sie werden über die 
 |---|---|
 | `daten/haeuser.json` | Rulesets, alle Häuser und das gewählte Haus mit Auktionszahl. Hinweis: Laut Blizzard-Forum liefert jedes Ruleset dieselben Häuser, das Ruleset filtert also nicht. |
 | `daten/haeuser.json` → `haeuser[].item_felder` | (ab 29.11.2026) welche Felder die API je Auktion/Item liefert, mit Häufigkeit und bis zu 10 Beispielen mit Zusatzfeldern – Grundlage für Ausrüstung (Engine B) |
+| `daten/<haus>/varianten/aktuell.csv`, `…/varianten/<JJJJ-MM-TT>.csv` | (ab 29.11.2026) Ausrüstung je Item-ID + Zufallswerte: Stück, Auktionen, min, Median, Fundstufe min/max (modifiers Typ 28), wohl verkauft (LONG verschwunden) mit günstigstem Preis. Tagesdatei nur für Haus 113 (konfig `varianten_tag`) |
 | `daten/status.json` | letzter Lauf je Haus (Zeit, Auktionen, Stück, geschätzte Verkäufe der Stunde) |
 | `daten/<haus>/aktuell.csv` | neueste Stunde |
 | `daten/<haus>/<JJJJ-MM-TT>.csv` | alle Stunden eines Tages (UTC), angehängt |
@@ -42,7 +43,7 @@ Die Rohdaten (kompakte Auktionsliste je Stunde) liegen nicht im Git. Sie werden 
 | `verkauf_preis_median` / `verkauf_preis_min` / `verkauf_umsatz` | Stückpreis (mengengewichteter Median / Minimum) und Umsatz der geschätzten Verkäufe dieser Stunde (Preis aus der Vorstunde; ab 17.11.2026) |
 | `gebot_min` | (ab 29.11.2026) niedrigstes Gebot je Stück aller Auktionen mit Gebot |
 | `gebot_kurz_stueck` / `gebot_kurz_min` | (ab 29.11.2026) Stück und niedrigstes Gebot je Stück reiner Gebots-Auktionen (ohne Sofortkauf), die bald enden (Restzeit SHORT/MEDIUM) – für Gebots-Snipes |
-| `varianten` | (ab 29.11.2026) Anzahl verschiedener Item-Varianten (Zusatzfelder wie Zufallswerte) unter dieser Item-ID – > 0 heißt: Preise mischen z. B. „des Adlers“/„des Affen“ |
+| `varianten` | (ab 29.11.2026) Anzahl verschiedener Zufallswerte (bonus_lists, z. B. „des Adlers“) unter dieser Item-ID – > 0 heißt: Preise mischen z. B. „des Adlers“/„des Affen“ |
 | `zurueckgezogen` | Rohstoffe: verschwundene LONG-Auktionen, die teurer waren als ein Angebot, das stehen blieb → zurückgezogen, nicht verkauft (Käufer bekommen immer zuerst die billigsten Stücke). Zählt nicht mehr in `weg_lang`/`verkauf_schaetzung` (ab 17.11.2026) |
 | `neu_stueck` | seit der Vorstunde neu eingestellte Stück (einschließlich umgestellter) |
 | `umgestellt` | Stück, die zurückgezogen und neu eingestellt wurden: Eine verschwundene Auktion wird einer neuen Auktion desselben Items mit gleicher Stückzahl zugeordnet. Diese Stück zählen nicht als Verkauf |

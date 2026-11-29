@@ -54,6 +54,13 @@ jobs:
       - name: Datendatei
         run: python datendatei.py
 
+      # Handy-Meldung bei neuen Kaufchancen (Dip-Regel des Addons) über ntfy.sh – ohne Secret NTFY_TOPIC nur Log
+      - name: Melden
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python melden.py
+
       - name: Zustand sichern
         if: always()
         uses: actions/cache/save@v4

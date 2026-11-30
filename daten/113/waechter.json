@@ -1,25 +1,6 @@
 {
-"stand": 1796038800,
+"stand": 1796047020,
 "zyklen": [
-{
-"id": 7078,
-"kh": [
-0,
-3
-],
-"vh": [
-15,
-18
-],
-"tage": 12,
-"treffer": 6,
-"quote": 50,
-"rendite": 27,
-"kaufBis": 10992,
-"verkauf": 12862,
-"menge": 37,
-"gold": 22697
-},
 {
 "id": 4625,
 "kh": [
@@ -35,9 +16,28 @@
 "quote": 50,
 "rendite": 19,
 "kaufBis": 1286,
-"verkauf": 1586,
+"verkauf": 1585,
 "menge": 202,
-"gold": 22290
+"gold": 22194
+},
+{
+"id": 7078,
+"kh": [
+0,
+3
+],
+"vh": [
+15,
+18
+],
+"tage": 12,
+"treffer": 6,
+"quote": 50,
+"rendite": 27,
+"kaufBis": 10992,
+"verkauf": 12762,
+"menge": 37,
+"gold": 20940
 },
 {
 "id": 12809,
@@ -55,8 +55,8 @@
 "rendite": 17,
 "kaufBis": 24781,
 "verkauf": 29209,
-"menge": 15,
-"gold": 18547
+"menge": 16,
+"gold": 19783
 },
 {
 "id": 13760,
@@ -74,27 +74,27 @@
 "rendite": 61,
 "kaufBis": 294,
 "verkauf": 405,
-"menge": 368,
-"gold": 16698
+"menge": 391,
+"gold": 17741
 },
 {
 "id": 241650,
 "kh": [
-15,
-18
+18,
+21
 ],
 "vh": [
-3,
-6
+9,
+12
 ],
 "tage": 12,
 "treffer": 5,
 "quote": 42,
-"rendite": 43,
-"kaufBis": 1255,
-"verkauf": 1833,
-"menge": 50,
-"gold": 10132
+"rendite": 27,
+"kaufBis": 1266,
+"verkauf": 1920,
+"menge": 49,
+"gold": 11392
 },
 {
 "id": 4387,
@@ -112,8 +112,8 @@
 "rendite": 4,
 "kaufBis": 856,
 "verkauf": 999,
-"menge": 229,
-"gold": 8878
+"menge": 226,
+"gold": 8762
 },
 {
 "id": 10646,
@@ -150,27 +150,8 @@
 "rendite": 0,
 "kaufBis": 1232,
 "verkauf": 1450,
-"menge": 100,
-"gold": 6715
-},
-{
-"id": 8154,
-"kh": [
-0,
-3
-],
-"vh": [
-12,
-15
-],
-"tage": 12,
-"treffer": 5,
-"quote": 42,
-"rendite": 18,
-"kaufBis": 1417,
-"verkauf": 1659,
-"menge": 98,
-"gold": 6494
+"menge": 103,
+"gold": 6916
 },
 {
 "id": 248684,
@@ -188,8 +169,27 @@
 "rendite": 84,
 "kaufBis": 962,
 "verkauf": 1392,
-"menge": 43,
-"gold": 6457
+"menge": 41,
+"gold": 6156
+},
+{
+"id": 8154,
+"kh": [
+0,
+3
+],
+"vh": [
+12,
+15
+],
+"tage": 12,
+"treffer": 5,
+"quote": 42,
+"rendite": 18,
+"kaufBis": 1417,
+"verkauf": 1644,
+"menge": 99,
+"gold": 5972
 },
 {
 "id": 8172,
@@ -207,48 +207,48 @@
 "rendite": 8,
 "kaufBis": 1082,
 "verkauf": 1259,
-"menge": 122,
-"gold": 5797
+"menge": 125,
+"gold": 5940
 },
 {
-"id": 13423,
+"id": 15564,
 "kh": [
-18,
-21
+15,
+18
 ],
 "vh": [
-21,
-24
+0,
+3
 ],
 "tage": 12,
 "treffer": 5,
 "quote": 42,
-"rendite": 26,
-"kaufBis": 157,
-"verkauf": 188,
-"menge": 556,
-"gold": 5003
+"rendite": 24,
+"kaufBis": 2972,
+"verkauf": 3449,
+"menge": 43,
+"gold": 5456
 }
 ],
-"zyklenGold": 138184,
+"zyklenGold": 139728,
 "signale": {
 "leer": {
-"n": 228,
+"n": 242,
 "treffer": 15,
-"quote": 7,
-"aenderung": -53.2
+"quote": 6,
+"aenderung": -53.8
 },
 "tief": {
-"n": 561,
-"treffer": 212,
+"n": 565,
+"treffer": 213,
 "quote": 38,
 "aenderung": -0.9
 },
 "steigt": {
-"n": 593,
+"n": 616,
 "treffer": 20,
 "quote": 3,
-"aenderung": -39.1
+"aenderung": -38.4
 },
 "flut": {
 "n": 236,
@@ -257,10 +257,10 @@
 "aenderung": -1.6
 },
 "faellt": {
-"n": 105,
-"treffer": 83,
-"quote": 79,
-"aenderung": -23.4
+"n": 110,
+"treffer": 84,
+"quote": 76,
+"aenderung": -21.1
 },
 "kette": {
 "n": 2,
@@ -268,48 +268,38 @@
 "quote": 0,
 "aenderung": -0.1
 },
-"offen": 991
+"offen": 982
 },
 "verpasst": [
 {
 "id": 12360,
 "art": "kauf",
 "p": 374800,
-"R": 485999,
+"R": 485500,
 "t": 1796013000,
 "h": 5,
 "n": 26,
-"gewinn": 2259375
+"gewinn": 2247050
 },
 {
 "id": 15407,
 "art": "kauf",
 "p": 256750,
-"R": 310897,
+"R": 310895,
 "t": 1796007960,
 "h": 4,
-"n": 22,
-"gewinn": 849247
-},
-{
-"id": 15409,
-"art": "kauf",
-"p": 484500,
-"R": 574400,
-"t": 1795955280,
-"h": 13,
-"n": 13,
-"gewinn": 795340
+"n": 23,
+"gewinn": 887805
 },
 {
 "id": 16006,
 "art": "kauf",
 "p": 419791,
-"R": 545498,
+"R": 545442,
 "t": 1796034480,
 "h": 11,
 "n": 7,
-"gewinn": 689024
+"gewinn": 688652
 },
 {
 "id": 15419,
@@ -318,48 +308,48 @@
 "R": 6999,
 "t": 1795980780,
 "h": 20,
-"n": 142,
-"gewinn": 504107
+"n": 138,
+"gewinn": 489906
 },
 {
 "id": 15416,
 "art": "kauf",
 "p": 7190,
-"R": 10459,
+"R": 10455,
 "t": 1795991160,
 "h": 23,
-"n": 145,
-"gewinn": 398177
-},
-{
-"id": 12811,
-"art": "kauf",
-"p": 70000,
-"R": 91590,
-"t": 1795973100,
-"h": 18,
-"n": 23,
-"gewinn": 391241
+"n": 140,
+"gewinn": 383915
 },
 {
 "id": 16722,
 "art": "kauf",
 "p": 479899,
-"R": 699999,
+"R": 699998,
 "t": 1795987620,
 "h": 22,
 "n": 2,
-"gewinn": 370200
+"gewinn": 370198
 },
 {
 "id": 7082,
 "art": "kauf",
 "p": 22672,
-"R": 33516,
+"R": 33515,
 "t": 1795965660,
 "h": 16,
 "n": 39,
-"gewinn": 357559
+"gewinn": 357522
+},
+{
+"id": 12811,
+"art": "kauf",
+"p": 70000,
+"R": 91577,
+"t": 1795973100,
+"h": 18,
+"n": 21,
+"gewinn": 356961
 },
 {
 "id": 11176,
@@ -368,68 +358,58 @@
 "R": 1929,
 "t": 1796026620,
 "h": 9,
-"n": 1221,
-"gewinn": 314468
+"n": 1261,
+"gewinn": 324770
 },
 {
 "id": 16204,
 "art": "kauf",
 "p": 1119,
-"R": 1888,
+"R": 1885,
 "t": 1796019720,
 "h": 7,
 "n": 464,
-"gewinn": 313014
+"gewinn": 311692
 },
 {
 "id": 8394,
 "art": "kauf",
 "p": 9200,
-"R": 13366,
+"R": 13300,
 "t": 1796038800,
 "h": 12,
-"n": 54,
-"gewinn": 188875
+"n": 56,
+"gewinn": 192360
 },
 {
 "id": 249431,
 "art": "kauf",
 "p": 2680,
-"R": 4490,
+"R": 4483,
 "t": 1795965660,
 "h": 16,
-"n": 106,
-"gewinn": 168063
+"n": 112,
+"gewinn": 176831
 },
 {
 "id": 11137,
 "art": "kauf",
 "p": 660,
-"R": 843,
+"R": 842,
 "t": 1795998300,
 "h": 1,
-"n": 1141,
-"gewinn": 160709
+"n": 1126,
+"gewinn": 157527
 },
 {
 "id": 249429,
 "art": "kauf",
 "p": 1490,
-"R": 2557,
+"R": 2556,
 "t": 1796017860,
 "h": 6,
-"n": 152,
-"gewinn": 142750
-},
-{
-"id": 7076,
-"art": "kauf",
-"p": 33000,
-"R": 39555,
-"t": 1795987620,
-"h": 22,
-"n": 31,
-"gewinn": 141894
+"n": 154,
+"gewinn": 144482
 },
 {
 "id": 250075,
@@ -438,28 +418,38 @@
 "R": 2878,
 "t": 1795978620,
 "h": 19,
-"n": 106,
-"gewinn": 141676
+"n": 108,
+"gewinn": 144298
+},
+{
+"id": 7076,
+"art": "kauf",
+"p": 33000,
+"R": 39555,
+"t": 1795987620,
+"h": 22,
+"n": 30,
+"gewinn": 137317
 },
 {
 "id": 16712,
 "art": "kauf",
 "p": 170000,
-"R": 319850,
+"R": 319800,
 "t": 1795967460,
 "h": 16,
 "n": 1,
-"gewinn": 133857
+"gewinn": 133810
 },
 {
 "id": 13926,
 "art": "kauf",
 "p": 12199,
-"R": 16248,
+"R": 16247,
 "t": 1795967460,
 "h": 16,
 "n": 39,
-"gewinn": 126227
+"gewinn": 126190
 },
 {
 "id": 15408,
@@ -468,8 +458,8 @@
 "R": 1500,
 "t": 1795973100,
 "h": 18,
-"n": 358,
-"gewinn": 124584
+"n": 362,
+"gewinn": 125976
 },
 {
 "id": 274971,
@@ -478,108 +468,118 @@
 "R": 1096,
 "t": 1796028660,
 "h": 9,
-"n": 724,
-"gewinn": 118880
+"n": 758,
+"gewinn": 124463
 },
 {
 "id": 18335,
 "art": "kauf",
 "p": 44098,
-"R": 66599,
+"R": 66000,
 "t": 1795980780,
 "h": 20,
 "n": 6,
-"gewinn": 115026
+"gewinn": 111612
 },
 {
 "id": 7078,
 "art": "kauf",
 "p": 9700,
-"R": 12554,
+"R": 12540,
 "t": 1796017860,
 "h": 6,
 "n": 48,
-"gewinn": 106862
+"gewinn": 106224
 },
 {
 "id": 279945,
 "art": "kauf",
 "p": 42000,
-"R": 52000,
+"R": 51999,
 "t": 1795980780,
 "h": 20,
 "n": 14,
-"gewinn": 103600
+"gewinn": 103586
+},
+{
+"id": 12809,
+"art": "kauf",
+"p": 23997,
+"R": 28499,
+"t": 1796028660,
+"h": 9,
+"n": 32,
+"gewinn": 98465
 },
 {
 "id": 16713,
 "art": "kauf",
-"p": 25092,
-"R": 80048,
-"t": 1795959780,
-"h": 14,
+"p": 29698,
+"R": 79950,
+"t": 1795965660,
+"h": 16,
 "n": 2,
-"gewinn": 101907
+"gewinn": 92509
 },
 {
 "id": 13463,
 "art": "verk",
-"p": 3169,
+"p": 3200,
 "R": 1900,
 "t": 1795991160,
 "h": 23,
-"n": 1231,
-"gewinn": 1367087
+"n": 1192,
+"gewinn": 1358880
 },
 {
 "id": 14341,
 "art": "verk",
 "p": 9000,
-"R": 4489,
+"R": 4488,
 "t": 1796026620,
 "h": 9,
-"n": 315,
-"gewinn": 1279215
+"n": 316,
+"gewinn": 1283434
 },
 {
 "id": 18512,
 "art": "verk",
 "p": 27850,
-"R": 5003,
+"R": 5000,
 "t": 1796019720,
 "h": 7,
-"n": 51,
-"gewinn": 1094179
+"n": 52,
+"gewinn": 1115790
 },
 {
 "id": 7080,
 "art": "verk",
 "p": 60402,
-"R": 46410,
+"R": 46489,
 "t": 1795967460,
 "h": 16,
-"n": 94,
-"gewinn": 1031358
+"n": 95,
+"gewinn": 1034825
 },
 {
 "id": 20725,
 "art": "verk",
-"p": 649395,
-"R": 468884,
+"p": 649396,
+"R": 469780,
 "t": 1795969500,
 "h": 17,
 "n": 4,
-"gewinn": 592165
+"gewinn": 588584
 },
 {
 "id": 12803,
 "art": "verk",
-"p": 9390,
+"p": 9495,
 "R": 4254,
 "t": 1796028660,
 "h": 9,
 "n": 113,
-"gewinn": 527314
+"gewinn": 538586
 },
 {
 "id": 7676,
@@ -588,38 +588,28 @@
 "R": 907,
 "t": 1796026620,
 "h": 9,
-"n": 959,
-"gewinn": 486740
-},
-{
-"id": 15417,
-"art": "verk",
-"p": 9095,
-"R": 7373,
-"t": 1795959780,
-"h": 14,
-"n": 370,
-"gewinn": 468882
+"n": 960,
+"gewinn": 487247
 },
 {
 "id": 7068,
 "art": "verk",
-"p": 7538,
-"R": 4420,
+"p": 7499,
+"R": 4426,
 "t": 1795980780,
 "h": 20,
-"n": 164,
-"gewinn": 449540
+"n": 162,
+"gewinn": 437084
 },
 {
 "id": 13466,
 "art": "verk",
 "p": 3098,
-"R": 2346,
+"R": 2345,
 "t": 1796007960,
 "h": 4,
-"n": 665,
-"gewinn": 397071
+"n": 654,
+"gewinn": 391157
 },
 {
 "id": 14048,
@@ -628,28 +618,48 @@
 "R": 2999,
 "t": 1795967460,
 "h": 16,
-"n": 536,
-"gewinn": 377397
+"n": 547,
+"gewinn": 385142
+},
+{
+"id": 10421,
+"art": "verk",
+"p": 100300,
+"R": 340,
+"t": 1796026620,
+"h": 9,
+"n": 4,
+"gewinn": 379780
+},
+{
+"id": 248824,
+"art": "verk",
+"p": 47085,
+"R": 33385,
+"t": 1795978620,
+"h": 19,
+"n": 33,
+"gewinn": 374409
 },
 {
 "id": 13465,
 "art": "verk",
 "p": 1673,
-"R": 1292,
+"R": 1293,
 "t": 1795965660,
 "h": 16,
-"n": 1265,
-"gewinn": 376147
+"n": 1260,
+"gewinn": 373400
 },
 {
-"id": 248824,
+"id": 4402,
 "art": "verk",
-"p": 47084,
-"R": 33288,
-"t": 1795955280,
-"h": 13,
-"n": 32,
-"gewinn": 366137
+"p": 2961,
+"R": 1217,
+"t": 1796007960,
+"h": 4,
+"n": 228,
+"gewinn": 363876
 },
 {
 "id": 3859,
@@ -658,58 +668,48 @@
 "R": 842,
 "t": 1796038800,
 "h": 12,
-"n": 703,
-"gewinn": 342396
-},
-{
-"id": 4291,
-"art": "verk",
-"p": 899,
-"R": 465,
-"t": 1796034480,
-"h": 11,
-"n": 878,
-"gewinn": 341585
-},
-{
-"id": 13512,
-"art": "verk",
-"p": 239749,
-"R": 199498,
-"t": 1795984080,
-"h": 21,
-"n": 12,
-"gewinn": 339162
+"n": 702,
+"gewinn": 341909
 },
 {
 "id": 8839,
 "art": "verk",
 "p": 2140,
-"R": 1534,
+"R": 1535,
 "t": 1795973100,
 "h": 18,
-"n": 661,
-"gewinn": 329839
+"n": 666,
+"gewinn": 331668
 },
 {
-"id": 4402,
+"id": 4291,
 "art": "verk",
-"p": 2829,
-"R": 1216,
-"t": 1796007960,
-"h": 4,
-"n": 221,
-"gewinn": 325212
+"p": 899,
+"R": 466,
+"t": 1796034480,
+"h": 11,
+"n": 840,
+"gewinn": 325961
 },
 {
 "id": 3857,
 "art": "verk",
 "p": 844,
-"R": 446,
+"R": 445,
 "t": 1796038800,
 "h": 12,
-"n": 816,
-"gewinn": 290332
+"n": 833,
+"gewinn": 297214
+},
+{
+"id": 12804,
+"art": "verk",
+"p": 22900,
+"R": 14897,
+"t": 1795980780,
+"h": 20,
+"n": 42,
+"gewinn": 288036
 },
 {
 "id": 8154,
@@ -718,68 +718,68 @@
 "R": 1500,
 "t": 1796034480,
 "h": 11,
-"n": 196,
-"gewinn": 283220
-},
-{
-"id": 12804,
-"art": "verk",
-"p": 22900,
-"R": 14850,
-"t": 1795980780,
-"h": 20,
-"n": 41,
-"gewinn": 283105
+"n": 198,
+"gewinn": 286110
 },
 {
 "id": 13888,
 "art": "verk",
 "p": 1088,
-"R": 624,
+"R": 625,
 "t": 1795967460,
 "h": 16,
-"n": 669,
-"gewinn": 274022
+"n": 671,
+"gewinn": 274170
 },
 {
 "id": 8846,
 "art": "verk",
 "p": 3549,
-"R": 2888,
+"R": 2890,
 "t": 1796007960,
 "h": 4,
-"n": 545,
-"gewinn": 263534
+"n": 556,
+"gewinn": 267741
+},
+{
+"id": 6889,
+"art": "verk",
+"p": 899,
+"R": 229,
+"t": 1796010120,
+"h": 4,
+"n": 408,
+"gewinn": 255020
 },
 {
 "id": 11370,
 "art": "verk",
 "p": 1899,
-"R": 1430,
+"R": 1439,
 "t": 1795998300,
 "h": 1,
-"n": 691,
-"gewinn": 258468
+"n": 665,
+"gewinn": 242758
 },
 {
-"id": 6889,
+"id": 14227,
 "art": "verk",
-"p": 900,
-"R": 229,
-"t": 1796010120,
-"h": 4,
-"n": 405,
-"gewinn": 253530
+"p": 8549,
+"R": 6975,
+"t": 1796034480,
+"h": 11,
+"n": 211,
+"gewinn": 241922
 },
 {
 "id": 14256,
 "art": "verk",
 "p": 10096,
-"R": 7766,
+"R": 7775,
 "t": 1796034480,
 "h": 11,
-"n": 138,
-"gewinn": 251877
+"n": 133,
+"gewinn": 241554
 },
 {
 "id": 8838,
@@ -788,8 +788,8 @@
 "R": 1416,
 "t": 1796032560,
 "h": 10,
-"n": 560,
-"gewinn": 242311
+"n": 557,
+"gewinn": 241013
 },
 {
 "id": 13933,
@@ -798,28 +798,8 @@
 "R": 734,
 "t": 1796038800,
 "h": 12,
-"n": 537,
-"gewinn": 240468
-},
-{
-"id": 14227,
-"art": "verk",
-"p": 8549,
-"R": 6970,
-"t": 1796034480,
-"h": 11,
-"n": 207,
-"gewinn": 238370
-},
-{
-"id": 16202,
-"art": "verk",
-"p": 12905,
-"R": 11100,
-"t": 1795955280,
-"h": 13,
-"n": 202,
-"gewinn": 234269
+"n": 530,
+"gewinn": 237333
 },
 {
 "id": 7067,
@@ -828,18 +808,28 @@
 "R": 3000,
 "t": 1796013000,
 "h": 5,
-"n": 205,
-"gewinn": 231772
+"n": 204,
+"gewinn": 230642
 },
 {
-"id": 11178,
+"id": 13512,
 "art": "verk",
-"p": 23216,
-"R": 19466,
-"t": 1795991160,
-"h": 23,
-"n": 86,
-"gewinn": 222671
+"p": 229500,
+"R": 199499,
+"t": 1795984080,
+"h": 21,
+"n": 12,
+"gewinn": 222312
+},
+{
+"id": 260803,
+"art": "verk",
+"p": 5882,
+"R": 2495,
+"t": 1796028660,
+"h": 9,
+"n": 70,
+"gewinn": 216502
 },
 {
 "id": 3858,
@@ -848,78 +838,98 @@
 "R": 998,
 "t": 1796038800,
 "h": 12,
-"n": 1668,
-"gewinn": 213087
+"n": 1665,
+"gewinn": 212703
 },
 {
-"id": 274971,
+"id": 11178,
 "art": "verk",
-"p": 1458,
-"R": 1096,
-"t": 1795955280,
-"h": 13,
-"n": 724,
-"gewinn": 209308
+"p": 23216,
+"R": 19498,
+"t": 1795991160,
+"h": 23,
+"n": 83,
+"gewinn": 212247
 },
 {
 "id": 252487,
 "art": "verk",
 "p": 84195,
-"R": 70950,
+"R": 71084,
 "t": 1796007960,
 "h": 4,
-"n": 23,
-"gewinn": 207810
+"n": 22,
+"gewinn": 195827
 },
 {
 "id": 252488,
 "art": "verk",
-"p": 64772,
+"p": 64795,
 "R": 50099,
 "t": 1795978620,
 "h": 19,
 "n": 17,
-"gewinn": 194384
+"gewinn": 194756
 },
 {
 "id": 4304,
 "art": "verk",
-"p": 784,
-"R": 676,
+"p": 783,
+"R": 677,
 "t": 1796032560,
 "h": 10,
-"n": 2796,
-"gewinn": 192364
+"n": 2794,
+"gewinn": 186778
 },
 {
 "id": 3356,
 "art": "verk",
 "p": 344,
-"R": 160,
+"R": 162,
 "t": 1795998300,
 "h": 1,
-"n": 1135,
-"gewinn": 189318
+"n": 1120,
+"gewinn": 184576
 },
 {
 "id": 249399,
 "art": "verk",
-"p": 6183,
-"R": 4962,
+"p": 6135,
+"R": 4970,
 "t": 1796026620,
 "h": 9,
-"n": 207,
-"gewinn": 188752
+"n": 214,
+"gewinn": 183665
 },
 {
 "id": 4234,
 "art": "verk",
-"p": 330,
-"R": 254,
+"p": 332,
+"R": 255,
 "t": 1796028660,
 "h": 9,
-"n": 2968,
-"gewinn": 176596
+"n": 2995,
+"gewinn": 180897
+},
+{
+"id": 274971,
+"art": "verk",
+"p": 1400,
+"R": 1096,
+"t": 1795965660,
+"h": 16,
+"n": 758,
+"gewinn": 177372
+},
+{
+"id": 7069,
+"art": "verk",
+"p": 7700,
+"R": 4997,
+"t": 1795965660,
+"h": 16,
+"n": 75,
+"gewinn": 173850
 },
 {
 "id": 4339,
@@ -928,38 +938,8 @@
 "R": 2140,
 "t": 1795965660,
 "h": 16,
-"n": 467,
-"gewinn": 172743
-},
-{
-"id": 7069,
-"art": "verk",
-"p": 7700,
-"R": 4987,
-"t": 1795965660,
-"h": 16,
-"n": 72,
-"gewinn": 167616
-},
-{
-"id": 248710,
-"art": "verk",
-"p": 4620,
-"R": 2600,
-"t": 1795959780,
-"h": 14,
-"n": 93,
-"gewinn": 166377
-},
-{
-"id": 11186,
-"art": "verk",
-"p": 1225,
-"R": 720,
-"t": 1795969500,
-"h": 17,
-"n": 367,
-"gewinn": 162856
+"n": 466,
+"gewinn": 172373
 },
 {
 "id": 20520,
@@ -969,7 +949,7 @@
 "t": 1796034480,
 "h": 11,
 "n": 59,
-"gewinn": 162350
+"gewinn": 162379
 },
 {
 "id": 13889,
@@ -978,8 +958,28 @@
 "R": 640,
 "t": 1795994640,
 "h": 0,
-"n": 688,
-"gewinn": 159684
+"n": 699,
+"gewinn": 162237
+},
+{
+"id": 11186,
+"art": "verk",
+"p": 1226,
+"R": 732,
+"t": 1795969500,
+"h": 17,
+"n": 365,
+"gewinn": 157935
+},
+{
+"id": 4338,
+"art": "verk",
+"p": 480,
+"R": 398,
+"t": 1795980780,
+"h": 20,
+"n": 2718,
+"gewinn": 157644
 },
 {
 "id": 249409,
@@ -992,34 +992,14 @@
 "gewinn": 156845
 },
 {
-"id": 15564,
+"id": 248710,
 "art": "verk",
-"p": 4988,
-"R": 3105,
-"t": 1796010120,
-"h": 4,
-"n": 96,
-"gewinn": 156825
-},
-{
-"id": 248822,
-"art": "verk",
-"p": 81998,
-"R": 69691,
-"t": 1795965660,
-"h": 16,
-"n": 19,
-"gewinn": 155934
-},
-{
-"id": 4338,
-"art": "verk",
-"p": 479,
-"R": 398,
-"t": 1795980780,
-"h": 20,
-"n": 2718,
-"gewinn": 155061
+"p": 4620,
+"R": 2659,
+"t": 1796028660,
+"h": 9,
+"n": 90,
+"gewinn": 155700
 },
 {
 "id": 8836,
@@ -1028,8 +1008,8 @@
 "R": 1954,
 "t": 1796028660,
 "h": 9,
-"n": 289,
-"gewinn": 149124
+"n": 293,
+"gewinn": 151188
 },
 {
 "id": 20404,
@@ -1038,58 +1018,58 @@
 "R": 4185,
 "t": 1796007960,
 "h": 4,
-"n": 76,
-"gewinn": 147630
+"n": 77,
+"gewinn": 149572
 },
 {
-"id": 12361,
+"id": 248822,
 "art": "verk",
-"p": 43450,
-"R": 34999,
-"t": 1795955280,
-"h": 13,
-"n": 23,
-"gewinn": 144405
+"p": 81998,
+"R": 69691,
+"t": 1795965660,
+"h": 16,
+"n": 18,
+"gewinn": 147727
+},
+{
+"id": 15564,
+"art": "verk",
+"p": 4988,
+"R": 3099,
+"t": 1796010120,
+"h": 4,
+"n": 87,
+"gewinn": 142645
 },
 {
 "id": 13467,
 "art": "verk",
 "p": 1745,
-"R": 1255,
+"R": 1258,
 "t": 1796007960,
 "h": 4,
-"n": 345,
-"gewinn": 138948
-},
-{
-"id": 3577,
-"art": "verk",
-"p": 1424,
-"R": 1095,
-"t": 1795959780,
-"h": 14,
-"n": 531,
-"gewinn": 136891
+"n": 337,
+"gewinn": 134715
 },
 {
 "id": 11078,
 "art": "verk",
 "p": 4000,
-"R": 2647,
+"R": 2668,
 "t": 1795991160,
 "h": 23,
-"n": 117,
-"gewinn": 134901
+"n": 118,
+"gewinn": 133576
 },
 {
-"id": 3464,
+"id": 1529,
 "art": "verk",
-"p": 69,
-"R": 29,
-"t": 1795965660,
-"h": 16,
-"n": 3565,
-"gewinn": 130300
+"p": 1984,
+"R": 996,
+"t": 1795969500,
+"h": 17,
+"n": 149,
+"gewinn": 132431
 },
 {
 "id": 7070,
@@ -1098,48 +1078,8 @@
 "R": 949,
 "t": 1796010120,
 "h": 4,
-"n": 288,
-"gewinn": 129427
-},
-{
-"id": 1529,
-"art": "verk",
-"p": 1992,
-"R": 990,
-"t": 1795969500,
-"h": 17,
-"n": 143,
-"gewinn": 129043
-},
-{
-"id": 8173,
-"art": "verk",
-"p": 2323,
-"R": 1402,
-"t": 1796028660,
-"h": 9,
-"n": 160,
-"gewinn": 128775
-},
-{
-"id": 3369,
-"art": "verk",
-"p": 1097,
-"R": 569,
-"t": 1795973100,
-"h": 18,
-"n": 272,
-"gewinn": 128696
-},
-{
-"id": 15423,
-"art": "verk",
-"p": 1700,
-"R": 914,
-"t": 1796017860,
-"h": 6,
-"n": 182,
-"gewinn": 127582
+"n": 284,
+"gewinn": 127629
 },
 {
 "id": 3824,
@@ -1148,28 +1088,58 @@
 "R": 2799,
 "t": 1795967460,
 "h": 16,
-"n": 100,
-"gewinn": 127459
+"n": 99,
+"gewinn": 126185
 },
 {
-"id": 248821,
+"id": 13454,
 "art": "verk",
-"p": 3884,
-"R": 3010,
-"t": 1795978620,
-"h": 19,
-"n": 187,
-"gewinn": 127122
+"p": 14347,
+"R": 11056,
+"t": 1795965660,
+"h": 16,
+"n": 49,
+"gewinn": 126108
+},
+{
+"id": 12809,
+"art": "verk",
+"p": 34079,
+"R": 28499,
+"t": 1795984080,
+"h": 21,
+"n": 32,
+"gewinn": 124033
+},
+{
+"id": 3577,
+"art": "verk",
+"p": 1394,
+"R": 1096,
+"t": 1795973100,
+"h": 18,
+"n": 539,
+"gewinn": 123053
 },
 {
 "id": 12217,
 "art": "verk",
-"p": 2401,
-"R": 1450,
+"p": 2400,
+"R": 1466,
 "t": 1796028660,
 "h": 9,
-"n": 152,
-"gewinn": 126304
+"n": 151,
+"gewinn": 122914
+},
+{
+"id": 3369,
+"art": "verk",
+"p": 1095,
+"R": 570,
+"t": 1795973100,
+"h": 18,
+"n": 260,
+"gewinn": 122265
 },
 {
 "id": 13443,
@@ -1178,8 +1148,8 @@
 "R": 3885,
 "t": 1796010120,
 "h": 4,
-"n": 92,
-"gewinn": 123280
+"n": 91,
+"gewinn": 121940
 },
 {
 "id": 7077,
@@ -1192,64 +1162,44 @@
 "gewinn": 121415
 },
 {
-"id": 250342,
+"id": 3464,
 "art": "verk",
-"p": 1759,
-"R": 894,
-"t": 1795987620,
-"h": 22,
-"n": 156,
-"gewinn": 121219
+"p": 69,
+"R": 29,
+"t": 1795965660,
+"h": 16,
+"n": 3304,
+"gewinn": 120761
+},
+{
+"id": 15423,
+"art": "verk",
+"p": 1700,
+"R": 909,
+"t": 1796017860,
+"h": 6,
+"n": 171,
+"gewinn": 120726
 },
 {
 "id": 273130,
 "art": "verk",
 "p": 36869,
-"R": 29000,
+"R": 28999,
 "t": 1796017860,
 "h": 6,
 "n": 20,
-"gewinn": 120510
+"gewinn": 120530
 },
 {
-"id": 12809,
+"id": 11018,
 "art": "verk",
-"p": 34079,
-"R": 28499,
-"t": 1795984080,
-"h": 21,
-"n": 31,
-"gewinn": 120157
-},
-{
-"id": 4589,
-"art": "verk",
-"p": 3993,
-"R": 2890,
-"t": 1795955280,
-"h": 13,
-"n": 130,
-"gewinn": 117435
-},
-{
-"id": 13511,
-"art": "verk",
-"p": 235024,
-"R": 199997,
-"t": 1796034480,
-"h": 11,
-"n": 5,
-"gewinn": 116378
-},
-{
-"id": 8343,
-"art": "verk",
-"p": 2450,
-"R": 1808,
-"t": 1795965660,
-"h": 16,
-"n": 223,
-"gewinn": 115848
+"p": 500,
+"R": 230,
+"t": 1796038800,
+"h": 12,
+"n": 483,
+"gewinn": 118335
 },
 {
 "id": 2452,
@@ -1258,8 +1208,38 @@
 "R": 988,
 "t": 1796010120,
 "h": 4,
-"n": 815,
-"gewinn": 114588
+"n": 833,
+"gewinn": 117119
+},
+{
+"id": 13511,
+"art": "verk",
+"p": 235024,
+"R": 199998,
+"t": 1796034480,
+"h": 11,
+"n": 5,
+"gewinn": 116373
+},
+{
+"id": 8343,
+"art": "verk",
+"p": 2450,
+"R": 1805,
+"t": 1795965660,
+"h": 16,
+"n": 222,
+"gewinn": 115995
+},
+{
+"id": 250342,
+"art": "verk",
+"p": 1730,
+"R": 900,
+"t": 1795987620,
+"h": 22,
+"n": 154,
+"gewinn": 114499
 },
 {
 "id": 2319,
@@ -1268,38 +1248,38 @@
 "R": 144,
 "t": 1795978620,
 "h": 19,
-"n": 3301,
-"gewinn": 114214
+"n": 3293,
+"gewinn": 113937
 },
 {
-"id": 4625,
+"id": 12361,
 "art": "verk",
-"p": 1628,
-"R": 1267,
+"p": 42000,
+"R": 34999,
+"t": 1795984080,
+"h": 21,
+"n": 23,
+"gewinn": 112723
+},
+{
+"id": 249870,
+"art": "verk",
+"p": 3495,
+"R": 2790,
 "t": 1795980780,
 "h": 20,
-"n": 405,
-"gewinn": 113237
-},
-{
-"id": 13457,
-"art": "verk",
-"p": 13268,
-"R": 9744,
-"t": 1795973100,
-"h": 18,
-"n": 39,
-"gewinn": 111563
+"n": 211,
+"gewinn": 111882
 },
 {
 "id": 248711,
 "art": "verk",
-"p": 14594,
+"p": 14590,
 "R": 12000,
 "t": 1795991160,
 "h": 23,
 "n": 59,
-"gewinn": 109993
+"gewinn": 109769
 },
 {
 "id": 11737,
@@ -1312,21 +1292,41 @@
 "gewinn": 109517
 },
 {
+"id": 4625,
+"art": "verk",
+"p": 1623,
+"R": 1272,
+"t": 1795980780,
+"h": 20,
+"n": 404,
+"gewinn": 109019
+},
+{
+"id": 9172,
+"art": "verk",
+"p": 10520,
+"R": 6899,
+"t": 1796032560,
+"h": 10,
+"n": 35,
+"gewinn": 108307
+},
+{
 "id": 13464,
 "art": "verk",
 "p": 1746,
-"R": 1374,
+"R": 1379,
 "t": 1795998300,
 "h": 1,
-"n": 383,
-"gewinn": 109040
+"n": 384,
+"gewinn": 107404
 }
 ],
 "segmente": [
 {
 "name": "Kräuter",
 "n": 45,
-"index": 120,
+"index": 121,
 "tr3": 16,
 "verlauf": [
 100,
@@ -1335,7 +1335,7 @@
 104,
 101,
 109,
-120
+121
 ]
 },
 {
@@ -1355,9 +1355,9 @@
 },
 {
 "name": "Elixiere",
-"n": 75,
-"index": 112,
-"tr3": 8,
+"n": 76,
+"index": 113,
+"tr3": 9,
 "verlauf": [
 100,
 100,
@@ -1365,7 +1365,7 @@
 104,
 106,
 111,
-112
+113
 ]
 },
 {
@@ -1386,7 +1386,7 @@
 {
 "name": "Erz",
 "n": 14,
-"index": 112,
+"index": 113,
 "tr3": 6,
 "verlauf": [
 102,
@@ -1395,7 +1395,7 @@
 106,
 105,
 112,
-112
+113
 ]
 },
 {
@@ -1415,22 +1415,22 @@
 },
 {
 "name": "Tränke",
-"n": 84,
-"index": 105,
+"n": 85,
+"index": 104,
 "tr3": 4,
 "verlauf": [
 94,
 100,
 100,
-101,
+100,
 100,
 101,
-105
+104
 ]
 },
 {
 "name": "Fleisch",
-"n": 85,
+"n": 86,
 "index": 107,
 "tr3": 4,
 "verlauf": [
@@ -1444,25 +1444,10 @@
 ]
 },
 {
-"name": "Schriftrollen",
-"n": 57,
-"index": 107,
-"tr3": 3,
-"verlauf": [
-102,
-100,
-100,
-104,
-100,
-100,
-107
-]
-},
-{
 "name": "Barren",
 "n": 16,
 "index": 105,
-"tr3": 2,
+"tr3": 3,
 "verlauf": [
 100,
 103,
@@ -1474,8 +1459,53 @@
 ]
 },
 {
+"name": "Schriftrollen",
+"n": 57,
+"index": 105,
+"tr3": 1,
+"verlauf": [
+102,
+100,
+100,
+104,
+100,
+100,
+105
+]
+},
+{
+"name": "Verzauberung",
+"n": 44,
+"index": 104,
+"tr3": 1,
+"verlauf": [
+100,
+100,
+99,
+103,
+101,
+100,
+104
+]
+},
+{
+"name": "Stoff",
+"n": 105,
+"index": 102,
+"tr3": 1,
+"verlauf": [
+101,
+100,
+100,
+102,
+102,
+104,
+102
+]
+},
+{
 "name": "Speisen",
-"n": 174,
+"n": 175,
 "index": 100,
 "tr3": 0,
 "verlauf": [
@@ -1490,7 +1520,7 @@
 },
 {
 "name": "Leder",
-"n": 151,
+"n": 147,
 "index": 100,
 "tr3": 0,
 "verlauf": [
@@ -1505,7 +1535,7 @@
 },
 {
 "name": "Ingenieurskunst",
-"n": 87,
+"n": 86,
 "index": 100,
 "tr3": 0,
 "verlauf": [
@@ -1532,44 +1562,14 @@
 100,
 100
 ]
-},
-{
-"name": "Verzauberung",
-"n": 44,
-"index": 102,
-"tr3": 0,
-"verlauf": [
-100,
-100,
-99,
-102,
-101,
-100,
-102
-]
-},
-{
-"name": "Stoff",
-"n": 107,
-"index": 102,
-"tr3": 0,
-"verlauf": [
-101,
-100,
-100,
-102,
-102,
-104,
-102
-]
 }
 ],
 "zusammenhang": [
 {
 "von": "Kräuter",
 "zu": "Tränke",
-"r": 0.48,
-"rFolge": 0.19,
+"r": 0.4,
+"rFolge": 0.22,
 "tage": 13,
 "stufe": "chance",
 "text": "Kräuter +16 % in 3 Tagen, Tränke +4 % – Tränke folgt meist am selben Tag: Tränke jetzt kaufen/halten"
@@ -1578,28 +1578,37 @@
 "von": "Erz",
 "zu": "Barren",
 "r": 0.67,
-"rFolge": -0.38,
+"rFolge": -0.35,
 "tage": 13,
 "stufe": "info",
-"text": "Erz +6 % in 3 Tagen, Barren +2 % – laufen meist zusammen"
+"text": "Erz +6 % in 3 Tagen, Barren +3 % – laufen meist zusammen"
 },
 {
-"von": "Fleisch",
-"zu": "Speisen",
-"r": 0.55,
-"rFolge": 0.55,
+"von": "Verzauberung",
+"zu": "Schriftrollen",
+"r": 0.56,
+"rFolge": -0.36,
 "tage": 13,
 "stufe": "info",
-"text": "Fleisch +4 % in 3 Tagen, Speisen +0 % – laufen meist zusammen"
+"text": "Verzauberung +1 % in 3 Tagen, Schriftrollen +1 % – laufen meist zusammen"
 },
 {
 "von": "Barren",
 "zu": "Ingenieurskunst",
-"r": 0.5,
-"rFolge": 0.5,
+"r": 0.52,
+"rFolge": 0.52,
 "tage": 13,
 "stufe": "info",
-"text": "Barren +2 % in 3 Tagen, Ingenieurskunst +0 % – laufen meist zusammen"
+"text": "Barren +3 % in 3 Tagen, Ingenieurskunst +0 % – laufen meist zusammen"
+},
+{
+"von": "Fleisch",
+"zu": "Speisen",
+"r": 0.46,
+"rFolge": 0.46,
+"tage": 13,
+"stufe": "info",
+"text": "Fleisch +4 % in 3 Tagen, Speisen +0 % – laufen meist zusammen"
 },
 {
 "von": "Kräuter",
@@ -1611,31 +1620,22 @@
 "text": "Kräuter +16 % in 3 Tagen, Fläschchen +15 % – laufen meist zusammen"
 },
 {
-"von": "Verzauberung",
-"zu": "Schriftrollen",
-"r": 0.45,
-"rFolge": -0.31,
+"von": "Kräuter",
+"zu": "Elixiere",
+"r": 0.3,
+"rFolge": 0.3,
 "tage": 13,
 "stufe": "info",
-"text": "Verzauberung +0 % in 3 Tagen, Schriftrollen +3 % – laufen meist zusammen"
+"text": "Kräuter +16 % in 3 Tagen, Elixiere +9 % – noch kein klarer Zusammenhang"
 },
 {
 "von": "Elementar",
 "zu": "Tränke",
-"r": 0.38,
-"rFolge": 0.02,
+"r": 0.25,
+"rFolge": 0.1,
 "tage": 13,
 "stufe": "info",
 "text": "Elementar +6 % in 3 Tagen, Tränke +4 % – noch kein klarer Zusammenhang"
-},
-{
-"von": "Kräuter",
-"zu": "Elixiere",
-"r": 0.29,
-"rFolge": 0.29,
-"tage": 13,
-"stufe": "info",
-"text": "Kräuter +16 % in 3 Tagen, Elixiere +8 % – noch kein klarer Zusammenhang"
 },
 {
 "von": "Stoff",
@@ -1644,7 +1644,7 @@
 "rFolge": null,
 "tage": 13,
 "stufe": "info",
-"text": "Stoff +0 % in 3 Tagen, Verbände +0 % – noch kein klarer Zusammenhang"
+"text": "Stoff +1 % in 3 Tagen, Verbände +0 % – noch kein klarer Zusammenhang"
 }
 ],
 "itemseg": {
@@ -2200,273 +2200,274 @@
 },
 "blick": [
 {
+"id": 248708,
+"art": "leer",
+"text": "fast leergekauft (28 statt 297) – Preisspitze: verkaufen, nicht kaufen",
+"p": 49400,
+"R": 6499,
+"wert": 2745664
+},
+{
 "id": 12360,
 "art": "tief",
-"text": "22 % unter üblich – im AH prüfen",
-"p": 380000,
-"R": 485999,
-"wert": 2755974
+"text": "19 % unter üblich – im AH prüfen",
+"p": 395598,
+"R": 485500,
+"wert": 2337452
 },
 {
-"id": 13463,
-"art": "steigt",
-"text": "Preisspitze (+20 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 3689,
-"R": 1900,
-"wert": 2202259
+"id": 12799,
+"art": "leer",
+"text": "fast leergekauft (38 statt 293) – Preisspitze: verkaufen, nicht kaufen",
+"p": 49999,
+"R": 7420,
+"wert": 1319949
 },
 {
-"id": 13512,
+"id": 12811,
+"art": "leer",
+"text": "fast leergekauft (72 statt 280) – Preisspitze: verkaufen, nicht kaufen",
+"p": 139900,
+"R": 91577,
+"wert": 1014783
+},
+{
+"id": 11176,
 "art": "steigt",
-"text": "Preisspitze (+34 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 300000,
-"R": 199498,
-"wert": 1206024
+"text": "Preisspitze (+66 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 2697,
+"R": 1929,
+"wert": 968448
 },
 {
 "id": 8839,
-"art": "leer",
-"text": "fast leergekauft (624 statt 2252) – Preisspitze: verkaufen, nicht kaufen",
-"p": 2898,
-"R": 1534,
-"wert": 901604
+"art": "steigt",
+"text": "Preisspitze (+34 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 2855,
+"R": 1535,
+"wert": 879120
+},
+{
+"id": 11078,
+"art": "steigt",
+"text": "Preisspitze (+137 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 9597,
+"R": 2668,
+"wert": 817622
 },
 {
 "id": 16006,
 "art": "tief",
 "text": "21 % unter üblich – im AH prüfen",
 "p": 430000,
-"R": 545498,
-"wert": 808486
+"R": 545442,
+"wert": 808094
 },
 {
-"id": 7067,
+"id": 12803,
 "art": "steigt",
-"text": "Preisspitze (+44 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 6522,
-"R": 3000,
-"wert": 722010
+"text": "Preisspitze (+22 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 10953,
+"R": 4254,
+"wert": 756987
 },
 {
 "id": 12804,
-"art": "steigt",
-"text": "Preisspitze (+41 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 32367,
-"R": 14850,
-"wert": 718197
-},
-{
-"id": 248696,
-"art": "leer",
-"text": "fast leergekauft (444 statt 1933) – Preisspitze: verkaufen, nicht kaufen",
-"p": 4000,
-"R": 66,
-"wert": 712054
-},
-{
-"id": 4589,
-"art": "steigt",
-"text": "Preisspitze (+189 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 7778,
-"R": 2890,
-"wert": 635440
-},
-{
-"id": 8368,
-"art": "leer",
-"text": "fast leergekauft (114 statt 564) – Preisspitze: verkaufen, nicht kaufen",
-"p": 9899,
-"R": 1000,
-"wert": 605132
+"art": "faellt",
+"text": "fällt seit 6 Std. (-75 %)",
+"p": 28898,
+"R": 14897,
+"wert": 588042
 },
 {
 "id": 4402,
-"art": "steigt",
-"text": "Preisspitze (+59 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 3901,
-"R": 1216,
-"wert": 593385
-},
-{
-"id": 248683,
-"art": "leer",
-"text": "fast leergekauft (74 statt 1200) – Preisspitze: verkaufen, nicht kaufen",
-"p": 4899,
-"R": 135,
-"wert": 562152
-},
-{
-"id": 241650,
-"art": "steigt",
-"text": "Preisspitze (+222 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 6147,
-"R": 1400,
-"wert": 479447
+"art": "faellt",
+"text": "fällt seit 6 Std. (-38 %)",
+"p": 3555,
+"R": 1217,
+"wert": 533064
 },
 {
 "id": 12361,
-"art": "steigt",
-"text": "Preisspitze (+43 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 55800,
+"art": "faellt",
+"text": "fällt seit 6 Std. (-31 %)",
+"p": 54300,
 "R": 34999,
-"wert": 478423
-},
-{
-"id": 11139,
-"art": "steigt",
-"text": "Preisspitze (+451 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 12098,
-"R": 2587,
-"wert": 475550
-},
-{
-"id": 15419,
-"art": "tief",
-"text": "47 % unter üblich – im AH prüfen",
-"p": 3696,
-"R": 6999,
-"wert": 469026
-},
-{
-"id": 7081,
-"art": "steigt",
-"text": "Preisspitze (+405 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 8897,
-"R": 1304,
-"wert": 417615
+"wert": 443923
 },
 {
 "id": 16204,
 "art": "tief",
-"text": "27 % unter üblich – im AH prüfen",
-"p": 1384,
-"R": 1888,
-"wert": 375984
+"text": "29 % unter üblich – im AH prüfen",
+"p": 1335,
+"R": 1885,
+"wert": 430650
+},
+{
+"id": 15419,
+"art": "flut",
+"text": "Markt geflutet (2.3x üblich) – nicht kaufen",
+"p": 3893,
+"R": 6999,
+"wert": 428628
+},
+{
+"id": 5637,
+"art": "steigt",
+"text": "Preisspitze (+1260 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 2040,
+"R": 113,
+"wert": 427794
+},
+{
+"id": 7067,
+"art": "faellt",
+"text": "fällt seit 6 Std. (-33 %)",
+"p": 5088,
+"R": 3000,
+"wert": 425952
+},
+{
+"id": 241650,
+"art": "faellt",
+"text": "fällt seit 6 Std. (-35 %)",
+"p": 5399,
+"R": 1400,
+"wert": 395901
 },
 {
 "id": 7082,
 "art": "tief",
-"text": "28 % unter üblich – im AH prüfen",
-"p": 23999,
-"R": 33516,
-"wert": 371163
+"text": "30 % unter üblich – im AH prüfen",
+"p": 23589,
+"R": 33515,
+"wert": 387114
 },
 {
-"id": 7911,
+"id": 250943,
 "art": "steigt",
-"text": "Preisspitze (+83 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 2589,
-"R": 1322,
-"wert": 366163
+"text": "Preisspitze (+90 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 35096,
+"R": 16768,
+"wert": 384888
 },
 {
-"id": 2776,
-"art": "leer",
-"text": "fast leergekauft (370 statt 1569) – Preisspitze: verkaufen, nicht kaufen",
-"p": 2100,
-"R": 1067,
-"wert": 360517
-},
-{
-"id": 6889,
-"art": "faellt",
-"text": "fällt seit 6 Std. (-29 %)",
-"p": 1066,
-"R": 229,
-"wert": 338985
-},
-{
-"id": 2592,
-"art": "steigt",
-"text": "Preisspitze (+32 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 341,
-"R": 215,
-"wert": 336546
-},
-{
-"id": 3860,
-"art": "steigt",
-"text": "Preisspitze (+29 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 1278,
-"R": 1090,
-"wert": 330880
-},
-{
-"id": 13444,
+"id": 248711,
 "art": "steigt",
 "text": "Preisspitze (+23 % in 6 Std.) – verkaufen, nicht nachkaufen",
-"p": 11500,
-"R": 7988,
-"wert": 330128
+"p": 18392,
+"R": 12000,
+"wert": 377128
+},
+{
+"id": 7081,
+"art": "steigt",
+"text": "Preisspitze (+349 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 7999,
+"R": 1319,
+"wert": 367400
+},
+{
+"id": 8838,
+"art": "steigt",
+"text": "Preisspitze (+16 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 1962,
+"R": 1416,
+"wert": 304122
+},
+{
+"id": 15416,
+"art": "tief",
+"text": "21 % unter üblich – im AH prüfen",
+"p": 8300,
+"R": 10455,
+"wert": 301700
+},
+{
+"id": 250341,
+"art": "steigt",
+"text": "Preisspitze (+15 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 17797,
+"R": 10884,
+"wert": 276500
+},
+{
+"id": 13443,
+"art": "steigt",
+"text": "Preisspitze (+57 % in 6 Std.) – verkaufen, nicht nachkaufen",
+"p": 6900,
+"R": 3885,
+"wert": 274365
 }
 ],
 "auftrag": [
 {
 "id": 12360,
-"text": "jetzt suchen – war 22 % unter üblich",
+"text": "jetzt suchen – war 19 % unter üblich",
 "wann": "jetzt",
-"wert": 2124175
+"wert": 1706302
 },
 {
 "id": 15409,
 "text": "oft billig um 2 Uhr (4 von 7 Tagen)",
 "wann": "2 Uhr",
 "h": 2,
-"wert": 1120080
+"wert": 1118227
 },
 {
 "id": 15407,
 "text": "oft billig um 10 Uhr (4 von 7 Tagen)",
 "wann": "10 Uhr",
 "h": 10,
-"wert": 1025960
+"wert": 1072587
 },
 {
 "id": 14342,
 "text": "oft billig um 2 Uhr (5 von 7 Tagen)",
 "wann": "2 Uhr",
 "h": 2,
-"wert": 974398
+"wert": 974848
 },
 {
 "id": 16203,
 "text": "oft billig um 2 Uhr (5 von 7 Tagen)",
 "wann": "2 Uhr",
 "h": 2,
-"wert": 823624
+"wert": 845509
 },
 {
 "id": 12363,
 "text": "oft billig um 5 Uhr (5 von 7 Tagen)",
 "wann": "5 Uhr",
 "h": 5,
-"wert": 643500
+"wert": 643494
 },
 {
 "id": 16006,
 "text": "jetzt suchen – war 21 % unter üblich",
 "wann": "jetzt",
-"wert": 617561
+"wert": 617189
 },
 {
 "id": 8170,
 "text": "oft billig um 22 Uhr (4 von 7 Tagen)",
 "wann": "22 Uhr",
 "h": 22,
-"wert": 572280
-},
-{
-"id": 15419,
-"text": "jetzt suchen – war 47 % unter üblich",
-"wann": "jetzt",
-"wert": 419333
+"wert": 573118
 },
 {
 "id": 15417,
-"text": "oft billig um 13 Uhr (3 von 7 Tagen)",
-"wann": "13 Uhr",
-"h": 13,
-"wert": 409201
+"text": "oft billig um 15 Uhr (3 von 7 Tagen)",
+"wann": "15 Uhr",
+"h": 15,
+"wert": 418956
+},
+{
+"id": 11176,
+"text": "oft billig um 4 Uhr (3 von 7 Tagen)",
+"wann": "4 Uhr",
+"h": 4,
+"wert": 364870
 }
 ],
 "regel": {

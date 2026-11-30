@@ -106,18 +106,25 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
         if not heute:
             continue
         menge = max(1, int(vt * 0.1))          # was man realistisch kaufen/verkaufen kann: 10 % vom Tagesumsatz
+        st_ = stamm.get(str(iid)) if isinstance(stamm, dict) else None
+        ausruestung = isinstance(st_, dict) and st_.get("k") in ("Rüstung", "Waffe")
         # --- verpasst: tiefster Preis (Kauf) und höchster Preis (Verkauf) der letzten 24 Std.
-        tief = min(heute, key=lambda x: x[1])
-        if tief[1] <= R * KAUF_TIEF:
+        # 30.11. W8 (Robuste Preise): nie das einzelne Tagestief – erst ab 2 Stunden unter der Grenze, Preis = zweitbilligste Stunde
+        tiefs = sorted((x for x in heute if x[1] <= R * KAUF_TIEF), key=lambda x: x[1])
+        if len(tiefs) >= 2 and not ausruestung:
+            tief = tiefs[1]
             n = min(menge, max(tief[3], 1))
             g = int((R * 0.95 - tief[1]) * n)
             if g >= MIN_GEWINN:
                 verpasst.append({"id": iid, "art": "kauf", "p": tief[1], "R": int(R), "t": tief[0], "h": _std(tief[0]), "n": n, "gewinn": g})
         # Verkaufs-Hoch nur mit echten Verkäufen (geschätzter Verkaufspreis der Stunde >= 115 % und Stück verkauft)
+        # 30.11. W8: mind. 2 Stunden mit echten Verkäufen über der Grenze, Preis höchstens 115 % vom echten 7-Tage-VK, keine Ausrüstung
         hochs = [x for x in heute if x[4] >= R * VERK_HOCH and x[5] > 0]
-        if hochs:
+        if len(hochs) >= 2 and not ausruestung:
             n = min(menge, sum(x[5] for x in hochs))
             vp = int(median([x[4] for x in hochs]))
+            if k.get("vp"):
+                vp = min(vp, int(k["vp"] * 1.15))
             g = int((vp * 0.95 - R) * n)
             if g >= MIN_GEWINN:
                 bst = max(hochs, key=lambda x: x[5])
@@ -173,10 +180,14 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
     sig = signale_pruefen(ordner, reihen, jetzt, blick, zus, idx)
     zyk, zyk_gold = zyklen(reihen, jetzt, kenn)
     try:
+        th = tageshoch(reihen, jetzt, kenn, stamm)
+    except Exception as e:  # nie die Datendatei verhindern
+        print("Tageshoch fehlgeschlagen:", e); th = []
+    try:
         schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm)
     except Exception as e:  # nie die Datendatei verhindern
         print("Schatten-Handel fehlgeschlagen:", e)
-    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
+    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
             "regel": {"kaufTief": KAUF_TIEF, "verkHoch": VERK_HOCH, "minUmsatz": MIN_UMSATZ, "flut": FLUT}}
 
 
@@ -560,3 +571,89 @@ def schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm):
     with open(os.path.join(ordner, "schatten.json"), "w", encoding="utf-8") as f:
         json.dump(erg, f, ensure_ascii=False, separators=(",", ":"))
     return erg
+
+
+# ---------------------------------------------------------------- Tageshoch für Massenware (W1, „ja“ Alex 30.11. 23:33; ABSPRACHEN #29)
+# Alex 30.11. 00:33: bei Massenware (sehr viel Umsatz) kein Labor nötig – aus den letzten Tagen: wird das Tageshoch erreicht,
+# wann, wie hoch im Schnitt → Kaufgrenze = Tageshoch × 0,95 / 1,10 und Verkauf im Hoch.
+# Tageshoch eines Tages = 90-%-Wert der stündlichen Mindestpreise (keine Einzelspitze, Robuste Preise). Kreislauf-Probe ungesehen:
+# Grenze aus den 3 Vortagen, Kauf in der ersten Stunde mit Mindestpreis <= Grenze, Erfolg = in 24 Std. mind. 2 Stunden mit echtem
+# Verkaufs-Median >= Tageshoch. Aufgenommen wird ein Item nur mit >= TH_MIN_FAELLE Kauftagen und Quote >= TH_QUOTE
+# (Wochenanalyse 30.11.: Magiestoff 12/12, Schweres Leder 11/12, Elementarerde 10/10, Dickes Leder 9/11, Blindkraut 7/9 –
+# Unverwüstliches Leder nur 6/11 → nicht dabei).
+TH_MIN_STK = 1500       # Verkäufe/Tag (kennzahlen vt) – Elementarerde (~1 600–2 000/Tag) gehört laut W1 dazu
+TH_MIN_UMSATZ = 300000  # 30g Umsatz/Tag
+TH_MIN_FAELLE = 7
+TH_QUOTE = 0.75
+TH_SPANNE = 1.07        # Tageshoch mind. 7 % über dem Tagestief, sonst lohnt es nicht
+KEIN_TH = ("Projektil", "Rüstung", "Waffe", "Rezept", "Behälter", "Köcher")
+
+
+def _q(werte, anteil):
+    w = sorted(werte)
+    return w[min(len(w) - 1, int(round(anteil * (len(w) - 1))))]
+
+
+def tageshoch(reihen, jetzt, kenn, stamm=None):
+    stamm = stamm or {}
+    heute = dt.datetime.fromtimestamp(jetzt, dt.timezone.utc).astimezone(BERLIN).strftime("%Y-%m-%d")
+    out = []
+    for iid, pkt in reihen.items():
+        k = kenn.get(str(iid)) or {}
+        vt, vp = k.get("vt") or 0, k.get("vp") or 0
+        if vt < TH_MIN_STK or vt * vp < TH_MIN_UMSATZ:
+            continue
+        st = stamm.get(str(iid)) if isinstance(stamm, dict) else None
+        if isinstance(st, dict) and st.get("k") in KEIN_TH:
+            continue
+        tage = defaultdict(list)
+        for x in pkt:
+            lok = dt.datetime.fromtimestamp(x[0], dt.timezone.utc).astimezone(BERLIN)
+            tage[lok.strftime("%Y-%m-%d")].append((x[0], lok.hour, x[1], x[4]))
+        liste = []
+        for tag in sorted(tage):
+            x = tage[tag]
+            if len(x) < 15:
+                continue
+            mins = [m for (_u, _h, m, _v) in x]
+            bl = defaultdict(list)
+            for (_u, h, m, _v) in x:
+                bl[h // 3].append(m)
+            bmed = {b: median(v) for b, v in bl.items()}
+            liste.append({"tag": tag, "hoch": _q(mins, 0.9), "tief": _q(mins, 0.1), "hb": max(bmed, key=bmed.get) * 3,
+                          "tb": min(bmed, key=bmed.get) * 3, "x": sorted(x)})
+        if len(liste) < 6:
+            continue
+        verk = [(u, v) for (u, _m, _q2, _b, v, s) in pkt if v > 0 and s > 0]
+        n = ok = 0
+        gew = []
+        for i in range(3, len(liste)):
+            ref = median([d["hoch"] for d in liste[i - 3:i]])
+            kg = ref * 0.95 / 1.10
+            kauf = next(((u, m) for (u, _h, m, _v) in liste[i]["x"] if m <= kg), None)
+            if not kauf:
+                continue
+            fut = [v for (u, v) in verk if kauf[0] < u <= kauf[0] + 24 * 3600]
+            if not fut and kauf[0] > jetzt - 24 * 3600:
+                continue        # Ergebnis noch offen
+            n += 1
+            if sum(1 for v in fut if v >= ref) >= 2:
+                ok += 1
+                gew.append(ref * 0.95 - kauf[1])
+        if n < TH_MIN_FAELLE or ok / n < TH_QUOTE:
+            continue
+        fertig = [d for d in liste if d["tag"] != heute][-7:]
+        hoch = int(median([d["hoch"] for d in fertig[-3:]]))
+        tief = int(median([d["tief"] for d in fertig]))
+        if hoch < tief * TH_SPANNE:
+            continue
+        if vp and hoch > vp * 1.15:
+            hoch = int(vp * 1.15)       # Robuste Preise: Ziel nie über 115 % vom echten 7-Tage-VK
+        hb = max(set(d["hb"] for d in fertig), key=[d["hb"] for d in fertig].count)
+        tb = max(set(d["tb"] for d in fertig), key=[d["tb"] for d in fertig].count)
+        trend = round((fertig[-1]["hoch"] / fertig[0]["hoch"] - 1) * 100) if fertig[0]["hoch"] else 0
+        out.append({"id": iid, "hoch": hoch, "kaufBis": int(hoch * 0.95 / 1.10), "tief": tief, "hh": [hb, hb + 3], "th": [tb, tb + 3],
+                    "faelle": n, "ok": ok, "quote": round(ok / n * 100), "gewinn": int(median(gew)) if gew else 0, "trend": trend,
+                    "menge": max(1, int(vt * 0.6))})
+    out.sort(key=lambda z: -(z["quote"] * 1000 + z["faelle"]))
+    return out[:25]

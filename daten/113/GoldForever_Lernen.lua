@@ -15,6 +15,7 @@ regel = {
   dip = { flut = 225, tiefs = 1, erh = 50, minGewinn = 1000, fall = 4, rabatt = 15, minUmsatz = 10 }, -- 29.11. 22:30 Kombi-Suche (Prüfen 260 statt 188 Käufe, 96g statt 71g, Quote 91,9 %, Verl. −5,7g statt −5,0g)
 },
 aenderungen = {
+  { t = 1796078293, k = "item/plan (W6)", alt = "264085 bewaehrt + Plan immer · 5631 vorsicht · 2319 trend steigt", neu = "264085 neutral, Plan-Eintrag weg · 5631 ohne Vorsicht · 2319 ohne Trend", erwartung = "Instabiler Auslöser verkauft mit Gewinn statt aufs Ziel zu warten (Woche: 6 Verkäufe -58s); Wuttrank wieder kaufbar", beleg = "Wochenanalyse 30.11.: 264085 10/15 (67 %), 6 Abbrüche; 5631 8/10 (+60s); N4 verworfen (Hoch -12 %)", von = "LOGIK nach „ja alle“ (W1–W8) von Alex 30.11. 23:33" },
   { t = 1796077500, k = "dip.flut/minUmsatz", alt = "flut 200 · minUmsatz 20", neu = "flut 225 · minUmsatz 10", erwartung = "Labor Prüfen zusammen: 518 statt 463 Käufe, 540g statt 473g, Quote 90,7 %, Verluste -47g statt -41g", beleg = "Wächter 30.11. V1+V2, Kombination LOGIK 23:05", von = "LOGIK nach „ja V1, V2“ von Alex 23:22" },
   { t = 1795991400, k = "dip.erh/tiefs", alt = "erh 70 · tiefs 2", neu = "erh 50 · tiefs 1", erwartung = "Prüfen 260 statt 188 Käufe, +96g statt +71g, Quote 91,9 %, Verluste −5,7g statt −5,0g", beleg = "Labor-Kombination 29.11. 22:30 (80 Kombinationen)", von = "LOGIK auf Wunsch Alex" },
   { t = 1795990800, k = "waechter.zyklusQuote", alt = 70, neu = 40, erwartung = "Zyklen kaufbar: Treffer je Fenster-Scan 9 % -> 19 %, ca. 3g -> 6g/Tag", beleg = "Prüfstand zyk3 29.11. 22:15 (7 Testtage, kaufBis = Median der Stunden-Mindestpreise)", von = "LOGIK auf Wunsch Alex" },
@@ -40,7 +41,6 @@ item = {
   [4338] = { s = "bewaehrt", g = "Stoffe" },       -- Magiestoff +4g 76s, 31/31
   [4304] = { s = "bewaehrt", g = "Leder" },        -- Dickes Leder +4g 29s, 35/35, Aufwaertstrend
   [7067] = { s = "bewaehrt", g = "Woche" },        -- Elementarerde +2g 82s, Di -> Sa
-  [264085] = { s = "bewaehrt", g = "Verfügungen" }, -- Handwerksverfuegung: Instabiler Ausloeser 50s -> 82-84s
   [8167] = { s = "vorsicht" },   -- Schildkroetenschuppe (Absturz, 0/3)
   [277501] = { s = "vorsicht" }, -- Schriftrolle der Durchdringung: Grosser Frost (-65 %)
   [279982] = { s = "vorsicht" },
@@ -53,7 +53,6 @@ item = {
   [6358] = { s = "vorsicht" },   -- Oeliges Schwarzmaul (faellt)
   [14047] = { s = "vorsicht" },  -- Runenstoff (faellt)
   [1015] = { s = "vorsicht", g = "Wächter 27.11.: geflutet (2,2x üblich), Preis fällt", bis = 1795967531 }, -- Magere Wolfflanke
-  [5631] = { s = "vorsicht", g = "Wächter 27.11.: 2 Verluste in Folge" }, -- Wuttrank
   [13447] = { s = "vorsicht", g = "Wächter 27.11.: Einbruch (79 % vom 7-Tage-Median, Trend -21 %)" }, -- Elixier der Weisen
   [13930] = { s = "vorsicht", g = "Wächter 27.11.: geflutet (2,1x üblich), Preis fällt", bis = 1795967531 }, -- Rotkiemenfilet
   [213546] = { s = "vorsicht", g = "Wächter 27.11.: geflutet (2,2x üblich), Preis fällt", bis = 1795967531 }, -- Schriftrolle: SCHUBIDU
@@ -64,11 +63,10 @@ plan = {
   items = {
     { id = 7067, g = "Woche", kauf = "Di Mi", verk = "Sa So", kp = 88, vp = 112, max = 400, kaufH = { 18, 22 }, verkH = { 23, 3 } },
     { id = 2592, g = "Woche", kauf = "Di Mi Do", verk = "Fr", kp = 85, vp = 110, max = 250, kaufH = { 23, 3 }, verkH = { 13, 17 } },
-    { id = 2319, g = "Woche", trend = "steigt", kauf = "Di Mi", verk = "Fr", kp = 85, vp = 110, max = 250, kaufH = { 23, 3 }, verkH = { 12, 16 } },
+    { id = 2319, g = "Woche", kauf = "Di Mi", verk = "Fr", kp = 85, vp = 110, max = 250, kaufH = { 23, 3 }, verkH = { 12, 16 } },
     { id = 8839, g = "Woche", trend = "steigt", kauf = "Di Mi", verk = "Sa So", kp = 90, vp = 110, max = 150, kaufH = { 21, 1 }, verkH = { 14, 18 } },
     { id = 13465, g = "Woche", kauf = "Fr", verk = "Di", kp = 90, vp = 112, max = 150, kaufH = { 14, 18 }, verkH = { 0, 4 } },
     { id = 13463, g = "Woche", kauf = "Fr", verk = "Di", kp = 90, vp = 110, max = 150, kaufH = { 6, 10 }, verkH = { 22, 2 } },
-    { id = 264085, g = "Verfügungen", kauf = "immer", verk = "immer", kp = 65, vp = 95, max = 20 },
   },
 },
 }

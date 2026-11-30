@@ -6,9 +6,11 @@ GoldForever_Lernen.lua regel.dip, Leitplanken wie GF.DIP_LEIT) die neueste Stund
 ans Handy. Kostet keine Claude-Tokens. Ohne Secret NTFY_TOPIC wird nichts gesendet (nur Ausgabe im Log).
 
 Je Item höchstens eine Meldung in 12 Std. (Stand in daten/<haus>/melden.json). Nur Stapelware (keine Ausrüstung).
-Preis = billigstes Angebot der Stunde (wie Labor/Addon); Menge = 2,5 % Tagesabsatz, höchstens so viel, wie nahe am
-billigsten Preis angeboten wird (stueck_bis_5pct). Gold-Budget kennt nur das Addon – die Meldung ist ein Hinweis,
-entscheiden und kaufen tut das Addon am AH.
+Preis = billigstes Angebot der Stunde (wie Labor/Addon). 2.90 W7 (ja Alex 30.11. 23:33): Menge wie das Addon 2.89 nach Gold
+(25 %, bei bewährter Erholung bzw. Quote 50 %), höchstens 60 % vom Tagesabsatz und was nahe am billigsten Preis angeboten
+wird (stueck_bis_5pct), nie weniger als die alte Probe-Menge. Das Gold kennt GitHub nicht: Richtwert GF_GOLD (Standard 40g,
+= Gold aller Chars laut Wochenanalyse 30.11.). Zyklen mit derselben Quote (Lern-Datei regel.waechter.zyklusQuote) und Grenze
+(max(kaufBis, Verkauf × 0,95 / 1,10)) wie das Addon, dazu die Tageshoch-Käufe (W1). Die Meldung bleibt ein Hinweis.
 """
 import csv, json, os, re, statistics, sys, time, urllib.request
 
@@ -25,6 +27,26 @@ SPERRE = 12 * 3600
 SUMME = int(float(os.environ.get("GF_MELDEN_GOLD", "3")) * 10000)
 EINZEL = int(float(os.environ.get("GF_MELDEN_EINZEL", "2")) * 10000)
 PAUSE = 3 * 3600
+GOLD = int(float(os.environ.get("GF_GOLD", "40")) * 10000)
+
+
+def zyklus_quote():
+    pfad = os.path.join(ORDNER, "GoldForever_Lernen.lua")
+    if os.path.exists(pfad):
+        m = re.search(r"\bwaechter\s*=\s*\{[^}]*zyklusQuote\s*=\s*(\d+)", open(pfad, encoding="utf-8").read())
+        if m:
+            return int(m.group(1))
+    return 40
+
+
+def menge_gold(preis, vt, da, bewaehrt, alt):
+    """2.89-Menge: Anteil vom Gold, höchstens 60 % Tagesabsatz und Angebot am Tiefpreis, mindestens die alte Probe-Menge."""
+    n = int(GOLD * (50 if bewaehrt else 25) / 100 / max(1, preis))
+    n = min(n, int(vt * 0.6)) if vt else n
+    n = max(1, n, alt)
+    if da and da < n:
+        n = da
+    return n
 
 
 def regel():
@@ -79,9 +101,8 @@ def chancen():
             stueck = int(ziel * 0.95) - p
             if stueck * 100 < p * P["rend"]:
                 continue
-            menge = max(1, min(int(P["max"]), int(vt * P["anteil"] / 100)))
-            if da and da < menge:
-                menge = da
+            alt = max(1, min(int(P["max"]), int(vt * P["anteil"] / 100)))
+            menge = menge_gold(kauf_bis, vt, da, dip >= 3 and erh * 100 >= dip * 80, alt)
             gewinn = stueck * menge
             if gewinn < P["minGewinn"]:
                 continue
@@ -97,9 +118,10 @@ def chancen():
             for z in csv.DictReader(f):
                 akt[z["item_id"]] = z
         schon = {x["id"] for x in out}
+        zq = zyklus_quote()
         for zy in W.get("zyklen") or []:
             iid = str(zy["id"]); kh = zy.get("kh") or [0, 0]
-            if iid in schon or not (kh[0] <= h < kh[1]) or (zy.get("quote") or 0) < 70:
+            if iid in schon or not (kh[0] <= h < kh[1]) or (zy.get("quote") or 0) < zq:
                 continue
             z = akt.get(iid)
             if not z:
@@ -108,9 +130,11 @@ def chancen():
                 p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)
             except ValueError:
                 continue
-            if p > zy["kaufBis"] or p < 100:
+            grenze = max(zy["kaufBis"], int(zy["verkauf"] * 0.95 / 1.10))
+            if p > grenze or p < 100 or zy["verkauf"] * 0.95 < p * 1.10:
                 continue
-            menge = max(1, min(int(zy.get("menge") or 1), da or 1))
+            vt = (kz["items"].get(iid) or {}).get("vt") or 0
+            menge = menge_gold(grenze, max(vt, zy.get("menge") or 1), da, (zy.get("quote") or 0) >= 60, 1)
             gewinn = int((zy["verkauf"] * 0.95 - p) * menge)
             if gewinn < P["minGewinn"]:
                 continue
@@ -118,8 +142,28 @@ def chancen():
             out.append(dict(id=iid, name=(s_.get("n") if isinstance(s_, dict) else None) or iid, p=p, kauf_bis=zy["kaufBis"], ziel=zy["verkauf"],
                             n=menge, gewinn=gewinn, rabatt=0, erh=zy.get("treffer"), dip=zy.get("tage"), zyklus=True,
                             vh=zy.get("vh")))
+        # 2.90 W1: Massenware im Tageshoch (wie Addon: frischer Preis <= kaufBis, Ziel = Hoch, Menge nach Gold)
+        schon = {x["id"] for x in out}
+        for th in W.get("tageshoch") or []:
+            iid = str(th["id"])
+            z = akt.get(iid)
+            if iid in schon or not z:
+                continue
+            try:
+                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)
+            except ValueError:
+                continue
+            if p > th["kaufBis"] or p < 1 or th["hoch"] * 0.95 < p * 1.10:
+                continue
+            menge = menge_gold(th["kaufBis"], th.get("menge") or 0, da, (th.get("quote") or 0) >= 90, 1)
+            gewinn = int((th["hoch"] * 0.95 - p) * menge)
+            if gewinn < P["minGewinn"]:
+                continue
+            s_ = stamm.get(iid) or {}
+            out.append(dict(id=iid, name=(s_.get("n") if isinstance(s_, dict) else None) or iid, p=p, kauf_bis=th["kaufBis"], ziel=th["hoch"],
+                            n=menge, gewinn=gewinn, rabatt=0, erh=th.get("ok"), dip=th.get("faelle"), tageshoch=True, vh=th.get("hh")))
     except Exception as e:
-        print("melden: Zyklen nicht lesbar", e)
+        print("melden: Zyklen/Tageshoch nicht lesbar", e)
     out.sort(key=lambda x: -x["gewinn"])
     return out
 
@@ -148,7 +192,7 @@ def main():
         print(f"  {x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} (jetzt {geld(x['p'])}), Ziel {geld(x['ziel'])}, +{geld(x['gewinn'])}")
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic and knaller and neu and jetzt - letzte >= PAUSE:
-        zeilen = [f"{'★ ' if x in neu else ''}{'Zyklus · ' if x.get('zyklus') else ''}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])}"
+        zeilen = [f"{'★ ' if x in neu else ''}{'Zyklus · ' if x.get('zyklus') else ('Tageshoch · ' if x.get('tageshoch') else '')}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])}"
                   f"{(' (Verkauf ' + str(x['vh'][0]) + '–' + str(x['vh'][1]) + ' Uhr)') if x.get('vh') else ''} (+{geld(x['gewinn'])})" for x in liste[:8]]
         if len(liste) > 8:
             zeilen.append(f"… und {len(liste) - 8} weitere")

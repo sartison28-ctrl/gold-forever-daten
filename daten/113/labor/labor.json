@@ -1,0 +1,298 @@
+{
+ "stand": "2026-11-30T03:00:00",
+ "regel": {
+  "rabatt": 15.0,
+  "tiefs": 1,
+  "erh": 50,
+  "flut": 200.0,
+  "fall": 4.0,
+  "rend": 10,
+  "minGewinn": 1000.0,
+  "minUmsatz": 20,
+  "anteil": 2.5,
+  "max": 100,
+  "budget": 75,
+  "trendRef": -10
+ },
+ "lernen": {
+  "n": 417,
+  "quote": 90.4,
+  "gold": 4453396,
+  "verlust": -250876
+ },
+ "pruefen": {
+  "n": 407,
+  "quote": 91.6,
+  "gold": 4355878,
+  "verlust": -258835
+ },
+ "tag3": {
+  "n": 169,
+  "quote": 95.9,
+  "gold": 1818198,
+  "verlust": -19692
+ },
+ "blockaden": {
+  "tiefs": {
+   "n": 11,
+   "gold": 116773
+  },
+  "minGewinn": {
+   "n": 331,
+   "gold": 148233
+  },
+  "flut": {
+   "n": 176,
+   "gold": 3096861
+  },
+  "rabatt": {
+   "n": 169,
+   "gold": 1896869
+  },
+  "erh": {
+   "n": 128,
+   "gold": 1763844
+  },
+  "fall": {
+   "n": 37,
+   "gold": 532896
+  },
+  "minUmsatz": {
+   "n": 81,
+   "gold": 788938
+  },
+  "rend": {
+   "n": 5,
+   "gold": 24583
+  }
+ },
+ "varianten": [
+  {
+   "k": "rabatt",
+   "alt": 15.0,
+   "neu": 12.0,
+   "lern": {
+    "n": 457,
+    "quote": 91.0,
+    "gold": 4671666,
+    "verlust": -333598
+   },
+   "pruef": {
+    "n": 454,
+    "quote": 91.6,
+    "gold": 4387025,
+    "verlust": -336417
+   }
+  },
+  {
+   "k": "rabatt",
+   "alt": 15.0,
+   "neu": 18.0,
+   "lern": {
+    "n": 344,
+    "quote": 90.4,
+    "gold": 3981753,
+    "verlust": -188372
+   },
+   "pruef": {
+    "n": 336,
+    "quote": 92.3,
+    "gold": 3727982,
+    "verlust": -126436
+   }
+  },
+  {
+   "k": "tiefs",
+   "alt": 1,
+   "neu": 2,
+   "lern": {
+    "n": 413,
+    "quote": 90.3,
+    "gold": 4417207,
+    "verlust": -250876
+   },
+   "pruef": {
+    "n": 402,
+    "quote": 91.8,
+    "gold": 4290691,
+    "verlust": -256440
+   }
+  },
+  {
+   "k": "erh",
+   "alt": 50,
+   "neu": 55,
+   "lern": {
+    "n": 386,
+    "quote": 90.7,
+    "gold": 4136564,
+    "verlust": -206599
+   },
+   "pruef": {
+    "n": 372,
+    "quote": 93.0,
+    "gold": 3989946,
+    "verlust": -186905
+   }
+  },
+  {
+   "k": "flut",
+   "alt": 200.0,
+   "neu": 175.0,
+   "lern": {
+    "n": 393,
+    "quote": 90.1,
+    "gold": 4356216,
+    "verlust": -229362
+   },
+   "pruef": {
+    "n": 386,
+    "quote": 91.7,
+    "gold": 4079895,
+    "verlust": -228309
+   }
+  },
+  {
+   "k": "flut",
+   "alt": 200.0,
+   "neu": 225.0,
+   "lern": {
+    "n": 429,
+    "quote": 90.4,
+    "gold": 4567987,
+    "verlust": -280763
+   },
+   "pruef": {
+    "n": 421,
+    "quote": 91.7,
+    "gold": 4631263,
+    "verlust": -268618
+   }
+  },
+  {
+   "k": "fall",
+   "alt": 4.0,
+   "neu": 3.0,
+   "lern": {
+    "n": 402,
+    "quote": 91.3,
+    "gold": 4308606,
+    "verlust": -244803
+   },
+   "pruef": {
+    "n": 392,
+    "quote": 91.6,
+    "gold": 4155763,
+    "verlust": -232672
+   }
+  },
+  {
+   "k": "fall",
+   "alt": 4.0,
+   "neu": 5.0,
+   "lern": {
+    "n": 426,
+    "quote": 90.6,
+    "gold": 4516043,
+    "verlust": -250876
+   },
+   "pruef": {
+    "n": 415,
+    "quote": 91.1,
+    "gold": 4451125,
+    "verlust": -297334
+   }
+  },
+  {
+   "k": "rend",
+   "alt": 10,
+   "neu": 8,
+   "lern": {
+    "n": 418,
+    "quote": 90.4,
+    "gold": 4467481,
+    "verlust": -250876
+   },
+   "pruef": {
+    "n": 407,
+    "quote": 91.6,
+    "gold": 4353528,
+    "verlust": -258835
+   }
+  },
+  {
+   "k": "rend",
+   "alt": 10,
+   "neu": 12,
+   "lern": {
+    "n": 412,
+    "quote": 90.8,
+    "gold": 4503327,
+    "verlust": -250876
+   },
+   "pruef": {
+    "n": 404,
+    "quote": 91.6,
+    "gold": 4361749,
+    "verlust": -258835
+   }
+  },
+  {
+   "k": "minGewinn",
+   "alt": 1000.0,
+   "neu": 2000.0,
+   "lern": {
+    "n": 362,
+    "quote": 90.1,
+    "gold": 4447362,
+    "verlust": -255480
+   },
+   "pruef": {
+    "n": 347,
+    "quote": 90.8,
+    "gold": 4414334,
+    "verlust": -264908
+   }
+  },
+  {
+   "k": "minUmsatz",
+   "alt": 20,
+   "neu": 10,
+   "lern": {
+    "n": 460,
+    "quote": 90.9,
+    "gold": 4784708,
+    "verlust": -256007
+   },
+   "pruef": {
+    "n": 437,
+    "quote": 90.2,
+    "gold": 4661915,
+    "verlust": -272306
+   }
+  },
+  {
+   "k": "minUmsatz",
+   "alt": 20,
+   "neu": 30,
+   "lern": {
+    "n": 408,
+    "quote": 90.7,
+    "gold": 4388488,
+    "verlust": -249972
+   },
+   "pruef": {
+    "n": 394,
+    "quote": 92.9,
+    "gold": 4233261,
+    "verlust": -248966
+   }
+  }
+ ],
+ "empfehlung": {
+  "k": "minUmsatz",
+  "alt": 20,
+  "neu": 10,
+  "plus": 637349
+ }
+}

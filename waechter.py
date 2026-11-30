@@ -187,7 +187,20 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
         schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm)
     except Exception as e:  # nie die Datendatei verhindern
         print("Schatten-Handel fehlgeschlagen:", e)
-    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
+    # 2.91 (#9, ja Alex 30.11. 23:47): Schatten-Handel kompakt ins Addon – Quote je Bereich|Block|Stufe und Bereich|Stufe
+    sch = {}
+    try:
+        sj = json.load(open(os.path.join(ordner, "schatten.json"), encoding="utf-8"))
+        sch = {"bz": {x["k"]: x["quote"] for x in sj.get("bereichZeit", []) if x.get("n", 0) >= 10},
+               "b": {x["k"]: x["quote"] for x in sj.get("bereich", []) if x.get("n", 0) >= 10},
+               "stufen": sorted({x["k"] for x in sj.get("stufe", [])})}
+    except Exception as e:
+        print("Schatten kompakt fehlgeschlagen:", e)
+    try:
+        rh = rhythmus(reihen, jetzt, kenn, stamm)
+    except Exception as e:  # nie die Datendatei verhindern
+        print("Rhythmus fehlgeschlagen:", e); rh = []
+    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "rhythmus": rh, "schatten": sch, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
             "regel": {"kaufTief": KAUF_TIEF, "verkHoch": VERK_HOCH, "minUmsatz": MIN_UMSATZ, "flut": FLUT}}
 
 
@@ -657,3 +670,64 @@ def tageshoch(reihen, jetzt, kenn, stamm=None):
                     "menge": max(1, int(vt * 0.6))})
     out.sort(key=lambda z: -(z["quote"] * 1000 + z["faelle"]))
     return out[:25]
+
+
+# ---------------------------------------------------------------- 2.91 W5 Rhythmus Woche / Wochenende (Wochenanalyse 30.11. h,
+# ja Alex 30.11. 23:47). „Woche“ = Mo 0 – Fr 12 Uhr, „Wochenende“ = Fr 12 – Mo 0 Uhr (claude/vorschlag-rhythmus.md).
+# Ein Item kommt nur rein, wenn in den letzten 2 abgeschlossenen Wochen der Median der Stunden-Mindestpreise am Wochenende
+# in DIESELBE Richtung um >= 5 % von der Woche davor abwich. Kauf im billigen Abschnitt, Verkauf im teuren; nur als Probe.
+RH_MIN_UMSATZ = 200
+RH_MIN_ABW = 0.05
+# Nur die 9 Items, die Alex mit W5 freigegeben hat; erwartete Richtung: "we" = am Wochenende teurer, "woche" = billiger am WE
+RH_ITEMS = {8846: "we", 2592: "we", 8839: "we", 7067: "we",                 # Gromsblut, Wollstoff, Blindkraut, Elementarerde
+            16204: "woche", 13466: "woche", 11137: "woche", 11176: "woche", 12808: "woche"}  # Illusions-, Pestblüte, Visionen-, Traumstaub, Essenz d. Untodes
+
+
+def _abschnitt(u):
+    lok = dt.datetime.fromtimestamp(u, dt.timezone.utc).astimezone(BERLIN)
+    wt, h = lok.weekday(), lok.hour           # Mo = 0
+    we = wt >= 5 or (wt == 4 and h >= 12)
+    # Wochen-Schlüssel: Montag der Woche, zu der die Woche gehört; das Wochenende gehört zur selben Woche
+    mo = (lok - dt.timedelta(days=wt)).strftime("%Y-%m-%d")
+    return mo, ("we" if we else "woche")
+
+
+def rhythmus(reihen, jetzt, kenn, stamm=None):
+    stamm = stamm or {}
+    lok_jetzt = dt.datetime.fromtimestamp(jetzt, dt.timezone.utc).astimezone(BERLIN)
+    mo_jetzt = (lok_jetzt - dt.timedelta(days=lok_jetzt.weekday())).strftime("%Y-%m-%d")
+    out = []
+    for iid, pkt in reihen.items():
+        if int(iid) not in RH_ITEMS:
+            continue
+        k = kenn.get(str(iid)) or {}
+        w = defaultdict(lambda: defaultdict(list))
+        for x in pkt:
+            mo, ab = _abschnitt(x[0])
+            w[mo][ab].append(x[1])
+        wochen = [mo for mo in sorted(w) if mo < mo_jetzt and len(w[mo]["woche"]) >= 24 and len(w[mo]["we"]) >= 24]
+        if len(wochen) < 2:
+            continue
+        abw = []
+        for mo in wochen[-2:]:
+            mw, mwe = median(w[mo]["woche"]), median(w[mo]["we"])
+            abw.append((mwe / mw - 1) if mw else 0)
+        if not all(a >= RH_MIN_ABW for a in abw) and not all(a <= -RH_MIN_ABW for a in abw):
+            continue
+        letzte = w[wochen[-1]]
+        billig = "woche" if abw[0] > 0 else "we"
+        if (RH_ITEMS[int(iid)] == "we") != (billig == "woche"):
+            continue                                   # Richtung hat sich gedreht -> diese Woche kein Rhythmus
+        teuer = "we" if billig == "woche" else "woche"
+        kauf = int(median(letzte[billig]))
+        verk = int(median(letzte[teuer]))
+        vp = k.get("vp")
+        if vp and verk > vp * 1.15:
+            verk = int(vp * 1.15)
+        kauf = min(kauf, int(verk * 0.95 / 1.10))     # immer >= 10 % nach Gebühr
+        if kauf < 1 or verk * 0.95 < kauf * 1.10:
+            continue
+        out.append({"id": iid, "billig": billig, "probe": True, "kaufBis": kauf, "verkauf": verk, "abw": [round(a * 100) for a in abw],
+                    "menge": max(1, int((k.get("vt") or 0) * 0.3))})
+    out.sort(key=lambda r: -abs(r["abw"][0]) - abs(r["abw"][1]))
+    return out[:30]

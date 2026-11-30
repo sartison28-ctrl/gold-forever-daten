@@ -2,7 +2,7 @@
 -- kaufH/verkH = billigstes/teuerstes 4-Std.-Fenster je Item (GitHub-Stundendaten 15.–23.11., p10 je Stunde relativ zum Tagesmedian, Ortszeit).
 -- Quelle: claude/wochenanalyse-2026-11-23.md + Investment Alex 23.11. (Instabiler Ausloeser). Gilt bis zur naechsten Analyse (Mo 30.11.).
 GoldForeverLernen = {stand = "2026-11-23T18:50Z", t = 1795459800, standText = "Mo 23.11.",
-waechter = { t = 1795967370, text = "29.11. 16:55" },
+waechter = { t = 1796075611, text = "30.11. 22:55" },
 regel = {
   -- 2.81 (Backtest 27.11.): Rabatt-Staffel, Preissturz bei liquiden Items = Kaufchance (Wochenanalyse stellt nach)
   kauf = { minPreis = 100, minStueck = 25, minProzent = 15, minGewinn = 10000, maxStueck = 250, maxBewaehrt = 400, trend = -15,
@@ -21,16 +21,16 @@ aenderungen = {
   { t = 1795967370, k = "dip.flut", alt = 150, neu = 175, erwartung = "Lernen +10g 91s 56c, Prüfen +4g 57s 96c, Quote 92.2 %", beleg = "Labor 29.11.", von = "Wächter" },
 },
 -- 2.81: Bericht (Waechter/Analyse) – Addon zeigt ihn einmal im Chat, /gf bericht zeigt alles
-bericht = { t = 1795967370, von = "Wächter", text = "So 29.11.",
-  gut = "1g 57s 36c realisiert in 24 Std.: Hand 1g 36s 92c, Sniper 20s 44c; Dip, Kaufplan, Raid noch ohne Verkauf",
-  schlecht = "Größte Blockade Erholung (80 %): 106 Käufe, 55g 1s entgangen · 81 offene Positionen, Elixier der Weisen 137 Std.",
-  tun = "GF_Start.bat + /reload, Vollscan, Dip-Käufe kaufen und 24 Std. einstellen; Ladenhüter neu einstellen",
+bericht = { t = 1796075611, von = "Wächter", text = "Mo 30.11.",
+  gut = "7g 91s 74c realisiert in 24 Std.: Dip 7g 45s 1c (602 Stk.), Reset 1g 31s 21c, Kaufplan 11s 25c, Invest -95s 73c; Zyklus und Unterbieter noch ohne Verkauf",
+  schlecht = "Größte Blockade Flut-Grenze (200 %): 184 Käufe, 318g 23s entgangen · Verlust Instabiler Auslöser (Invest) 3x -19s 15c",
+  tun = "GF_Start.bat + /reload, Vollscan, Top-Käufe prüfen · Test: Passt der Einsatz bei den Top-Karten (bis 25 %/50 % vom Gold)? · Vorschläge: V1 dip.minUmsatz 20 auf 10, V2 dip.flut 200 auf 225 - Antwort im Chat",
   item = {
-    [13447] = "Ladenhüter: 32 Stk. seit 137 Std. (gekauft 42s 93c) – zum Marktpreis neu einstellen, nicht nachkaufen",
-    [264088] = "Ladenhüter: 12 Stk. seit 114 Std. (gekauft 60s 88c) – zum Marktpreis einstellen für 24 Std.",
-    [22246] = "Ladenhüter: 7 Stk. seit 112 Std. (gekauft 1g 2s) – einstellen für 24 Std., Ziel ab 1g 2s",
-    [9252] = "Liegt seit 63 Std.: 18 Stk. (gekauft 25s 95c) – einstellen für 24 Std.",
-    [264085] = "Investment halten bis Raid-Verkauf 8.-10.12., nicht unter 82s verkaufen",
+    [13724] = "Angereicherter Manakeks: 184 Stk. seit 29 Std. (gekauft 11s 48c) - einstellen für 24 Std., nicht nachkaufen",
+    [7078] = "Essenz des Feuers: 14 Stk. seit 22 Std. (Zyklus, gekauft 1g 4s 99c) - im Tageshoch einstellen",
+    [8394] = "Basiliskengehirn: 26 Stk. seit 12 Std. (gekauft 90s 53c) - einstellen, Ziel nicht unter Einkauf",
+    [3928] = "Überragender Heiltrank: 290 Stk. seit 10 Std. (gekauft 3s 14c) - einstellen für 24 Std.",
+    [12808] = "Essenz des Untodes: 7 Stk. seit 52 Std. (Raid) - halten, nur bei bestätigtem Absturz verkaufen",
   },
 },
 -- s = bewaehrt | vorsicht (aus allen Geschaeften der Woche)

@@ -530,7 +530,14 @@ WT_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 def schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm):
     ab = jetzt - SCHATTEN_TAGE * 86400
     ende = jetzt - 48 * 3600                     # Zukunft muss bekannt sein
-    roh = []                                     # (stufe, bereich, block, wt, rendite)
+    # 2.92 (Wunsch Alex 01.12. 00:11: „Schatten-Handel der letzten 24 Stunden als Lern-Effekt“): Käufe aus den letzten 12–48 Std.
+    # werden mit dem schon bekannten Teil der Zukunft bewertet (ab 12 Std. nach dem Kauf bis jetzt). Gab es dort echte Verkäufe,
+    # zählt das Ergebnis; ohne Verkäufe bleibt der Fall offen (kein Raten), außer das Fenster ist schon >= 36 Std. lang
+    # (dann Verlust zum Mindestpreis wie sonst). Jüngere Käufe (< 12 Std.) sind nicht bewertbar.
+    # Frische Fälle zählen bei den Quoten doppelt (stärkerer Lern-Effekt); getrennt ausgewiesen unter „frisch“.
+    ende_frisch = jetzt - 12 * 3600
+    roh = []                                     # (stufe, bereich, block, wt, rendite, frisch)
+    offen = 0
     for iid, pkt in reihen.items():
         k = kenn.get(str(iid)) or {}
         vt = k.get("vt") or 0
@@ -540,8 +547,9 @@ def schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm):
         letzter = {}                             # stufe -> letzte virtuelle Kaufzeit (höchstens alle 12 Std.)
         for j, x in enumerate(pkt):
             t, p, q = x[0], x[1], x[2]
-            if t < ab or t > ende:
+            if t < ab or t > ende_frisch:
                 continue
+            frisch = t > ende
             vor = [y for y in pkt[max(0, j - 7 * 24):j] if y[0] >= t - 7 * 86400]
             if len(vor) < 72:
                 continue
@@ -554,27 +562,42 @@ def schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm):
                 continue
             danach = [y for y in pkt[j + 1:j + 60] if t + 12 * 3600 <= y[0] <= t + 48 * 3600]
             verk = [y[4] for y in danach if y[4] > 0 and y[5] > 0]
-            vk = median(verk) if verk else (min(y[1] for y in danach) if danach else p * 0.9)
-            rend = vk * 0.95 / p - 1
+            if frisch and not verk:              # Fenster < 36 Std. und noch kein echter Verkauf -> offen
+                offen += 1
+                rend = None                      # zählt einfach als Fehlschlag (nicht schönrechnen), ohne Rendite
+            else:
+                vk = median(verk) if verk else (min(y[1] for y in danach) if danach else p * 0.9)
+                rend = vk * 0.95 / p - 1
             lok = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(BERLIN)
             bl = lok.hour // 3 * 3
             for st in SCHATTEN_STUFEN:
                 if rab >= st and t - letzter.get(st, 0) >= 12 * 3600:
                     letzter[st] = t
-                    roh.append((st, bereich, bl, WT_KURZ[lok.weekday()], round(rend, 3)))
-    def auswerten(schluessel):
+                    roh.append((st, bereich, bl, WT_KURZ[lok.weekday()], None if rend is None else round(rend, 3), frisch))
+    def auswerten(schluessel, nur=None):
         g = defaultdict(list)
         for r in roh:
-            g[schluessel(r)].append(r[4])
+            if nur is not None and r[5] != nur:
+                continue
+            g[schluessel(r)].append(r)
         out = []
         for key, v in g.items():
             if len(v) < 5:
                 continue
-            out.append({"k": key, "n": len(v), "quote": round(sum(1 for x in v if x > 0.02) / len(v) * 100),
-                        "rendite": round(median(v) * 100, 1)})
+            gew = [(1 if r[4] is None else (2 if r[5] else 1)) for r in v]   # frische Fälle doppelt, offene einfach
+            ok = sum(w for r, w in zip(v, gew) if r[4] is not None and r[4] > 0.02)
+            nf = sum(1 for r in v if r[5])
+            rd = [r[4] for r in v if r[4] is not None]
+            out.append({"k": key, "n": len(v), "nf": nf, "quote": round(ok / sum(gew) * 100),
+                        "rendite": round(median(rd) * 100, 1) if rd else 0})
         return out
+    frische = [r for r in roh if r[5] and r[4] is not None]
+    offen = sum(1 for r in roh if r[5] and r[4] is None)
     erg = {
         "stand": jetzt, "tage": SCHATTEN_TAGE, "trades": len(roh),
+        "frisch": {"trades": len(frische), "offen": offen,
+                   "quote": round(sum(1 for r in frische if r[4] > 0.02) / (len(frische) + offen) * 100) if frische else None,
+                   "bereich": sorted(auswerten(lambda r: "%s|%d" % (r[1], r[0]), nur=True), key=lambda x: -x["n"])[:60]},
         "stufe": sorted(auswerten(lambda r: r[0]), key=lambda x: x["k"]),
         "bereich": sorted(auswerten(lambda r: "%s|%d" % (r[1], r[0])), key=lambda x: (-x["n"])),
         "bereichZeit": sorted([x for x in auswerten(lambda r: "%s|%d|%d" % (r[1], r[2], r[0])) if x["n"] >= 10], key=lambda x: (-x["quote"], -x["n"]))[:150],

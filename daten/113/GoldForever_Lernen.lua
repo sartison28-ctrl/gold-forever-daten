@@ -12,9 +12,10 @@ regel = {
   trend = { m0 = 120, tr3 = 10 }, -- 2.80: Trend-Item automatisch (24 Std. >= 120 % vom 7-Tage-Median und 3-Tage-Trend >= +10 %)
   sniper = { margeFels = 10, felsSpanne = 110, felsUmsatz = 5000, spanneFisch = 125 },
   waechter = { zyklusQuote = 40 }, -- 29.11. 22:20: Zyklus-Quote jetzt ehrlich (Preis <= kaufBis UND Verkauf >= Ziel), Prüfstand Variante G
-  dip = { flut = 200, tiefs = 1, erh = 50, minGewinn = 1000, fall = 4, rabatt = 15 }, -- 29.11. 22:30 Kombi-Suche (Prüfen 260 statt 188 Käufe, 96g statt 71g, Quote 91,9 %, Verl. −5,7g statt −5,0g)
+  dip = { flut = 225, tiefs = 1, erh = 50, minGewinn = 1000, fall = 4, rabatt = 15, minUmsatz = 10 }, -- 29.11. 22:30 Kombi-Suche (Prüfen 260 statt 188 Käufe, 96g statt 71g, Quote 91,9 %, Verl. −5,7g statt −5,0g)
 },
 aenderungen = {
+  { t = 1796077500, k = "dip.flut/minUmsatz", alt = "flut 200 · minUmsatz 20", neu = "flut 225 · minUmsatz 10", erwartung = "Labor Prüfen zusammen: 518 statt 463 Käufe, 540g statt 473g, Quote 90,7 %, Verluste -47g statt -41g", beleg = "Wächter 30.11. V1+V2, Kombination LOGIK 23:05", von = "LOGIK nach „ja V1, V2“ von Alex 23:22" },
   { t = 1795991400, k = "dip.erh/tiefs", alt = "erh 70 · tiefs 2", neu = "erh 50 · tiefs 1", erwartung = "Prüfen 260 statt 188 Käufe, +96g statt +71g, Quote 91,9 %, Verluste −5,7g statt −5,0g", beleg = "Labor-Kombination 29.11. 22:30 (80 Kombinationen)", von = "LOGIK auf Wunsch Alex" },
   { t = 1795990800, k = "waechter.zyklusQuote", alt = 70, neu = 40, erwartung = "Zyklen kaufbar: Treffer je Fenster-Scan 9 % -> 19 %, ca. 3g -> 6g/Tag", beleg = "Prüfstand zyk3 29.11. 22:15 (7 Testtage, kaufBis = Median der Stunden-Mindestpreise)", von = "LOGIK auf Wunsch Alex" },
   { t = 1795982044, k = "dip.*", alt = "flut 175 · tiefs 3 · erh 80 · minGewinn 2000 · fall 3", neu = "flut 200 · tiefs 2 · erh 70 · minGewinn 1000 · fall 4", erwartung = "Prüfen 181 statt 96 Käufe, +67g statt +54g, Quote 92,8 %, Verluste −5,1g statt −3,6g", beleg = "Labor 29.11. 20:55 (Kombination)", von = "LOGIK auf Wunsch Alex" },

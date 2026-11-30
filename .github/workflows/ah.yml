@@ -61,6 +61,16 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python melden.py
 
+      # Labor (Prüfstand) im Hintergrund, alle 3 Std. (Alex 30.11. 01:39: „Labor immer im Hintergrund → Wächter“) –
+      # misst die Kaufregel des Addons auf echten Daten, Ergebnis daten/113/labor/labor.md + labor.json; Fehler stoppen nie
+      - name: Labor
+        continue-on-error: true
+        run: |
+          if [ $(( 10#$(date -u +%H) % 3 )) -eq 0 ]; then
+            pip install -q numpy
+            python labor/labor.py daten/113 daten/113/GoldForever_Lernen.lua --aus daten/113/labor
+          else echo "Labor nur alle 3 Std."; fi
+
       - name: Zustand sichern
         if: always()
         uses: actions/cache/save@v4

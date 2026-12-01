@@ -69,6 +69,13 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python melden.py
 
+      # Handy-Meldung, wann verkauft werden soll (#66/#67): Plan kommt vom PC über ntfy (<NTFY_TOPIC>-plan), liegt im Zustand
+      - name: Verkaufen
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python verkaufen.py
+
       # Labor (Prüfstand) im Hintergrund, alle 3 Std. (Alex 30.11. 01:39: „Labor immer im Hintergrund → Wächter“) –
       # misst die Kaufregel des Addons auf echten Daten, Ergebnis daten/113/labor/labor.md + labor.json; Fehler stoppen nie
       - name: Labor

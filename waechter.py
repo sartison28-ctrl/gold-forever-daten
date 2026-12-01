@@ -197,10 +197,14 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
     except Exception as e:
         print("Schatten kompakt fehlgeschlagen:", e)
     try:
+        rw = raidwelle(ordner, jetzt, kenn)
+    except Exception as e:  # nie die Datendatei verhindern
+        print("Raid-Welle fehlgeschlagen:", e); rw = None
+    try:
         rh = rhythmus(reihen, jetzt, kenn, stamm)
     except Exception as e:  # nie die Datendatei verhindern
         print("Rhythmus fehlgeschlagen:", e); rh = []
-    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "rhythmus": rh, "schatten": sch, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
+    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "rhythmus": rh, "schatten": sch, "raidwelle": rw, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
             "regel": {"kaufTief": KAUF_TIEF, "verkHoch": VERK_HOCH, "minUmsatz": MIN_UMSATZ, "flut": FLUT}}
 
 
@@ -754,3 +758,36 @@ def rhythmus(reihen, jetzt, kenn, stamm=None):
                     "menge": max(1, int((k.get("vt") or 0) * 0.3))})
     out.sort(key=lambda r: -abs(r["abw"][0]) - abs(r["abw"][1]))
     return out[:30]
+
+
+# ---------------------------------------------------------------- 2.92.5 Raid-Welle (ABSPRACHEN #41, ja Alex 01.12. 07:30)
+# Vor einem Raid fallen Raid-Güter langsam (Tief), dann steigen sie gemeinsam. Je Raid-Item (Katalog) Tagesmedian der
+# Stunden-Mindestpreise; „gestiegen“ = heute >= 15 % über dem eigenen 14-Tage-Tief; „noch am Tief“ = heute <= 10 % über dem
+# Tief und das Vorlauf-Hoch (21 Tage) >= 30 % darüber. Welle = mind. 25 % der Raid-Items mit Daten sind gestiegen.
+def raidwelle(ordner, jetzt, kenn):
+    kat = json.load(open(os.path.join(ordner, "basis", "gf_katalog.json"), encoding="utf-8"))
+    raid = {int(x) for x in kat.get("raid", {})}
+    reihen, _ = laden(ordner, raid)
+    tage = defaultdict(lambda: defaultdict(list))
+    for iid, pkt in reihen.items():
+        for x in pkt:
+            if x[0] >= jetzt - 21 * 86400:
+                t = dt.datetime.fromtimestamp(x[0], dt.timezone.utc).astimezone(BERLIN).strftime("%Y-%m-%d")
+                tage[iid][t].append(x[1])
+    n, hoch, guenstig = 0, 0, []
+    for iid, g in tage.items():
+        if (kenn.get(str(iid)) or {}).get("vt", 0) < 20:
+            continue
+        h = [median(g[t]) for t in sorted(g) if len(g[t]) >= 8]
+        if len(h) < 7:
+            continue
+        n += 1
+        p, tief = h[-1], min(h[-14:])
+        if p >= tief * 1.15:
+            hoch += 1
+        elif p <= tief * 1.10 and max(h[:-3]) >= p * 1.30:
+            guenstig.append({"id": iid, "p": int(p), "tief": int(tief), "vorher": int(max(h[:-3]))})
+    if not n:
+        return None
+    guenstig.sort(key=lambda x: -x["vorher"] / max(1, x["p"]))
+    return {"n": n, "hoch": hoch, "welle": hoch >= n * 0.25, "guenstig": guenstig[:10], "raidstart": kat.get("raidstart")}

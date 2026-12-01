@@ -174,7 +174,26 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
             itemseg[iid] = sg
     verpasst.sort(key=lambda x: -x["gewinn"])
     blick.sort(key=lambda x: -x["wert"])
+    # Prognose-Kern (#44/#47, Wächter liest den Plan): die besten Kauf-Pläne der letzten Stunde kommen vorne in den
+    # Scan-Auftrag – das Addon braucht für die Prognose-Karte einen frischen AH-Preis
+    prog = []
+    try:
+        pg = json.load(open(os.path.join(ordner, "prognose.json"), encoding="utf-8"))
+        schon = {x["id"] for x in auftrag}
+        for k, v in pg.get("items", {}).items():
+            if "kauf" in v and (v.get("anteil") or 0) > 0 and int(k) not in schon:
+                prog.append({"id": int(k), "text": "jetzt suchen – Prognose: %d %% unter Niveau, Chance %d %%" % (
+                    round((1 - v["kauf"] / v["nv"]) * 100), round(v["p"] * 100)), "wann": "jetzt", "prognose": True,
+                    "wert": int(v.get("eg") or v["r"] * v["kauf"] * (v.get("menge") or 1)), "rang": v["p"] * v["r"]})
+        # Suchen kostet Zeit: nur Pläne mit Chance >= 60 % und >= 50s erwartetem Gewinn, die wertvollsten zuerst
+        prog = [x for x in prog if x["rang"] > 0 and x["wert"] >= 5000 and "Chance" in x["text"] and int(x["text"].split("Chance ")[1].split(" ")[0]) >= 60]
+        prog.sort(key=lambda x: -x["wert"])
+        for x in prog:
+            x.pop("rang", None)
+    except Exception:
+        prog = []
     auftrag.sort(key=lambda x: -x["wert"])
+    auftrag = prog[:8] + auftrag
     # Verkaufs-Hochs: mehr behalten – das Addon filtert auf die eigene Ware
     vk = [x for x in verpasst if x["art"] == "kauf"][:25] + [x for x in verpasst if x["art"] == "verk"][:80]
     sig = signale_pruefen(ordner, reihen, jetzt, blick, zus, idx)
@@ -204,7 +223,7 @@ def rechnen(ordner, ids, kenn, namen=None, stamm=None):
         rh = rhythmus(reihen, jetzt, kenn, stamm)
     except Exception as e:  # nie die Datendatei verhindern
         print("Rhythmus fehlgeschlagen:", e); rh = []
-    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "rhythmus": rh, "schatten": sch, "raidwelle": rw, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:10],
+    return {"stand": jetzt, "zyklen": zyk, "zyklenGold": zyk_gold, "tageshoch": th, "rhythmus": rh, "schatten": sch, "raidwelle": rw, "signale": sig, "verpasst": vk, "segmente": seg, "zusammenhang": zus, "itemseg": itemseg, "blick": blick[:25], "auftrag": auftrag[:18],
             "regel": {"kaufTief": KAUF_TIEF, "verkHoch": VERK_HOCH, "minUmsatz": MIN_UMSATZ, "flut": FLUT}}
 
 

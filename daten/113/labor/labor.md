@@ -1,35 +1,35 @@
-# Labor 30.11. 21:00 UTC – Dip-Kauf-Regel auf echten Daten
-Fenster 22.11. 18h – 28.11. 22h (Ergebnis je Kauf nach 48 Std. bekannt), Lernen bis 25.11. 20h, danach Prüfen.
-Regel jetzt: rabatt=15, tiefs=1, erh=50, flut=200, fall=4, rend=10, minGewinn=1000, minUmsatz=20
+# Labor 01.12. 00:00 UTC – Dip-Kauf-Regel auf echten Daten
+Fenster 22.11. 18h – 29.11. 01h (Ergebnis je Kauf nach 48 Std. bekannt), Lernen bis 25.11. 21h, danach Prüfen.
+Regel jetzt: rabatt=15, tiefs=1, erh=50, flut=225, fall=4, rend=10, minGewinn=1000, minUmsatz=10
 
 ## Ergebnis der Regel (absolut zu optimistisch: kein Gold-Limit, kauft zum billigsten Angebot)
-- Lernen: 461 Käufe, 90.2 % verkauft, 501g 40s 26c, Verluste -26g 81s 83c
-- Prüfen: 463 Käufe, 92.4 % verkauft, 472g 63s 43c, Verluste -41g 38s 75c
-- Tag −3 (27.11.): 179 Käufe, 96.6 % verkauft, 174g 99s 76c, Verluste -5g 97s 33c
+- Lernen: 534 Käufe, 90.8 % verkauft, 559g 90s 90c, Verluste -30g 28s 2c
+- Prüfen: 533 Käufe, 91.2 % verkauft, 566g 56s 52c, Verluste -37g 91s 98c
+- Tag −3 (28.11.): 201 Käufe, 94.5 % verkauft, 205g 90s 67c, Verluste -8g 96s 14c
 
 ## Blockaden (gute Gelegenheiten, die NUR diese Regel sperrt)
-- Flut-Grenze (% Bestand): 184 Käufe, 318g 23s 19c entgangen
-- Rabatt zum echten VK (%): 189 Käufe, 207g 34s 77c entgangen
-- Erholung (%): 152 Käufe, 200g 59s 83c entgangen
-- Verkäufe/Tag (min): 92 Käufe, 86g 92s 11c entgangen
-- Tage fallend (ab): 41 Käufe, 57g 34s 75c entgangen
-- Gewinn je Vorschlag (Kupfer): 372 Käufe, 16g 16s 68c entgangen
+- Flut-Grenze (% Bestand): 150 Käufe, 269g 75s 18c entgangen
+- Erholung (%): 200 Käufe, 264g 34s 28c entgangen
+- Rabatt zum echten VK (%): 215 Käufe, 226g 68s 83c entgangen
+- Tage fallend (ab): 49 Käufe, 63g 39s 56c entgangen
+- Verkäufe/Tag (min): 17 Käufe, 18g 33s 21c entgangen
+- Gewinn je Vorschlag (Kupfer): 414 Käufe, 18g 30s 75c entgangen
 
 ## Stellschrauben ±1 Stufe (Lernen | Prüfen)
-- minUmsatz 20→10: 509/539g 12s 95c | 507/90.7 %/508g 85s 51c, Verl. -46g 25s 73c
-- flut 200→225: 476/516g 73s 18c | 474/92.4 %/507g 63s 74c, Verl. -42g 40s 58c
-- rabatt 15→12: 507/524g 32s 9c | 511/92.4 %/482g 40s 27c, Verl. -51g 4s 65c
-- fall 4→5: 471/507g 10s 99c | 470/91.9 %/484g 20s 66c, Verl. -45g 55s 45c
-- minGewinn 1000→2000: 404/502g 90s 45c | 403/91.6 %/488g 7s 16c, Verl. -41g 42s 65c
-- rend 10→12: 455/505g 62s 9c | 460/92.4 %/475g 14s 20c, Verl. -41g 38s 75c
-- rend 10→8: 462/503g 2s 27c | 463/92.4 %/472g 18s 77c, Verl. -41g 38s 75c
-- tiefs 1→2: 456/493g 90s 72c | 458/92.4 %/467g 24s 60c, Verl. -41g 13s 17c
+- rabatt 15→12: 583/582g 25s 87c | 593/91.1 %/579g 20s 72c, Verl. -48g 5s 0c
+- flut 225→250: 548/588g 83s 77c | 543/91.0 %/568g 66s 51c, Verl. -41g 42s 88c
+- fall 4→5: 543/565g 23s 22c | 541/90.9 %/577g 98s 57c, Verl. -41g 57s 5c
+- minGewinn 1000→2000: 467/563g 25s 12c | 465/90.5 %/572g 56s 14c, Verl. -38g 50s 60c
+- rend 10→8: 535/561g 52s 91c | 533/91.2 %/566g 11s 85c, Verl. -37g 91s 98c
+- rend 10→12: 526/553g 36s 79c | 529/91.1 %/564g 46s 55c, Verl. -37g 91s 98c
+- tiefs 1→2: 528/550g 63s 29c | 527/91.1 %/557g 62s 35c, Verl. -37g 66s 40c
+- fall 4→3: 512/536g 56s 54c | 516/91.1 %/550g 45s 93c, Verl. -35g 37s 30c
 
-## EMPFEHLUNG: regel.dip.minUmsatz = 10 (statt 20) – Lernen 37g 72s 69c mehr, Prüfen 36g 22s 8c mehr, Quote 90.7 %
+## EMPFEHLUNG: regel.dip.minGewinn = 2000 (statt 1000) – Lernen 3g 34s 22c mehr, Prüfen 5g 99s 62c mehr, Quote 90.5 %
 
 ## Beispiele (Prüfen, beste)
-- Geisterfarbstoff: 78× zu 38s 0c, Ziel 54s 50c, verkauft 10g 74s 8c
+- Geisterfarbstoff: 78× zu 38s 0c, Ziel 60s 47c, verkauft 15g 16s 83c
 - Wächterstein: 15× zu 1g 99s 54c, Ziel 2g 79s 87c, verkauft 9g 95s 5c
 - Feuerverbrannte Eberlunge: 51× zu 58s 69c, Ziel 78s 40c, verkauft 8g 5s 29c
+- Teufelsbesudeltes Fleisch: 165× zu 7s 56c, Ziel 12s 78c, verkauft 7g 55s 86c
 - Wächterstein: 15× zu 1g 89s 99c, Ziel 2g 49s 0c, verkauft 6g 98s 40c
-- Verschlüsselter Text der Twilight: 51× zu 29s 0c, Ziel 43s 0c, verkauft 6g 4s 35c

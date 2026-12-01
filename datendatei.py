@@ -300,7 +300,8 @@ def haus(ordner):
             if jetzt - pst <= 3 * 3600:
                 felder = ["nv", "z", "sig", "hl", "rg", "vt", "kh", "p", "r", "kauf", "ziel", "anteil", "menge"]
                 doc["prognose"] = {"stand": int(pst), "v": pg.get("version", 1), "felder": felder,
-                                   "items": {int(k): [v.get(f) for f in felder] for k, v in pg["items"].items()}}
+                                   "items": {int(k): [v.get(f) for f in felder] for k, v in pg["items"].items()},
+                                   "fokus": pg.get("fokus") or []}
     except Exception as e:  # Prognose darf die Datendatei nie verhindern
         print("Prognose nicht übernommen:", e, flush=True)
     pfad = os.path.join(ordner, "GoldForever_Daten.lua")

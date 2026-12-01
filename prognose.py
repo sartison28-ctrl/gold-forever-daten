@@ -15,7 +15,7 @@ Handelsplan (Dreifach-Schranke, dynamisch):
   E2 Einstieg   min <= 80 % vom Niveau, Bestand <= üblich, >= 20 Verkäufe/Tag, nicht im fallenden Trend ohne Rückschwung
   Ziel          Rückweg zum Niveau, höchstens +60 % (Start); E1 Ratsche: steigt mit dem Niveau (bis 2,5× Kauf),
                 fällt nie unter das Startziel; liegt das neue Niveau unter Kauf+Gebühr → „neu bewertet“: raus
-  Zeitlimit     72 Std.; MA-Kreuz nach oben mit Gewinn → raus
+  Zeitlimit     24 Std. (#63, vorher 72); MA-Kreuz nach oben mit Gewinn → raus
   E3 Einsatz    nach erwartetem Gewinn × Wahrscheinlichkeit (aus dem Lernfenster, je Item geschrumpft zum Gesamtwert)
 
 Aufruf:  python3 prognose.py daten/113 [--json daten/113/prognose.json]
@@ -39,7 +39,7 @@ PAR = dict(
     min_preis=10,                    # Kupfer (E3 prüft 1s-Untergrenze im Test)
     ziel_max=1.6, ratsche_max=2.5,
     min_rend=0.05,                   # Startziel mindestens +5 % nach Gebühr
-    zeit=72, neu_ab=12,              # Zeitlimit, „neu bewertet“ frühestens nach 12 Std.
+    zeit=24, neu_ab=12,              # Zeitlimit (#63 Alex 01.12. 21:02: 72 -> 24 Std., Labor drei_bereiche: 5× mehr je Gold·Tag), „neu bewertet“ frühestens nach 12 Std.
 )
 
 
@@ -327,7 +327,13 @@ def main():
             x.update(kauf=round(e[0]), ziel=round(e[2]), anteil=einsatz_anteil(p, r),
                      menge=int(min(np.nan_to_num(A[i, h, F["stueck_bis_5pct"]], nan=1), (x["vt"] or 0) * 1.0)))
         items[str(int(ids[i]))] = x
-    aus = dict(stand=H[h].strftime("%Y-%m-%dT%H:00Z"), version=1, par=PAR, kal=dict(n=kal["n"], p=round(kal["g_p"], 3),
+    # #62/#63 Fokus (Bereich Tagesrhythmus): Top-Massenware im Tagestief/Tageshoch, ehrlicher Rückblick (fokus.py)
+    try:
+        import fokus as FK
+        fok = FK.fokus(H[:h + 1], ids, A[:, :h + 1], F, stamm, raid_ids)
+    except Exception as e:  # Fokus darf die Prognose nie verhindern
+        print("Fokus fehlgeschlagen:", e); fok = []
+    aus = dict(stand=H[h].strftime("%Y-%m-%dT%H:00Z"), version=1, fokus=fok, par=PAR, kal=dict(n=kal["n"], p=round(kal["g_p"], 3),
                r=round(kal["g_r"], 3)), items=items)
     ziel = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
     for v in items.values():   # erwartetes Gold je Plan (nur Info; Rangfolge nach p × r, Walk-Forward 01.12.: Rang nach Gold war 5–10× schlechter)

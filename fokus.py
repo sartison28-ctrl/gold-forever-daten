@@ -3,7 +3,7 @@
 Je Item (Stapelware, >= 300 Verkäufe/Tag) aus den Stundendaten:
 - Tagesprofil (Berlin-Zeit) des relativen p25-Preises -> 3-Std.-Fenster Tagestief (kaufen) und Tageshoch (verkaufen)
 - Ziel = Median der p25-Preise im Hoch-Fenster der letzten 3 fertigen Tage, höchstens 115 % vom echten Verkaufspreis
-  (Robuste Preise wie #42), Kaufgrenze = Ziel × 0,95 / 1,05 (nach AH-Gebühr mind. +5 %)
+  (Robuste Preise wie #42), Kaufgrenze = Ziel × 0,95 / 1,08 (nach AH-Gebühr mind. +8 %; Labor #63: 1,08 vor 1,05/1,10)
 - ehrlicher Rückblick wie Tageshoch (waechter.py): je Tag kaufen zur ersten Stunde im Tief-Fenster, deren p10-Preis
   (billigste 10 % des Angebots – so bekommt man eine echte Menge, nicht nur 1–2 Stück zum Mindestpreis) unter der Grenze lag, Erfolg = in den 24 Std. danach >= 2 Stunden mit echten
   Verkäufen >= Ziel. Misserfolg zählt mit dem echten Verkaufspreis der 24 Std. danach (auch als Verlust).
@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 BERLIN = ZoneInfo("Europe/Berlin")
-FOK = dict(min_vt=300, gebuehr=0.95, marge=1.05, deckel=1.15, absatz=0.20, budget=150000, plaetze=30, stapel=20,
+FOK = dict(min_vt=300, gebuehr=0.95, marge=1.08, deckel=1.15, absatz=0.20, budget=150000, plaetze=30, stapel=20,
            min_faelle=7, kauf_aufschlag=1.02, top=10)
 RISIKO_GEWICHT = {"niedrig": 1.0, "mittel": 0.7, "hoch": 0.4}
 

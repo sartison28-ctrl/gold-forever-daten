@@ -290,6 +290,19 @@ def haus(ordner):
                 json.dump(w, f, ensure_ascii=False, indent=0)
     except Exception as e:  # Wächter darf die Datendatei nie verhindern
         print("Wächter-Vorarbeit fehlgeschlagen:", e, flush=True)
+    # Prognose-Kern (prognose.py, #44/#45): je Item {nv, z, sig, hl, rg, vt, kh, p, r[, kauf, ziel, anteil, menge]} –
+    # das Addon liest es erst nach dem Umschalten (Alex' Ja); Feld fehlt, wenn die Prognose älter als 3 Std. ist
+    try:
+        pp = os.path.join(ordner, "prognose.json")
+        if os.path.exists(pp):
+            pg = json.load(open(pp, encoding="utf-8"))
+            pst = dt.datetime.strptime(pg["stand"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc).timestamp()
+            if jetzt - pst <= 3 * 3600:
+                felder = ["nv", "z", "sig", "hl", "rg", "vt", "kh", "p", "r", "kauf", "ziel", "anteil", "menge"]
+                doc["prognose"] = {"stand": int(pst), "v": pg.get("version", 1), "felder": felder,
+                                   "items": {int(k): [v.get(f) for f in felder] for k, v in pg["items"].items()}}
+    except Exception as e:  # Prognose darf die Datendatei nie verhindern
+        print("Prognose nicht übernommen:", e, flush=True)
     pfad = os.path.join(ordner, "GoldForever_Daten.lua")
     with open(pfad, "w", encoding="utf-8", newline="\n") as f:
         f.write('-- Gold Forever Datendatei (GitHub, automatisch, ersetzt TSM/gf_addon.py) – stand = "%s"\n' % stand.strftime("%Y-%m-%dT%H:%MZ"))

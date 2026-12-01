@@ -42,6 +42,14 @@ jobs:
       - name: Kennzahlen
         run: python kennzahlen.py
 
+      # Prognose-Kern (#44/#45): robuster Preis, Schwankung, Erholung, Regime, Handelsplan je Item → daten/113/prognose.json
+      # (fließt in die Datendatei; das Addon nutzt es erst nach dem Umschalten). Fehler stoppen nie.
+      - name: Prognose
+        continue-on-error: true
+        run: |
+          pip install -q numpy
+          python prognose.py daten/113 --json daten/113/prognose.json
+
       # Stammdaten (Name, Warenklasse) je Item – für Namen und Markt-Segmente des Wächters; Fehler stoppen nie
       - name: Stammdaten
         continue-on-error: true

@@ -210,8 +210,9 @@ def gewichtetes_perzentil(paare, p):
     return paare[-1][0]
 
 
-def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
-    """vorher: {auktion_id: (item, menge, time_left[, stueckpreis])} der Vorstunde."""
+def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None, verkauf_aus=None):
+    """vorher: {auktion_id: (item, menge, time_left[, stueckpreis])} der Vorstunde.
+    verkauf_aus: optionales dict, bekommt {item: [[stueckpreis, menge], ...]} der geschätzten Verkäufe (für die Leiter)."""
     items = {}
     for a in liste:
         aid, item, menge, preis, tl = a[:5]
@@ -324,7 +325,83 @@ def zusammenfassen(liste, vorher, zeit, luecke, rohstoffe=None):
                        e["gebot_min"] if e["gebot_min"] is not None else "", e["gk_stueck"],
                        e["gk_min"] if e["gk_min"] is not None else "",
                        len(e["var"] - {""}) if e["var"] else 0])
+    if verkauf_aus is not None and vorher is not None and not luecke:
+        verkauf_aus.update(verkpreise)
     return zeilen
+
+
+# ---------------------------------------------------------------- Orderbuch-Leiter (E4/L7, Alex 01.12.2026 14:21)
+
+LEITER_SPALTEN = ["zeit_utc", "item_id", "stufen", "wand_preis", "wand_menge", "unter_wand", "bis10pct", "bis20pct",
+                  "vk_bis5pct", "vk_5_15pct", "vk_15_30pct", "vk_ueber30pct"]
+
+
+def leiter_auswahl(haus_id, min_vt=20):
+    """Items mit >= min_vt geschätzten Verkäufen/Tag (kennzahlen.json); None = alle (ohne Kennzahlen, z. B. im Test)."""
+    pfad = os.path.join(DATEN, str(haus_id), "kennzahlen.json")
+    if not os.path.exists(pfad):
+        return None
+    try:
+        it = json.load(open(pfad, encoding="utf-8")).get("items", {})
+        return {int(k) for k, v in it.items() if (v.get("vt") or 0) >= min_vt}
+    except Exception:
+        return None
+
+
+def leiter_zeilen(liste, verkpreise, vorher, zeit, auswahl=None):
+    """Je Item: 10 günstigste Preisstufen (preis:menge), Wand, Tiefe bis +10/+20 %, und welche Preisstufen verkauft
+    wurden (Abstand zum günstigsten Preis der Vorstunde). Ohne Vorstunde bleiben die Verkaufs-Spalten leer."""
+    stufen = {}
+    for a in liste:
+        if a[3] is None or (auswahl is not None and a[1] not in auswahl):
+            continue
+        d = stufen.setdefault(a[1], {})
+        d[a[3]] = d.get(a[3], 0) + a[2]
+    vor_min = {}
+    if vorher is not None:
+        for v in vorher.values():
+            if len(v) > 3 and v[3] is not None and (auswahl is None or v[0] in auswahl):
+                if v[0] not in vor_min or v[3] < vor_min[v[0]]:
+                    vor_min[v[0]] = v[3]
+    zeilen = []
+    for item in sorted(set(stufen) | set(verkpreise or {})):
+        if auswahl is not None and item not in auswahl:
+            continue
+        lv = sorted(stufen.get(item, {}).items())
+        mn = lv[0][0] if lv else None
+        top = lv[:10]
+        wp = wm = uw = ""
+        if len(top) >= 3:
+            mengen = sorted(m for _, m in top)
+            med = mengen[len(mengen) // 2]
+            k = max(range(len(top)), key=lambda j: top[j][1])
+            if top[k][1] >= max(20, 3 * med) and k > 0:
+                wp, wm, uw = top[k][0], top[k][1], sum(m for _, m in top[:k])
+        b10 = sum(m for p, m in lv if mn and p <= mn * 1.10) if lv else 0
+        b20 = sum(m for p, m in lv if mn and p <= mn * 1.20) if lv else 0
+        vk = ["", "", "", ""]
+        if verkpreise is not None and vorher is not None:
+            ref = vor_min.get(item) or mn
+            vk = [0, 0, 0, 0]
+            for p, m in verkpreise.get(item, []):
+                if not ref or m <= 0:
+                    continue
+                r = p / ref
+                vk[0 if r <= 1.05 else 1 if r <= 1.15 else 2 if r <= 1.30 else 3] += m
+        zeilen.append([zeit, item, " ".join(f"{p}:{m}" for p, m in top), wp, wm, uw, b10, b20, *vk])
+    return zeilen
+
+
+def leiter_schreiben(haus_id, zeilen, tag):
+    ordner = os.path.join(DATEN, str(haus_id), "leiter")
+    os.makedirs(ordner, exist_ok=True)
+    pfad = os.path.join(ordner, f"{tag}.csv")
+    neu = not os.path.exists(pfad)
+    with open(pfad, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if neu:
+            w.writerow(LEITER_SPALTEN)
+        w.writerows(zeilen)
 
 
 # ---------------------------------------------------------------- Zustand / Dateien
@@ -483,8 +560,16 @@ def main():
             luecke = abstand > dt.timedelta(minutes=KONFIG.get("max_abstand_min", 75))
             if luecke:
                 log(f"Haus {hid}: Abstand zum Vorstand {abstand} – keine Verkaufsschätzung")
-        zeilen = zusammenfassen(liste, vorher["auktionen"] if vorher else None, zeit, luecke, rohstoffe)
+        verk = {}
+        zeilen = zusammenfassen(liste, vorher["auktionen"] if vorher else None, zeit, luecke, rohstoffe, verkauf_aus=verk)
         csv_schreiben(hid, zeilen, tag)
+        if hid in KONFIG.get("leiter_tag", [113]):
+            try:  # Orderbuch-Leiter (E4) – Fehler stoppen die Sammlung nie
+                lz = leiter_zeilen(liste, verk if (vorher and not luecke) else None,
+                                   vorher["auktionen"] if (vorher and not luecke) else None, zeit, leiter_auswahl(hid))
+                leiter_schreiben(hid, lz, tag)
+            except Exception as e:
+                log(f"Haus {hid}: Leiter-Fehler {e}")
         try:  # Ausrüstung je Variante; Tagesdatei nur fürs eigene Haus (Speicherplatz)
             vz = varianten_zeilen(liste, vorher["auktionen"] if vorher else None, zeit, luecke,
                                   felder.get("stufen", {}))

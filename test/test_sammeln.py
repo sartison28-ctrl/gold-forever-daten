@@ -19,6 +19,7 @@ shutil.rmtree(AUS, ignore_errors=True)
 s.DATEN = os.path.join(AUS, "daten")
 s.ZUSTAND = os.path.join(AUS, "zustand")
 s.KONFIG["haeuser"] = "Horde"
+s.KONFIG["leiter_tag"] = [111]  # Orderbuch-Leiter auch im Test-Haus
 os.environ["BLIZZARD_CLIENT_ID"] = "x"
 os.environ["BLIZZARD_CLIENT_SECRET"] = "y"
 
@@ -114,3 +115,15 @@ print("OK Gebote/Varianten")
 vz = list(csv.DictReader(open(os.path.join(s.DATEN, "111", "varianten", "aktuell.csv"))))
 assert len(vz) == 1 and vz[0]["variante"] == "b7" and vz[0]["min"] == "900" and vz[0]["zweit"] == "" and vz[0]["stufe_min"] == "52", vz
 print("OK Varianten-Datei")
+# Orderbuch-Leiter (E4, 01.12.2026): Stufen, Tiefe, verkaufte Preisstufen relativ zum Vorstunden-Min
+import glob
+lf = glob.glob(os.path.join(s.DATEN, "111", "leiter", "*.csv"))
+assert len(lf) == 1, lf
+lz = list(csv.DictReader(open(lf[0])))
+for z in lz:
+    print(z)
+l1 = {z["item_id"]: z for z in lz if z["vk_bis5pct"] != ""}
+assert l1["13423"]["vk_bis5pct"] == "10" and l1["13423"]["stufen"].startswith("100:"), l1["13423"]
+assert l1["2589"]["vk_bis5pct"] == "50", l1["2589"]
+assert all(z["vk_bis5pct"] == "" for z in lz if z["zeit_utc"] == lz[0]["zeit_utc"]) or len({z["zeit_utc"] for z in lz}) == 1
+print("OK Leiter")

@@ -21,7 +21,7 @@ Regel jetzt: rabatt=15, tiefs=1, erh=50, flut=225, fall=4, rend=10, minGewinn=10
 - minGewinn 1000→2000: 502/632g 63s 7c | 477/91.0 %/558g 81s 69c, Verl. -37g 31s 50c
 - flut 225→250: 594/629g 70s 26c | 551/91.3 %/556g 31s 95c, Verl. -37g 26s 2c
 - rend 10→8: 582/632g 58s 69c | 544/91.5 %/550g 95s 60c, Verl. -36g 72s 88c
-- rend 10→12: 573/625g 73s 74c | 541/91.5 %/550g 9s 29c, Verl. -36g 72s 88c
+- rend 10→12: 573/625g 73s 74c | 541/91.7 %/537g 16s 81c, Verl. -36g 72s 88c
 - tiefs 1→2: 574/618g 65s 92c | 538/91.4 %/542g 54s 27c, Verl. -36g 47s 29c
 - fall 4→3: 556/606g 97s 32c | 526/91.6 %/536g 5s 19c, Verl. -33g 21s 16c
 

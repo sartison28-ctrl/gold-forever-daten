@@ -640,8 +640,8 @@ def schatten_handel(ordner, reihen, jetzt, kenn, namen, stamm):
 # Verkaufs-Median >= Tageshoch. Aufgenommen wird ein Item nur mit >= TH_MIN_FAELLE Kauftagen und Quote >= TH_QUOTE
 # (Wochenanalyse 30.11.: Magiestoff 12/12, Schweres Leder 11/12, Elementarerde 10/10, Dickes Leder 9/11, Blindkraut 7/9 –
 # Unverwüstliches Leder nur 6/11 → nicht dabei).
-TH_MIN_STK = 1500       # Verkäufe/Tag (kennzahlen vt) – Elementarerde (~1 600–2 000/Tag) gehört laut W1 dazu
-TH_MIN_UMSATZ = 300000  # 30g Umsatz/Tag
+TH_MIN_STK = 300        # 01.12. #56: 1500 -> 300 Verkäufe/Tag (Quote >= 75 % über >= 7 Fälle bleibt der Schutz)
+TH_MIN_UMSATZ = 50000   # 01.12. #56: 30g -> 5g Umsatz/Tag
 TH_MIN_FAELLE = 7
 TH_QUOTE = 0.75
 TH_SPANNE = 1.07        # Tageshoch mind. 7 % über dem Tagestief, sonst lohnt es nicht

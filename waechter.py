@@ -715,7 +715,7 @@ def tageshoch(reihen, jetzt, kenn, stamm=None):
                     "faelle": n, "ok": ok, "quote": round(ok / n * 100), "gewinn": int(median(gew)) if gew else 0, "trend": trend,
                     "menge": max(1, int(vt * 0.6))})
     out.sort(key=lambda z: -(z["quote"] * 1000 + z["faelle"]))
-    return out[:25]
+    return out[:60]     # 01.12. (#56, Alex „es kommt nichts“): 25 -> 60 Items, damit zur Tief-Stunde mehr Kandidaten da sind
 
 
 # ---------------------------------------------------------------- 2.91 W5 Rhythmus Woche / Wochenende (Wochenanalyse 30.11. h,

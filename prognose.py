@@ -298,6 +298,13 @@ def main():
     except Exception:
         kat = {}
     raid_ids = {int(k) for k in kat.get("raid", {})}
+    # 2.93.6: nur Stapelware (wie Dip 2.88.5) – Ausrüstung/Rezepte/Taschen hier aussortieren, weil das Spiel seltene Items oft
+    # noch nicht kennt und sie im Addon sonst nicht prüfen kann
+    try:
+        stamm = json.load(open(os.path.join(ordner, "basis", "stamm.json"), encoding="utf-8"))
+    except Exception:
+        stamm = {}
+    kein_stapel = {"Rüstung", "Waffe", "Rezept", "Behälter", "Schlüssel", "Köcher"}
     h = n - 1
     while h > 0 and np.sum(np.isfinite(A[:, h, F["min"]])) < 100:   # letzte Stunde mit Daten
         h -= 1
@@ -308,6 +315,8 @@ def main():
             continue
         p, r, nf = bewerten(i, kal)
         e = einstieg(i, h, A, M)
+        if e and (stamm.get(str(int(ids[i]))) or {}).get("k") in kein_stapel:
+            e = None
         x = dict(nv=round(math.exp(nv)), sig=round(float(M["sig"][i, h]), 3), z=round(float(M["z"][i, h]), 2)
                  if np.isfinite(M["z"][i, h]) else None,
                  hl=round(float(IP["hl"][i]), 1) if np.isfinite(IP["hl"][i]) else None,

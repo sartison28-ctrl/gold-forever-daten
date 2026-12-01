@@ -766,7 +766,9 @@ def rhythmus(reihen, jetzt, kenn, stamm=None):
 # Tief und das Vorlauf-Hoch (21 Tage) >= 30 % darüber. Welle = mind. 25 % der Raid-Items mit Daten sind gestiegen.
 def raidwelle(ordner, jetzt, kenn):
     kat = json.load(open(os.path.join(ordner, "basis", "gf_katalog.json"), encoding="utf-8"))
-    raid = {int(x) for x in kat.get("raid", {})}
+    # 2.92.6 (Alex 01.12. 07:37: „bist du sicher, dass es Raid-Ware ist?“): nur direkte Raid-Güter (Tränke, Elixiere,
+    # Fläschchen, Essen, Verbände, Rüstungssets) – Material (Art „mat“, z. B. Essenz des Untodes) hängt nur indirekt am Raid
+    raid = {int(x) for x, v in kat.get("raid", {}).items() if not (isinstance(v, list) and v and v[0] == "mat")}
     reihen, _ = laden(ordner, raid)
     tage = defaultdict(lambda: defaultdict(list))
     for iid, pkt in reihen.items():

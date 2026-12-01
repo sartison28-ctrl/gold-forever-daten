@@ -16,7 +16,7 @@ concurrency:
 jobs:
   sammeln:
     runs-on: ubuntu-latest
-    timeout-minutes: 30   # 3 Häuser (113 Horde, 116 Schwarzwasser, 110 Allianz) seit 29.11.2026
+    timeout-minutes: 40   # 7 Häuser: 113 Horde, 116 Schwarzwasser, 110 Allianz (seit 29.11.) + 111/112/114/115 (Alex 01.12.2026 15:11)
     steps:
       - uses: actions/checkout@v4
 

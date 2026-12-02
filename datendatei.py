@@ -76,6 +76,49 @@ def reihen_laden(ordner, ids):
     return reihen, jetzt
 
 
+def verkauf24(ordner, ids, kenn, vt_min=50, punkte=8):
+    """#78 Flip-Beweis: je Item (≥ vt_min Verkäufe/Tag) die echten Verkäufe der letzten 24 Std. als Treppe
+    [preis1, stück1, preis2, stück2, …] – Preise absteigend (Stunden-Median der Verkaufspreise), Stück kumuliert
+    (so viele Stück wurden zu mindestens diesem Preis gekauft). Auf höchstens `punkte` Stufen gekürzt – gekürzt wird
+    immer zur vorsichtigen Seite (weniger Stück je Preis)."""
+    dateien = sorted(glob.glob(os.path.join(ordner, "20*.csv")))[-2:]
+    roh = defaultdict(list)
+    ende = None
+    for d in dateien:
+        with open(d, newline="", encoding="utf-8") as f:
+            for z in csv.DictReader(f):
+                iid = zahl(z.get("item_id"))
+                if iid not in ids or (kenn.get(iid, {}).get("vt") or 0) < vt_min:
+                    continue
+                n, pm = zahl(z.get("verkauf_schaetzung")), zahl(z.get("verkauf_preis_median"))
+                if not n or not pm or n <= 0 or pm <= 0:
+                    continue
+                u = int(dt.datetime.strptime(z["zeit_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc).timestamp())
+                roh[iid].append((u, pm, n))
+                ende = u if ende is None or u > ende else ende
+    out = {}
+    for iid, v in roh.items():
+        v = sorted(((pm, n) for u, pm, n in v if u > ende - 24 * 3600), reverse=True)
+        if not v:
+            continue
+        kum, treppe = 0, []
+        for pm, n in v:
+            kum += n
+            if treppe and treppe[-1][0] == pm:
+                treppe[-1][1] = kum
+            else:
+                treppe.append([pm, kum])
+        if len(treppe) > punkte:
+            # Stufen behalten, an denen sich die Menge am meisten ändert; die letzte (alle Stück, tiefster Preis) immer
+            schritt = len(treppe) / punkte
+            treppe = [treppe[min(len(treppe) - 1, int(round((k + 1) * schritt)) - 1)] for k in range(punkte)]
+        flach = []
+        for pm, kum in treppe:
+            flach += [pm, kum]
+        out[iid] = flach
+    return out
+
+
 def zeitfenster(pkt):
     """Wie gf_addon.py, Phasen gegen den Realm-Median (7 Tage) statt Regions-Ø."""
     if len(pkt) < 4:
@@ -280,6 +323,10 @@ def haus(ordner):
         "raidZutat": kat.get("raidZutat", {}), "events": kat.get("events", []), "rez": [],
         "chars": {}, "bestand": {}, "zeit": zeit, "tag": tagesprofil(reihen), "gruppen": gruppen,
     }
+    try:   # #78: Käufer-Beweis für Flips
+        doc["vk24"] = verkauf24(ordner, ids, kenn)
+    except Exception as e:  # darf die Datendatei nie verhindern
+        print("vk24 nicht berechnet:", e, flush=True)
     # 2.85.1: Wächter-Vorarbeit (verpasst / im Blick / Scan-Auftrag), stündlich ohne Tokens
     try:
         import waechter

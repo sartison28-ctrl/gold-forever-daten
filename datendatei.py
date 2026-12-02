@@ -63,7 +63,7 @@ def reihen_laden(ordner, ids):
                 iid = zahl(z.get("item_id"))
                 if iid not in ids:
                     continue
-                p = zahl(z.get("min"))
+                p = zahl(z.get("min"))   # MINDESTPREIS-OK: aktueller Preis = billigstes Angebot (dazu kaufen / knapp darunter einstellen); Phasen und Wochenmedian über viele Stunden; Markt-Tageshoch und beste Verkaufsstunde geprüft (#68: Mindestpreis trifft künftige Verkaufspreise besser als echte Verkäufe, +15,8 % gegen +12,8 %)
                 if not p or p <= 0:
                     continue
                 t = dt.datetime.strptime(z["zeit_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)

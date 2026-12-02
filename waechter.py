@@ -64,7 +64,7 @@ def laden(ordner, ids, tage=15):
                     continue
                 if iid not in ids:
                     continue
-                p = _z(z.get("min"))
+                p = _z(z.get("min"))   # MINDESTPREIS-OK: Tageshoch/Zyklen/Rhythmus – Kauf-Fenster und Kaufgrenze aus billigen Angeboten; Verkaufs-Fenster aus echten Verkäufen brachte außerhalb der Lerntage keinen Vorteil (#68, labor/robust_vergleich.py)
                 if not p or p <= 0:
                     continue
                 u = int(dt.datetime.strptime(z["zeit_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc).timestamp())

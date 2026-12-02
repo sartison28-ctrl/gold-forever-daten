@@ -26,7 +26,7 @@ import warnings
 
 warnings.simplefilter("ignore", RuntimeWarning)
 
-FELDER = ["min", "p10", "p25", "median", "stueck", "stueck_bis_5pct", "verkauf_schaetzung", "verkauf_preis_median",
+FELDER = ["min", "p10", "p25", "median", "stueck", "stueck_bis_5pct", "verkauf_schaetzung", "verkauf_preis_median",   # MINDESTPREIS-OK: Feldliste, kein Entscheid
           "verkauf_preis_min"]
 F = {k: i for i, k in enumerate(FELDER)}
 GEBUEHR = 0.95
@@ -188,7 +188,7 @@ def regime(ac, raid=False):
 
 def einstieg(i, h, A, M, par=PAR):
     """E2: Kauf-Kandidat?  → (kauf, niveau) oder None."""
-    mn = A[i, h, F["min"]]
+    mn = A[i, h, F["min"]]   # MINDESTPREIS-OK: Einstieg: billigstes Angebot JETZT, Niveau/Ziel robust (p25)
     nv = M["niveau"][i, h]
     if not (np.isfinite(mn) and np.isfinite(nv)) or mn < par["min_preis"]:
         return None
@@ -224,7 +224,7 @@ def ausstieg(i, h, kauf, ziel0, A, M, par=PAR, bis=None):
     n = A.shape[1] if bis is None else bis
     for j in range(h + 1, min(n, h + 1 + par["zeit"])):
         zl = ziel_jetzt(kauf, ziel0, M["niveau"][i, j], par)
-        vpm, vs, mn = A[i, j, F["verkauf_preis_median"]], A[i, j, F["verkauf_schaetzung"]], A[i, j, F["min"]]
+        vpm, vs, mn = A[i, j, F["verkauf_preis_median"]], A[i, j, F["verkauf_schaetzung"]], A[i, j, F["min"]]   # MINDESTPREIS-OK: Notverkauf vorsichtig zum Mindestpreis bewertet
         if zl is not None and np.isfinite(vpm) and vs > 0 and vpm >= zl:
             return "ziel", j - h, zl
         if M["kreuz_hoch"][i, j] and np.isfinite(vpm) and vpm * GEBUEHR >= kauf * 1.03:
@@ -234,8 +234,8 @@ def ausstieg(i, h, kauf, ziel0, A, M, par=PAR, bis=None):
     if h + par["zeit"] >= n:
         return None
     for k in range(h + par["zeit"], h, -1):
-        if np.isfinite(A[i, k, F["min"]]):
-            return "zeit", par["zeit"], float(A[i, k, F["min"]])
+        if np.isfinite(A[i, k, F["min"]]):   # MINDESTPREIS-OK: Zeitlimit-Ausstieg vorsichtig zum Mindestpreis
+            return "zeit", par["zeit"], float(A[i, k, F["min"]])   # MINDESTPREIS-OK: Zeitlimit-Ausstieg vorsichtig zum Mindestpreis
     return None
 
 
@@ -306,7 +306,7 @@ def main():
         stamm = {}
     kein_stapel = {"Rüstung", "Waffe", "Rezept", "Behälter", "Schlüssel", "Köcher"}
     h = n - 1
-    while h > 0 and np.sum(np.isfinite(A[:, h, F["min"]])) < 100:   # letzte Stunde mit Daten
+    while h > 0 and np.sum(np.isfinite(A[:, h, F["min"]])) < 100:   # letzte Stunde mit Daten   # MINDESTPREIS-OK: nur: gibt es Daten in der Stunde
         h -= 1
     items = {}
     for i in range(len(ids)):

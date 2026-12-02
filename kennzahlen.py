@@ -99,7 +99,7 @@ def haus_auswerten(ordner):
         if k < 0 or k >= FENSTER:
             continue
         item = z["item_id"]
-        mn = zahl(z.get("min"))
+        mn = zahl(z.get("min"))   # MINDESTPREIS-OK: üblicher Preis = TAGESMEDIAN der Mindestpreise (über 24 Std. gemittelt, gegen das billigste Angebot jetzt verglichen)
         if mn is not None:
             mins.setdefault(item, [[] for _ in range(FENSTER)])[k].append(mn)
             serien.setdefault(item, []).append((t, mn))

@@ -5,7 +5,7 @@ Der Verkaufsplan entsteht im Addon (2.95, GoldForeverDB.pushS: beim Ausloggen un
 schickt ihn an das ntfy-Thema <NTFY_TOPIC>-plan. Dieser stündliche Lauf holt ihn dort ab (bewahrt ihn im Zustand auf,
 ntfy hält Nachrichten nur 12 Std.), vergleicht mit dem aktuellen Preis der Stunde (GoldForever_Daten.lua, items[id][2])
 und meldet an NTFY_TOPIC – auch wenn der PC aus ist:
-  Tageshoch beginnt (Rhythmus) · Frist vorbei (Rhythmus) · 24 Std. vorbei (Prognose) · Ziel erreicht (alle 12 Std.
+  Tageshoch beginnt (Rhythmus) · Hoch vorbei: zum üblichen Preis einstellen (Rhythmus) · 24 Std. vorbei (Prognose) · Ziel erreicht (alle 12 Std.
   höchstens einmal) · Jahrmarkt/Raid läuft. Hinweis, wenn der Marktpreis nach Gebühr unter dem Einkauf liegt.
 Satz im Plan: id ^ n ^ ziel ^ art ^ ab ^ frist ^ hhVon ^ hhBis ^ char ^ name ^ ek, Sätze mit ~ getrennt.
 Ohne Secret NTFY_TOPIC: nichts holen, nichts senden.
@@ -63,7 +63,8 @@ def preise(pfad):
     if not os.path.exists(pfad):
         return {}
     roh = open(pfad, encoding="utf-8").read()
-    return {int(i): int(p) for i, p in re.findall(r'\[(\d+)\]=\{"[^"]*",(\d+),', roh)}
+    # items[id] = {name, preis jetzt, üblicher Verkaufspreis 7 Tage (vp), …}
+    return {int(i): (int(p), int(v) if v.isdigit() else 0) for i, p, v in re.findall(r'\[(\d+)\]=\{"[^"]*",(\d+),(\d+|nil)', roh)}
 
 
 def meldungen(plan, preis, state, jetzt):
@@ -81,13 +82,16 @@ def meldungen(plan, preis, state, jetzt):
         iid, ziel, art, ab, frist, h2 = f[0], int(f[2] or 0), f[3], int(f[4] or 0), int(f[5] or 0), f[7]
         ek = int(f[10]) if len(f) >= 11 and f[10] else 0
         wer = f"{f[9]} {f[1]}× ({f[8]})"
-        p = preis.get(int(iid), 0)
+        p, vp = preis.get(int(iid), (0, 0))
         markt = f" (jetzt {geld(p)})" if p else ""
         unter = f" – unter deinem Einkauf {geld(ek)}, trotzdem raus oder selbst entscheiden" if p and ek and int(p * 0.95) < ek else ""
         if art == "rhythmus":
             if frist and jetzt >= frist:
                 if jetzt - frist < FRISCH:
-                    melde(f"f:{iid}:{frist}", f"Frist vorbei: {wer} zum Marktpreis einstellen{markt}{unter}")
+                    # #68 (2.95.1): nach dem Hoch nicht verramschen – zum üblichen Verkaufspreis (7 Tage), ~12 Std. laufen lassen
+                    soll = max(p, min(vp, ziel or vp)) if vp else p
+                    unter2 = f" – unter deinem Einkauf {geld(ek)}, selbst entscheiden" if soll and ek and int(soll * 0.95) < ek else ""
+                    melde(f"f:{iid}:{frist}", f"Hoch vorbei: {wer} für ~{geld(soll)} einstellen (üblicher Preis), ~12 Std. laufen lassen{markt}{unter2}")
             elif ab and jetzt >= ab:
                 melde(f"r:{iid}:{ab}", f"Tageshoch: {wer} jetzt verkaufen, Ziel ~{geld(ziel)}, bis {h2} Uhr{markt}")
         elif art == "prognose":
@@ -99,8 +103,11 @@ def meldungen(plan, preis, state, jetzt):
         elif art == "raid":
             if ab and jetzt >= ab:
                 melde(f"d:{iid}:{ab}", f"Raid läuft: {wer} jetzt einstellen{markt}")
-        if art not in ("event", "raid") and ziel > 0 and p >= ziel:
-            melde(f"z:{iid}", f"Ziel erreicht: {wer} steht bei {geld(p)} (Ziel {geld(ziel)})", ZIEL_WIEDER)
+        # #42/#68: Ausreißer-Sperre – liegt das billigste Angebot > 130 % über dem echten 7-Tage-Verkaufspreis, ist nur das
+        # Billige weggekauft (Kicherfangunterkiefer 22s64 bei echten ~13s) -> für „Ziel erreicht“ höchstens 115 % vom VK
+        pz = min(p, int(vp * 1.15)) if vp and p > vp * 1.3 else p
+        if art not in ("event", "raid") and ziel > 0 and pz >= ziel:
+            melde(f"z:{iid}", f"Ziel erreicht: {wer} steht bei {geld(pz)} (Ziel {geld(ziel)})", ZIEL_WIEDER)
     return nachr, neu
 
 

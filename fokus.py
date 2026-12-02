@@ -45,7 +45,7 @@ def fokus(H, ids, A, F, stamm=None, raid_ids=(), par=FOK, diag=None):
         if st.get("k") != "Handwerkswaren" or iid in raid_ids:
             continue
         p = A[i, :, F["p25"]].astype(float)
-        mn = A[i, :, F["min"]].astype(float)
+        mn = A[i, :, F["min"]].astype(float)   # MINDESTPREIS-OK: Kaufpreis-Untergrenze (Mindestpreis +2 %), Kauf zu p10
         p10 = A[i, :, F["p10"]].astype(float)
         kp = np.fmax(p10, mn * par["kauf_aufschlag"])   # Kaufpreis für eine echte Menge: billigste 10 % des Angebots
         b5 = A[i, :, F["stueck_bis_5pct"]].astype(float)
@@ -66,6 +66,16 @@ def fokus(H, ids, A, F, stamm=None, raid_ids=(), par=FOK, diag=None):
         if not np.isfinite(prof).all():
             continue
         lo, hi = _fenster(prof)
+        # #68: Verkaufs-Fenster aus ECHTEN Verkäufen (wann Käufer am meisten zahlen) – gleiche Regel wie Tageshoch im Wächter
+        vrel = np.full(n, np.nan)
+        for d in tage:
+            m = (tag == d) & (vs > 0) & np.isfinite(vpm)
+            if m.sum() >= 4:
+                vrel[m] = vpm[m] / np.nanmedian(vpm[m])
+        vprof = np.array([np.nanmean(vrel[hb == h]) if np.isfinite(vrel[hb == h]).any() else np.nan for h in range(24)])
+        if np.isfinite(vprof).sum() >= 12:
+            w3 = [np.nanmean([vprof[(h + k) % 24] for k in range(3)]) for h in range(24)]
+            hi = int(np.nanargmax(w3))
         tief = np.isin(hb, [(lo + k) % 24 for k in range(3)])
         hoch = np.isin(hb, [(hi + k) % 24 for k in range(3)])
         # Ziel je Tag = Median p25 im Hoch-Fenster dieses Tages

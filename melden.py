@@ -77,7 +77,7 @@ def chancen():
             if not e or not isinstance(s, dict) or s.get("k") in KEINE_STAPELWARE:
                 continue
             try:
-                p = int(z["min"]); stk = int(z["stueck"] or 0); da = int(z["stueck_bis_5pct"] or 0)
+                p = int(z["min"]); stk = int(z["stueck"] or 0); da = int(z["stueck_bis_5pct"] or 0)   # MINDESTPREIS-OK: Kauf-Meldung: billigstes Angebot JETZT, Menge aus stueck_bis_5pct
             except ValueError:
                 continue
             ms = [x for x in (e.get("m") or [])[:7] if x is not None]
@@ -127,7 +127,7 @@ def chancen():
             if not z:
                 continue
             try:
-                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)
+                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)   # MINDESTPREIS-OK: Kauf-Meldung: billigstes Angebot JETZT, Menge aus stueck_bis_5pct
             except ValueError:
                 continue
             grenze = max(zy["kaufBis"], int(zy["verkauf"] * 0.95 / 1.10))
@@ -150,7 +150,7 @@ def chancen():
             if iid in schon or not z:
                 continue
             try:
-                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)
+                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)   # MINDESTPREIS-OK: Kauf-Meldung: billigstes Angebot JETZT, Menge aus stueck_bis_5pct
             except ValueError:
                 continue
             if p > th["kaufBis"] or p < 1 or th["hoch"] * 0.95 < p * 1.10:

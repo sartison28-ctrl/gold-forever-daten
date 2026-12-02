@@ -76,6 +76,14 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python verkaufen.py
 
+      # Eigene Scans aus dem Spiel (Vollscan + Sniper-Stunden, #86): PC lädt sie als Anhang an <NTFY_TOPIC>-scan hoch,
+      # hier nach daten/113/scans/ – Grundlage, damit der Prognose-Kern sie nutzen kann. Fehler stoppen nie.
+      - name: Scans holen
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scans_holen.py
+
       # Labor (Prüfstand) im Hintergrund, alle 3 Std. (Alex 30.11. 01:39: „Labor immer im Hintergrund → Wächter“) –
       # misst die Kaufregel des Addons auf echten Daten, Ergebnis daten/113/labor/labor.md + labor.json; Fehler stoppen nie
       - name: Labor

@@ -243,7 +243,7 @@ def haus(ordner):
         if k.isdigit() and v.get("n") and int(k) in namen and str(namen[int(k)][0]).startswith("Item "):
             namen[int(k)] = [v["n"]] + list(namen[int(k)][1:])
     kat = json.load(open(os.path.join(basis, "gf_katalog.json"), encoding="utf-8"))
-    ids = set(namen) | {int(k) for k in kat.get("raid", {})}
+    ids = set(namen) | {int(k) for k in kat.get("raid", {})} | {int(k) for k in kat.get("raidZutat", {})}
     reihen, jetzt = reihen_laden(ordner, ids)
     if not jetzt:
         return None
@@ -276,7 +276,8 @@ def haus(ordner):
         .replace("Wed", "Mi").replace("Thu", "Do").replace("Fri", "Fr").replace("Sat", "Sa").replace("Sun", "So"),
         "quelle": "github",
         "raidstart": kat.get("raidstart"), "reset": kat.get("reset", 3), "budget": kat.get("budget", 0.7),
-        "items": items, "raid": kat.get("raid", {}), "events": kat.get("events", []), "rez": [],
+        "items": items, "raid": kat.get("raid", {}), "raidHaupt": [int(k) for k in kat.get("raidHaupt", [])],
+        "raidZutat": kat.get("raidZutat", {}), "events": kat.get("events", []), "rez": [],
         "chars": {}, "bestand": {}, "zeit": zeit, "tag": tagesprofil(reihen), "gruppen": gruppen,
     }
     # 2.85.1: Wächter-Vorarbeit (verpasst / im Blick / Scan-Auftrag), stündlich ohne Tokens

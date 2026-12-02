@@ -168,6 +168,59 @@ def chancen():
     return out
 
 
+def gk(c):
+    """kurzer Betrag für die Handy-Meldung: ab 1g in Gold mit einer Stelle (5,5g), darunter Silber (45s)"""
+    c = int(round(c))
+    if abs(c) >= 10000:
+        return f"{c / 10000:.1f}g".replace(".", ",")
+    return f"{c // 100}s" if abs(c) >= 100 else f"{c}c"
+
+
+def kurzname(n):
+    """für die Top-Zeile: ohne „Schriftrolle:“-Vorsilbe, höchstens 2 Wörter"""
+    n = str(n)
+    if ":" in n:
+        vor, nach = n.split(":", 1)
+        n = nach.strip() or vor   # „Schriftrolle der Durchdringung: Großer Frost“ -> „Großer Frost“
+    w = n.split()
+    return " ".join(w[:2]) if len(" ".join(w[:2])) <= 22 else max(w, key=len)
+
+
+def preis(c):
+    """Preis ohne Null-Teile: 14s statt 14s 0c, 1g 2s statt 1g 2s 0c"""
+    c = int(round(c)); g, s_, k = c // 10000, (c // 100) % 100, c % 100
+    t = ([f"{g}g"] if g else []) + ([f"{s_}s"] if s_ else []) + ([f"{k}c"] if k or not (g or s_) else [])
+    return " ".join(t)
+
+
+GRUPPEN = (("dip", "📉 DIP – unter üblichem Preis"), ("zyklus", "🔁 ZYKLUS"), ("tageshoch", "☀ TAGESHOCH"))
+
+
+def nachricht(liste, neu, max_items=8):
+    """#85 (Alex 02.12. 20:44): übersichtlich – Titel, Top-Zeile, nach Quelle gruppiert, je Item 2 Zeilen"""
+    summe = sum(x["gewinn"] for x in liste)
+    titel = f"{len(liste)} Kaufchancen · +{gk(summe)}"
+    zeilen = ["Top: " + " · ".join(f"{kurzname(x['name'])} +{gk(x['gewinn'])}" for x in liste[:3]), ""]
+    zeigen = liste[:max_items]
+    for k, kopf in GRUPPEN:
+        g = [x for x in zeigen if (x.get("zyklus") and k == "zyklus") or (x.get("tageshoch") and k == "tageshoch")
+             or (k == "dip" and not x.get("zyklus") and not x.get("tageshoch"))]
+        if not g:
+            continue
+        zeilen.append(f"{kopf} ({len(g)})")
+        for x in g:
+            zeit = f" · {x['vh'][0]}–{x['vh'][1]} Uhr" if x.get("vh") else ""
+            zeilen.append(f"• {'★ ' if x in neu else ''}{x['name']} {x['n']}×")
+            zeilen.append(f"   {preis(x['kauf_bis'])} → {preis(x['ziel'])}{zeit}   +{gk(x['gewinn'])}")
+        zeilen.append("")
+    rest = liste[max_items:]
+    if rest:
+        zeilen.append(f"+ {len(rest)} weitere (+{gk(sum(x['gewinn'] for x in rest))})")
+    zeilen.append(("★ = neu · " if any(x in neu for x in zeigen) else "") + "ohne Gold-Limit gerechnet")
+    zeilen.append("Im AH: Vollscan → Gold Forever › Kaufen")
+    return titel, "\n".join(zeilen)
+
+
 def senden(topic, titel, text):
     req = urllib.request.Request("https://ntfy.sh/" + topic, data=text.encode("utf-8"), method="POST",
                                  headers={"Title": titel.encode("utf-8"), "Tags": "moneybag", "Priority": "default"})
@@ -192,13 +245,9 @@ def main():
         print(f"  {x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} (jetzt {geld(x['p'])}), Ziel {geld(x['ziel'])}, +{geld(x['gewinn'])}")
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic and knaller and neu and jetzt - letzte >= PAUSE:
-        zeilen = [f"{'★ ' if x in neu else ''}{'Zyklus · ' if x.get('zyklus') else ('Tageshoch · ' if x.get('tageshoch') else '')}{x['name']}: {x['n']}× bis {geld(x['kauf_bis'])} → {geld(x['ziel'])}"
-                  f"{(' (Verkauf ' + str(x['vh'][0]) + '–' + str(x['vh'][1]) + ' Uhr)') if x.get('vh') else ''} (+{geld(x['gewinn'])})" for x in liste[:8]]
-        if len(liste) > 8:
-            zeilen.append(f"… und {len(liste) - 8} weitere")
+        titel, text = nachricht(liste, neu)
         try:
-            senden(topic, f"Gold Forever: {len(liste)} Kaufchancen, zusammen +{geld(summe)}",
-                   "\n".join(zeilen) + "\nSchätzung ohne Gold-Limit. Im AH: Vollscan, dann Gold Forever › Kaufen.")
+            senden(topic, titel, text)
             for x in liste:
                 items[x["id"]] = jetzt
             letzte = jetzt

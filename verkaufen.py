@@ -21,8 +21,11 @@ PLAN_MAX_ALTER = 4 * 86400  # älterer Plan: Ware vermutlich längst verkauft
 
 
 def geld(c):
+    """#85: ohne Null-Teile (5s statt 5s 0c); ab 1g ohne Kupfer"""
     c = int(c); g, s, k = c // 10000, c // 100 % 100, c % 100
-    return f"{g}g {s}s" if g else (f"{s}s {k}c" if s else f"{k}c")
+    if g:
+        return f"{g}g {s}s" if s else f"{g}g"
+    return (f"{s}s {k}c" if k else f"{s}s") if s else f"{k}c"
 
 
 def plan_holen(topic, pfad):
@@ -70,10 +73,11 @@ def preise(pfad):
 def meldungen(plan, preis, state, jetzt):
     nachr, neu = [], {}
 
-    def melde(key, text, wieder=0):
+    def melde(key, text, wieder=0, gruppe="jetzt", z1=None, z2=None):
         a = state.get(key, 0)
         if a == 0 or (wieder > 0 and jetzt - a >= wieder):
-            nachr.append(text); neu[key] = jetzt
+            # #85 (Alex 02.12. 20:44): je Meldung Gruppe + zwei Zeilen für die übersichtliche Handy-Ansicht
+            nachr.append(dict(text=text, gruppe=gruppe, z1=z1 or text, z2=z2)); neu[key] = jetzt
 
     for satz in plan.split("~"):
         f = satz.split("^")
@@ -84,6 +88,7 @@ def meldungen(plan, preis, state, jetzt):
         wer = f"{f[9]} {f[1]}× ({f[8]})"
         p, vp = preis.get(int(iid), (0, 0))
         markt = f" (jetzt {geld(p)})" if p else ""
+        warn = f" · ⚠ unter EK {geld(ek)}" if p and ek and int(p * 0.95) < ek else ""
         unter = f" – unter deinem Einkauf {geld(ek)}, trotzdem raus oder selbst entscheiden" if p and ek and int(p * 0.95) < ek else ""
         if art == "rhythmus":
             if frist and jetzt >= frist:
@@ -91,29 +96,56 @@ def meldungen(plan, preis, state, jetzt):
                     # #68 (2.95.1): nach dem Hoch nicht verramschen – zum üblichen Verkaufspreis (7 Tage), ~12 Std. laufen lassen
                     soll = max(p, min(vp, ziel or vp)) if vp else p
                     unter2 = f" – unter deinem Einkauf {geld(ek)}, selbst entscheiden" if soll and ek and int(soll * 0.95) < ek else ""
-                    melde(f"f:{iid}:{frist}", f"Hoch vorbei: {wer} für ~{geld(soll)} einstellen (üblicher Preis), ~12 Std. laufen lassen{markt}{unter2}")
+                    melde(f"f:{iid}:{frist}", f"Hoch vorbei: {wer} für ~{geld(soll)} einstellen (üblicher Preis), ~12 Std. laufen lassen{markt}{unter2}",
+                          gruppe="frist", z1=wer, z2=f"Hoch vorbei → ~{geld(soll)} einstellen, 12 Std." + (f" · jetzt {geld(p)}" if p else "")
+                          + (f" · ⚠ unter EK {geld(ek)}" if unter2 else ""))
             elif ab and jetzt >= ab:
-                melde(f"r:{iid}:{ab}", f"Tageshoch: {wer} jetzt verkaufen, Ziel ~{geld(ziel)}, bis {h2} Uhr{markt}")
+                melde(f"r:{iid}:{ab}", f"Tageshoch: {wer} jetzt verkaufen, Ziel ~{geld(ziel)}, bis {h2} Uhr{markt}",
+                      gruppe="jetzt", z1=wer, z2=f"Hoch bis {h2} Uhr · Ziel ~{geld(ziel)}" + (f" · jetzt {geld(p)}" if p else ""))
         elif art == "prognose":
             if frist and jetzt >= frist and jetzt - frist < FRISCH:
-                melde(f"p:{iid}:{frist}", f"24 Std. vorbei: {wer} zum Marktpreis raus{markt}{unter}")
+                melde(f"p:{iid}:{frist}", f"24 Std. vorbei: {wer} zum Marktpreis raus{markt}{unter}",
+                      gruppe="frist", z1=wer, z2="24 Std. vorbei → zum Marktpreis" + (f" ({geld(p)})" if p else "") + warn)
         elif art == "event":
             if ab and jetzt >= ab:
-                melde(f"e:{iid}:{ab}", f"Jahrmarkt läuft: {wer} jetzt einstellen{markt}")
+                melde(f"e:{iid}:{ab}", f"Jahrmarkt läuft: {wer} jetzt einstellen{markt}",
+                      gruppe="vorrat", z1=wer, z2="Jahrmarkt läuft → einstellen" + (f" · jetzt {geld(p)}" if p else ""))
         elif art == "raid":
             if ab and jetzt >= ab:
-                melde(f"d:{iid}:{ab}", f"Raid läuft: {wer} jetzt einstellen{markt}")
+                melde(f"d:{iid}:{ab}", f"Raid läuft: {wer} jetzt einstellen{markt}",
+                      gruppe="vorrat", z1=wer, z2="Raid läuft → einstellen" + (f" · jetzt {geld(p)}" if p else ""))
         # #42/#68: Ausreißer-Sperre – liegt das billigste Angebot > 130 % über dem echten 7-Tage-Verkaufspreis, ist nur das
         # Billige weggekauft (Kicherfangunterkiefer 22s64 bei echten ~13s) -> für „Ziel erreicht“ höchstens 115 % vom VK
         pz = min(p, int(vp * 1.15)) if vp and p > vp * 1.3 else p
         if art not in ("event", "raid") and ziel > 0 and pz >= ziel:
-            melde(f"z:{iid}", f"Ziel erreicht: {wer} steht bei {geld(pz)} (Ziel {geld(ziel)})", ZIEL_WIEDER)
+            melde(f"z:{iid}", f"Ziel erreicht: {wer} steht bei {geld(pz)} (Ziel {geld(ziel)})", ZIEL_WIEDER,
+                  gruppe="ziel", z1=wer, z2=f"jetzt {geld(pz)} · Ziel {geld(ziel)}")
     return nachr, neu
 
 
+GRUPPEN = (("ziel", "🎯 ZIEL ERREICHT"), ("jetzt", "⏱ JETZT IM HOCH"), ("vorrat", "📦 VORRAT – EVENT LÄUFT"), ("frist", "⌛ FRIST VORBEI"))
+
+
+def nachricht(nachr, stand):
+    """#85 (Alex 02.12. 20:44): gleicher Aufbau wie die Kauf-Meldung – Titel, nach Anlass gruppiert, je Ware 2 Zeilen"""
+    zeilen = []
+    for k, kopf in GRUPPEN:
+        g = [m for m in nachr if m["gruppe"] == k]
+        if not g:
+            continue
+        zeilen.append(f"{kopf} ({len(g)})")
+        for m in g:
+            zeilen.append(f"• {m['z1']}")
+            if m.get("z2"):
+                zeilen.append(f"   {m['z2']}")
+        zeilen.append("")
+    zeilen.append(f"Plan vom {time.strftime('%d.%m. %H:%M', time.localtime(stand))} · im AH: Gold Forever › Verkaufen")
+    return f"{len(nachr)}× verkaufen", "\n".join(zeilen)
+
+
 def senden(topic, nachr, stand):
-    body = json.dumps({"topic": topic, "title": "Gold Forever – verkaufen", "tags": ["moneybag"], "priority": 4,
-                       "message": "\n".join(nachr) + f"\n(Plan vom {time.strftime('%d.%m. %H:%M', time.localtime(stand))})"}).encode("utf-8")
+    titel, text = nachricht(nachr, stand)
+    body = json.dumps({"topic": topic, "title": titel, "tags": ["moneybag"], "priority": 4, "message": text}).encode("utf-8")
     req = urllib.request.Request("https://ntfy.sh", data=body, headers={"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=20).read()
 
@@ -131,7 +163,7 @@ def main():
     state = json.load(open(stp, encoding="utf-8")) if os.path.exists(stp) else {}
     nachr, neu = meldungen(plan["s"], preise(os.path.join(ORDNER, "GoldForever_Daten.lua")), state, jetzt)
     for t in nachr:
-        print("MELDUNG", t)
+        print("MELDUNG", t["text"])
     if nachr and topic:
         try:
             senden(topic, nachr, plan["t"]); state.update(neu)

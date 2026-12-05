@@ -274,6 +274,29 @@ def realm_kennzahlen(pfad, ids, zeit):
     return kurz
 
 
+def leiter_letzte(ordner, ids, jetzt, max_alter=2 * 3600):
+    """#127: letzte Preisleiter je Item (10 günstigste Stufen) + Wand (sammeln.leiter_zeilen) – Grundlage für
+    „Stück vor dir / Wartezeit“ im Addon, auch ohne eigene AH-Suche."""
+    dateien = sorted(glob.glob(os.path.join(ordner, "leiter", "*.csv")))[-2:]
+    letzte = {}
+    for f in dateien:
+        with open(f, encoding="utf-8") as h:
+            for r in csv.DictReader(h):
+                iid = int(r["item_id"])
+                if iid not in ids or not r["stufen"]:
+                    continue
+                t = int(dt.datetime.strptime(r["zeit_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc).timestamp())
+                if jetzt - t > max_alter:
+                    continue
+                if iid not in letzte or t >= letzte[iid][0]:
+                    st = []
+                    for x in r["stufen"].split():
+                        p, q = x.split(":"); st += [int(p), int(q)]
+                    letzte[iid] = [t, st, int(r["wand_preis"]) if r["wand_preis"] else None,
+                                   int(r["wand_menge"]) if r["wand_menge"] else None, int(r["unter_wand"]) if r["unter_wand"] else None]
+    return letzte
+
+
 def haus(ordner):
     basis = os.path.join(ordner, "basis")
     if not os.path.exists(os.path.join(basis, "items.json")):
@@ -323,6 +346,10 @@ def haus(ordner):
         "raidZutat": kat.get("raidZutat", {}), "events": kat.get("events", []), "rez": [],
         "chars": {}, "bestand": {}, "zeit": zeit, "tag": tagesprofil(reihen), "gruppen": gruppen,
     }
+    try:   # #127 (Alex 05.12.): Markttiefe/Wand aus der letzten Preisleiter (≤ 2 Std.) – {id: [t, stufen p,q,p,q…, W, Wmenge, unterWand]}
+        doc["leiter"] = leiter_letzte(ordner, ids, jetzt)
+    except Exception as e:  # darf die Datendatei nie verhindern
+        print("Leiter nicht übernommen:", e, flush=True)
     try:   # #78: Käufer-Beweis für Flips
         doc["vk24"] = verkauf24(ordner, ids, kenn)
     except Exception as e:  # darf die Datendatei nie verhindern

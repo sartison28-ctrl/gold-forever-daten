@@ -193,6 +193,7 @@ def realm_lua(erg, pfad):
       n    Anzahl Tage mit Median
       m0   Median der letzten 24 Std.
       tr3, fall, vt, vp, st wie in kennzahlen.json (fehlende Werte = 0 bzw. weggelassen)
+      tage7 (Feld 14, #129) = {Tag-6 … heute} Tagesmediane, ältester zuerst, fehlend = 0 – nur bei vt >= 3
     Nur Items mit mindestens 2 Tagesmedianen oder geschätzten Verkäufen.
     """
     stand = erg["stand"]
@@ -205,9 +206,15 @@ def realm_lua(erg, pfad):
         werte = [median(ms) or 0, len(ms), (e.get("m") or [None])[0] or 0, e.get("tr3") or 0, e.get("fall") or 0,
                  e.get("vt") or 0, e.get("vp") or 0, e.get("st") or 0, e.get("vpmin") or 0, e.get("sp") or 0,
                  e.get("dip") or 0, e.get("erh") or 0, e.get("sta") or 0]
-        zeilen.append("[%s]={%s}," % (item, ",".join(str(int(round(w))) if isinstance(w, (int, float)) else "0" for w in werte)))
+        zeile = ",".join(str(int(round(w))) if isinstance(w, (int, float)) else "0" for w in werte)
+        # #129 (Alex 05.12. 12:24, Tooltip A): 7 Tagesmediane als Feld 14, ältester zuerst ({Tag-6 … heute}, fehlend = 0) –
+        # nur ab 3 Verkäufen/Tag (darunter ist die Linie Rauschen; alle Items wären +260 KB je Stunde im Repo)
+        if (e.get("vt") or 0) >= 3:
+            m7 = list((e.get("m") or [])[:7]) + [None] * 7
+            zeile += ",{%s}" % ",".join(str(int(round(x))) if isinstance(x, (int, float)) else "0" for x in reversed(m7[:7]))
+        zeilen.append("[%s]={%s}," % (item, zeile))
     with open(pfad, "w", encoding="utf-8") as f:
-        f.write("-- Gold Forever Realm-Daten (GitHub, automatisch) – Felder: m, n, m0, tr3, fall, vt, vp, st, vpmin, sp, dip, erh, sta\n")
+        f.write("-- Gold Forever Realm-Daten (GitHub, automatisch) – Felder: m, n, m0, tr3, fall, vt, vp, st, vpmin, sp, dip, erh, sta, {7 Tagesmediane alt→neu, ab vt 3}\n")
         f.write('GoldForeverRealm = {stand = "%s", t = %d, i = {\n' % (stand, t))
         f.write("\n".join(zeilen))
         f.write("\n}}\n")

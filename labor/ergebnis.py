@@ -2,7 +2,9 @@
 
 Jeder Vorschlag (GoldForeverDB.aktionen a="vorschl") wird gegen die Stunden-CSV daten/113/<Tag>.csv geprüft:
   Ziel      – nach dem Vorschlag zahlten Käufer ≥ Ziel (verkauf_preis_median ≥ z bei Verkäufen)
-  Markt fiel – p25 in ≥ 4 Messungen hintereinander unter Einkauf + 5 %, frühestens 12 Std. nach dem Vorschlag
+  Markt fiel – p25 in ≥ 4 Messungen hintereinander unter Einkauf + 5 %, frühestens 12 Std. nach dem Vorschlag,
+              UND bis zur Frist kein Ziel mehr (V2, Alex 05.12. 18:20 „Ja“ zum Wächter-Vorschlag) – vorher „läuft“
+  Ziel spät – erst „fiel“, danach bis zur Frist doch Ziel mit echtem Absatz (>= 3 Stunden mit Verkäufen zum Ziel; Treffer)
   Zeitlimit – nichts davon innerhalb der Frist
   läuft     – Frist noch nicht vorbei
 
@@ -111,18 +113,27 @@ def pruefen(v, reihe, jetzt, raid_frist, stunden):
     ziel = v.get("z") or (ek * 1.10 if ek else None)
     if not ek or not ziel:
         return None
-    unter = 0
+    unter, fiel_t, spaet_n = 0, None, 0
     for t, p25, vn, vpm in reihe:
         if t <= t0 or t > frist:
             continue
         if vn > 0 and vpm and vpm >= ziel:
-            return dict(stand="ziel", wann=t, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
-        if not vorrat and p25 and p25 < ek * 1.05 and (t - t0).total_seconds() >= 12 * 3600:
+            if not fiel_t:
+                return dict(stand="ziel", wann=t, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
+            # nach „fiel“ braucht es echten Absatz: >= 3 Stunden mit Verkäufen zum Ziel (Einzelausreißer zählen nicht)
+            spaet_n += 1
+            if spaet_n >= 3:
+                return dict(stand="spaet", wann=t, fiel_t=fiel_t, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
+            continue
+        if not vorrat and not fiel_t and p25 and p25 < ek * 1.05 and (t - t0).total_seconds() >= 12 * 3600:
             unter += 1
             if unter >= 4:
-                return dict(stand="fiel", wann=t, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
+                fiel_t = t   # V2: erst merken – „fiel“ nur, wenn bis zur Frist kein Ziel mehr kommt
         else:
             unter = 0
+    if fiel_t:
+        stand = "fiel" if jetzt > frist else "laeuft"
+        return dict(stand=stand, wann=fiel_t, fiel_t=fiel_t, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
     stand = "zeit" if jetzt > frist else "laeuft"
     return dict(stand=stand, wann=None, ek=ek, ek_q=quelle_ek, ziel=ziel, vorrat=vorrat, frist=frist)
 
@@ -200,14 +211,14 @@ def main():
         zeilen.append(dict(id=v["id"], r=r, t=v["t"], stand=e["stand"], ek=e["ek"], ek_quelle=e["ek_q"], ziel=e["ziel"],
                            vorrat=e["vorrat"], frist=e["frist"].isoformat(), gekauft=k))
     print(f"Ergebnis-Check {jetzt.astimezone(BERLIN):%d.%m. %H:%M} – Vorschläge {a.stunden} Std. (Raid/Vorrat bis {raid_frist.astimezone(BERLIN):%d.%m. %H:%M})")
-    print(f"{'Quelle':12} {'Vorschl.':>8} {'Ziel':>5} {'fiel':>5} {'Zeit':>5} {'läuft':>6} {'Quote':>6} | gekauft · verkauft · Gewinn")
+    print(f"{'Quelle':12} {'Vorschl.':>8} {'Ziel':>5} {'spät':>5} {'fiel':>5} {'Zeit':>5} {'läuft':>6} {'Quote':>6} | gekauft · verkauft · Gewinn")
     for r in sorted(tab, key=lambda r: -tab[r]["vorschlaege"]):
         T = tab[r]
-        fertig = T["ziel"] + T["fiel"] + T["zeit"]
-        quote = f"{T['ziel'] * 100 / fertig:.0f} %" if fertig else "–"
+        fertig = T["ziel"] + T["spaet"] + T["fiel"] + T["zeit"]
+        quote = f"{(T['ziel'] + T['spaet']) * 100 / fertig:.0f} %" if fertig else "–"
         K = kauf.get(r)
         ktxt = f"{K['kaeufe']} ({K['n']} Stk) · {K['verkauft']} · {geld(K['gewinn'])}" if K else "–"
-        print(f"{r:12} {T['vorschlaege']:>8} {T['ziel']:>5} {T['fiel']:>5} {T['zeit']:>5} {T['laeuft']:>6} {quote:>6} | {ktxt}")
+        print(f"{r:12} {T['vorschlaege']:>8} {T['ziel']:>5} {T['spaet']:>5} {T['fiel']:>5} {T['zeit']:>5} {T['laeuft']:>6} {quote:>6} | {ktxt}")
     if a.json:
         json.dump(dict(stand=jetzt.isoformat(), tabelle={r: dict(T) for r, T in tab.items()}, kaeufe=kauf, vorschlaege=zeilen),
                   open(a.json, "w"), ensure_ascii=False, indent=1, default=str)

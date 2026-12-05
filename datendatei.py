@@ -274,6 +274,37 @@ def realm_kennzahlen(pfad, ids, zeit):
     return kurz
 
 
+def fenster_stunden(ordner, ids, jetzt, tage=7):
+    """#135: je Item 24 Werte = Median der echten Verkaufspreise (verkauf_preis_median, nur Stunden mit Verkäufen) je
+    Ortszeit-Stunde (Berlin) 0..23 über die letzten `tage` Tage; 0 = < 3 Werte. Nur Items mit >= 12 belegten Stunden.
+    Wie labor_laufzeit.py (UI-Konto)."""
+    ab = jetzt - tage * 86400
+    berlin = ZoneInfo("Europe/Berlin")
+    werte = {}
+    for f in sorted(glob.glob(os.path.join(ordner, "20[0-9][0-9]-[01][0-9]-[0-3][0-9].csv")))[-(tage + 1):]:
+        with open(f, encoding="utf-8") as h:
+            for r in csv.DictReader(h):
+                iid = int(r["item_id"])
+                if iid not in ids or not r.get("verkauf_preis_median") or not r.get("verkauf_schaetzung"):
+                    continue
+                try:
+                    vs, vp = float(r["verkauf_schaetzung"]), float(r["verkauf_preis_median"])
+                except ValueError:
+                    continue
+                if vs <= 0 or vp <= 0:
+                    continue
+                t = dt.datetime.strptime(r["zeit_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+                if t.timestamp() < ab:
+                    continue
+                werte.setdefault(iid, [[] for _ in range(24)])[t.astimezone(berlin).hour].append(vp)
+    out = {}
+    for iid, std in werte.items():
+        z = [int(round(statistics.median(x))) if len(x) >= 3 else 0 for x in std]
+        if sum(1 for v in z if v) >= 12:
+            out[iid] = z
+    return out
+
+
 def leiter_letzte(ordner, ids, jetzt, max_alter=2 * 3600):
     """#127: letzte Preisleiter je Item (10 günstigste Stufen) + Wand (sammeln.leiter_zeilen) – Grundlage für
     „Stück vor dir / Wartezeit“ im Addon, auch ohne eigene AH-Suche."""
@@ -346,6 +377,10 @@ def haus(ordner):
         "raidZutat": kat.get("raidZutat", {}), "events": kat.get("events", []), "rez": [],
         "chars": {}, "bestand": {}, "zeit": zeit, "tag": tagesprofil(reihen), "gruppen": gruppen,
     }
+    try:   # #135 (Alex 05.12. 19:18/19:29): Verkaufspreis je Uhrzeit (Berlin), Median der letzten 7 Tage – Fensterpreis
+        doc["fenster"] = fenster_stunden(ordner, ids, jetzt)
+    except Exception as e:  # darf die Datendatei nie verhindern
+        print("Fenster nicht übernommen:", e, flush=True)
     try:   # #127 (Alex 05.12.): Markttiefe/Wand aus der letzten Preisleiter (≤ 2 Std.) – {id: [t, stufen p,q,p,q…, W, Wmenge, unterWand]}
         doc["leiter"] = leiter_letzte(ordner, ids, jetzt)
     except Exception as e:  # darf die Datendatei nie verhindern

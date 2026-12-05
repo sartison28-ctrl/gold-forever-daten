@@ -96,10 +96,10 @@ def meldungen(plan, preis, state, jetzt):
             melde(f"v:{iid}:{ah_preis}", f"Wahrscheinlich verkauft: {f[9]} {ah_n}× zu {geld(ah_preis)} (billigstes jetzt {geld(p)}){gew}",
                   gruppe="verkauft", z1=f"{f[9]} {ah_n}× zu {geld(ah_preis)}", z2=f"billigstes Angebot jetzt {geld(p)} – deins ist weg{gew}")
             continue
-        # #137: mit 3.1.0 (#135) wird gehaltene Dip/Standard- und Rhythmus-Ware sofort für 24 Std. eingestellt – Meldungen
-        # „jetzt im Hoch verkaufen“ / „Hoch vorbei“ / „Ziel erreicht“ dafür entfallen. Bleiben: Raid/Event läuft, Prognose-Frist,
-        # Prognose-Ziel erreicht.
-        if art in ("rhythmus", "ziel"):
+        # #139 (Addon 3.1.4): wegen der Anzahlung wird wieder gehalten und im Fenster eingestellt – Erinnerungen „im Hoch verkaufen“ /
+        # „Hoch vorbei“ / „Ziel erreicht“ wieder an. Nur Ware, die schon ganz im AH liegt, bekommt keine Erinnerung mehr.
+        n_ges = int(f[1] or 0)
+        if ah_n and ah_n >= n_ges:
             continue
         markt = f" (jetzt {geld(p)})" if p else ""
         warn = f" · ⚠ unter EK {geld(ek)}" if p and ek and int(p * 0.95) < ek else ""

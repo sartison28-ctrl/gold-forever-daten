@@ -85,8 +85,22 @@ def meldungen(plan, preis, state, jetzt):
             continue
         iid, ziel, art, ab, frist, h2 = f[0], int(f[2] or 0), f[3], int(f[4] or 0), int(f[5] or 0), f[7]
         ek = int(f[10]) if len(f) >= 11 and f[10] else 0
+        ah_preis = int(f[11]) if len(f) >= 12 and f[11] else 0   # 3.1.1 (#137): eigener AH-Preis
+        ah_n = int(f[12]) if len(f) >= 13 and f[12] else 0
         wer = f"{f[9]} {f[1]}× ({f[8]})"
         p, vp = preis.get(int(iid), (0, 0))
+        # #137 (Alex 05.12. 19:33): „Info, wenn ich wahrscheinlich verkauft habe – dein Preis ist überboten“: liegt das billigste
+        # Angebot der Stunde ÜBER deinem Einstellpreis, ist alles zu deinem Preis weg (auch deins) -> wahrscheinlich verkauft
+        if ah_preis and ah_n and p and p > ah_preis:
+            gew = f" · ≈ +{geld(int((ah_preis * 0.95 - ek) * ah_n))}" if ek and ah_preis * 0.95 > ek else ""
+            melde(f"v:{iid}:{ah_preis}", f"Wahrscheinlich verkauft: {f[9]} {ah_n}× zu {geld(ah_preis)} (billigstes jetzt {geld(p)}){gew}",
+                  gruppe="verkauft", z1=f"{f[9]} {ah_n}× zu {geld(ah_preis)}", z2=f"billigstes Angebot jetzt {geld(p)} – deins ist weg{gew}")
+            continue
+        # #137: mit 3.1.0 (#135) wird gehaltene Dip/Standard- und Rhythmus-Ware sofort für 24 Std. eingestellt – Meldungen
+        # „jetzt im Hoch verkaufen“ / „Hoch vorbei“ / „Ziel erreicht“ dafür entfallen. Bleiben: Raid/Event läuft, Prognose-Frist,
+        # Prognose-Ziel erreicht.
+        if art in ("rhythmus", "ziel"):
+            continue
         markt = f" (jetzt {geld(p)})" if p else ""
         warn = f" · ⚠ unter EK {geld(ek)}" if p and ek and int(p * 0.95) < ek else ""
         unter = f" – unter deinem Einkauf {geld(ek)}, trotzdem raus oder selbst entscheiden" if p and ek and int(p * 0.95) < ek else ""
@@ -123,7 +137,7 @@ def meldungen(plan, preis, state, jetzt):
     return nachr, neu
 
 
-GRUPPEN = (("ziel", "🎯 ZIEL ERREICHT"), ("jetzt", "⏱ JETZT IM HOCH"), ("vorrat", "📦 VORRAT – EVENT LÄUFT"), ("frist", "⌛ FRIST VORBEI"))
+GRUPPEN = (("verkauft", "💰 WAHRSCHEINLICH VERKAUFT"), ("ziel", "🎯 ZIEL ERREICHT"), ("jetzt", "⏱ JETZT IM HOCH"), ("vorrat", "📦 VORRAT – EVENT LÄUFT"), ("frist", "⌛ FRIST VORBEI"))
 
 
 def nachricht(nachr, stand):
@@ -140,7 +154,9 @@ def nachricht(nachr, stand):
                 zeilen.append(f"   {m['z2']}")
         zeilen.append("")
     zeilen.append(f"Plan vom {time.strftime('%d.%m. %H:%M', time.localtime(stand))} · im AH: Gold Forever › Verkaufen")
-    return f"{len(nachr)}× verkaufen", "\n".join(zeilen)
+    nv = sum(1 for m in nachr if m["gruppe"] == "verkauft")
+    titel = (f"{nv}× wahrscheinlich verkauft" if nv == len(nachr) else f"{len(nachr)}× Verkauf") if nv else f"{len(nachr)}× verkaufen"
+    return titel, "\n".join(zeilen)
 
 
 def senden(topic, nachr, stand):

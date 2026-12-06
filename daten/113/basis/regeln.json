@@ -199,6 +199,17 @@
    "ergebnis": "Regel-Prüfer 06.12.: Markt nach Einzel-Unterbieter -12.9 % gegen -0.7 % ohne",
    "abstand": 14,
    "vorschlag": ""
+  },
+  {
+   "id": "einzelstueck",
+   "name": "Teure Einzelstücke (VK ≥ 1g, 2–100 Verkäufe/Tag)",
+   "wo": "fehlt – nur der Sniper (wenn er läuft) prüft sie; Prognose braucht ≥ 100/Tag, Flip ≥ 25 Stück",
+   "wert": "keine Kauf-Regel",
+   "labor": "labor/einzelstueck.py",
+   "geprueft": "2026-12-06",
+   "ergebnis": "1.621 Items fallen durch alle Kauf-Regeln. Labor (optimistisch, Stundenwerte): Kauf ≤ 60 % VK, Ziel 90 % VK: 3.553 Käufe, 89 % mit Gewinn, Summe +58 %; Sniper echt +45 %",
+   "abstand": 7,
+   "vorschlag": "Neuer Kauf-Bereich „Einzelstück“: Vollscan-Treffer ≤ 60 % VK bei VK ≥ 1g und ≥ 2 Verkäufen/Tag, Ziel 90 % VK, Frist 72 Std., Einsatz je Item ≤ 10 % vom Gold"
   }
  ]
 }

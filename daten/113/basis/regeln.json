@@ -138,11 +138,11 @@
    "name": "Gewinn mitnehmen bei unbekannten Items (+5 %)",
    "wo": "Core verkaufsPlan (#22)",
    "wert": "ohne Erfahrung ab +5 % verkaufen",
-   "labor": "fehlt – labor/kauf_ausstieg.py-Variante bauen",
-   "geprueft": "",
-   "ergebnis": "nie nachgerechnet",
+   "labor": "labor/mitnehmen.py",
+   "geprueft": "2026-12-06",
+   "ergebnis": "302 unbekannte Käufe: +5 % 77,8g gegen ohne 95,9g, +15 % 99,4g (Verlust-Anteil 28 → 25 %, Ø 6 Std. früher frei); beide Hälften gleich",
    "abstand": 7,
-   "vorschlag": ""
+   "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +15 % nach Gebühr: gleich viel Gold wie ohne Regel (+3,5g/3 Wochen gegen +5 % +21,6g), Ware trotzdem ~6 Std. früher verkauft, weniger Verluste"
   },
   {
    "id": "sniper",

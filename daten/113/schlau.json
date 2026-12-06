@@ -1,0 +1,166 @@
+{
+"stand": 1796589006,
+"buch_n": 0,
+"buch_bis": 0,
+"quellen": {},
+"item": {},
+"regeln": [
+{
+"id": "prog_frist",
+"name": "Prognose: halten bis / Verlust begrenzen ab",
+"wert": "72 Std.",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "72 Std. +19,9 % gegen 24 Std. +10,9 % je Fall (#144)"
+},
+{
+"id": "prog_ausstieg",
+"name": "Prognose: Preis nach Frist",
+"wert": "üblicher Preis (Fenster/7-Tage-VK), nie unter Markt−1c, nie über Ziel",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "neutral im Schnitt, schützt vor Flut (#144)"
+},
+{
+"id": "prog_trend",
+"name": "Prognose: halten auch bei fallendem Markt",
+"wert": "kein Trend-Ausstieg vor 72 Std.",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "fällt seit Tagen: 24 Std. +6,9 % → 72 Std. +17,0 % (#145)"
+},
+{
+"id": "verkauf_fristen",
+"name": "Normale Ware: Ladenhüter / Verlust-Frist",
+"wert": "48 Std. / 6× eingestellt / 48 Std.",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "Dip 24 → 48 Std. +23,5g → +31,1g (#148 C)"
+},
+{
+"id": "vor_wand",
+"name": "Einstellpreis vor die Wand",
+"wert": "≤ 2 Std. Absatz vor dir, ≥ 10 % höher, ≤ 1,5× VK",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "angehobene Fälle 24 Std. 96 → 102 %, 48 Std. 99 → 118 % (#147)"
+},
+{
+"id": "fokus",
+"name": "Fokus: Ziel/Kaufgrenze",
+"wert": "Ziel = Angebot im Hoch-Fenster ≤ 115 % VK, Grenze Ziel×0,95/1,08",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "+7,8 % ehrlich, Varianten schlechter (#148 G)"
+},
+{
+"id": "prog_kern_kal",
+"name": "Prognose-Kern Kalibrierung (Chance, Einsatz)",
+"wert": "Rabatt 0,80, Zielmax 1,6, Ratsche 2,5, min vt 100",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "Gewinn-Ausstieg 81 % (72 Std.)"
+},
+{
+"id": "dauer",
+"name": "Einstell-Dauer 8/24 Std. und Anzahlung",
+"wert": "8 Std., 24 Std. nur bei Anzahlung ≤ 2 %",
+"geprueft": "2026-12-05",
+"alter": 1,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "+13,3 % gegen +3,5 % (#139)"
+},
+{
+"id": "deckel",
+"name": "Ausreißer-Deckel beim Einstellen",
+"wert": "> 130 % VK → 115 % VK",
+"geprueft": "2026-12-01",
+"alter": 5,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "188 von 1041 Items gedeckelt (#42)"
+},
+{
+"id": "dip",
+"name": "Dip-Kauf (bei Prognose an aus)",
+"wert": "Flut 225, Rabatt 15 %, Erholung 50 %",
+"geprueft": "2026-11-29",
+"alter": 7,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "Kombi-Suche 29.11."
+},
+{
+"id": "kauf_regel",
+"name": "Kauf-Grenzen (Menge, Mindestgewinn, Trend)",
+"wert": "minGewinn 1g, maxStueck 250, Trend −15 %",
+"geprueft": "2026-11-27",
+"alter": 9,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "Backtest 27.11."
+},
+{
+"id": "verlust_bremse",
+"name": "Verlust begrenzen (normale Ware, Beträge)",
+"wert": "40 % sofort, 25 % bestätigt, 5 % bei fallendem Markt nach Frist",
+"geprueft": "2026-11-27",
+"alter": 9,
+"faellig": true,
+"vorschlag": "",
+"ergebnis": "Analyse Verkaufen 27.11."
+},
+{
+"id": "mitnehmen",
+"name": "Gewinn mitnehmen bei unbekannten Items (+5 %)",
+"wert": "ohne Erfahrung ab +5 % verkaufen",
+"geprueft": "",
+"alter": 999,
+"faellig": true,
+"vorschlag": "",
+"ergebnis": "nie nachgerechnet"
+},
+{
+"id": "sniper",
+"name": "Sniper-Sicherheit",
+"wert": "Marge 10 %, Fels 110 %",
+"geprueft": "2026-11-23",
+"alter": 13,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "Wochenanalyse 23.11."
+},
+{
+"id": "raid_halten",
+"name": "Raid-Ware halten bis Raid-Fenster",
+"wert": "halten bis 09.12., Spitze ≥ 150 % verkaufen",
+"geprueft": "2026-12-02",
+"alter": 4,
+"faellig": false,
+"vorschlag": "",
+"ergebnis": "#70 Frühsignal offen"
+}
+],
+"gesund": {
+"gesamt": "warnung",
+"warn": [
+"Stunden 2026-12-05: 22 von 24 Stunden, fehlen 2",
+"Stunden 2026-12-06: 18 von 20 Stunden, fehlen 2"
+]
+}
+}

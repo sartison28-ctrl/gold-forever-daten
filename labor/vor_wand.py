@@ -41,3 +41,38 @@ for g in ("≤2 Std.", "2–6 Std.", "6–24 Std.", ">24 Std."):
     if not x: continue
     n = x["n"]
     print(f"{g:16s} {n:6d} {st.median(x['auf'])*100:+9.0f} % {x['A24']/n*100:6.0f}% {x['B24']/n*100:6.0f}% {x['A48']/n*100:6.0f}% {x['B48']/n*100:6.0f}%")
+
+# Teil 2 (Feueröl-Fall: Wand nach GF.wand = 85c mit 8.536 Stk.; davor 81–84c mit ~2.900 Stk. → Teil 1 hätte NICHT angehoben).
+# Regel „höchstens X Std. Absatz vor dir“: höchster Preis p_k − 1c, unter dem höchstens vt × X/24 Stück liegen; nie über 1,5 × 7-Tage-VK.
+vp = {int(k): v.get("vp") or v.get("m") or 0 for k, v in json.load(open(os.path.join(D, "kennzahlen.json"))).get("items", {}).items()}
+print("\nTeil 2: höchstens X Std. Absatz vor dir (Erlös in % von A = billigstes − 1c, nicht an der Reihe = 0)")
+print(f"{'X':>5} {'Fälle':>6} {'angehoben':>9} {'Aufschlag':>9} {'A 24h':>6} {'B 24h':>6} {'A 48h':>6} {'B 48h':>6}")
+for X, MIN in ((1, 0), (2, 0), (4, 0), (1, .10), (2, .10), (2, .20), (4, .10)):
+    n = geh = A24 = B24 = A48 = B48 = 0; auf = []; LA24 = LB24 = LA48 = LB48 = 0
+    for item, s in serie.items():
+        v = vt.get(item, 0)
+        if v < 20: continue
+        for i, (t, lv, wp, uw) in enumerate(s):
+            if s[-1][0] - t < 48 or not lv or len(lv) < 2: continue
+            a = lv[0][0] - 1
+            if a <= 0: continue
+            grenze = v * X / 24; cum = 0; b = a
+            for k in range(1, len(lv)):
+                cum += lv[k - 1][1]
+                if cum > grenze: break
+                b = max(b, lv[k][0] - 1)
+            if vp.get(item): b = min(b, int(vp[item] * 1.5))
+            b = max(a, b)
+            if b < a * (1 + MIN): b = a
+            n += 1
+            if b > a: geh += 1; auf.append(b / a - 1)
+            for k, p in (("A", a), ("B", b)):
+                h = bis(s, i, p, 48)
+                if h is not None:
+                    w48 = 1 if k == "A" else p / a; w24 = w48 if h <= 24 else 0
+                    if k == "A": A48 += w48; A24 += w24
+                    else: B48 += w48; B24 += w24
+                    if b > a:
+                        if k == "A": LA48 += w48; LA24 += w24
+                        else: LB48 += w48; LB24 += w24
+    print(f"{X:>3}h{'≥%d%%' % (MIN*100) if MIN else '':>5} {n:6d} {geh/n*100:8.0f}% {st.median(auf)*100 if auf else 0:+8.0f}% {A24/n*100:5.0f}% {B24/n*100:5.0f}% {A48/n*100:5.0f}% {B48/n*100:5.0f}%   nur angehobene: A/B 24h {LA24/max(1,geh)*100:4.0f}/{LB24/max(1,geh)*100:4.0f} %  48h {LA48/max(1,geh)*100:4.0f}/{LB48/max(1,geh)*100:4.0f} %")

@@ -43,6 +43,17 @@ def kurz(txt):
     z = [l.strip() for l in txt.splitlines() if l.strip() and not l.startswith("FEHLER")]
     return " · ".join(z[-3:])[:400] if z else None, ""
 
+def dip(txt):
+    m = re.search(r"EMPFEHLUNG:?\s*(.+)", txt)
+    return (("labor.py: " + m.group(1).strip()[:300]) if m else kurz(txt)[0]), ""
+
+def dauer(txt):
+    teil = txt.split("nur Kauf im Tief")[-1]
+    z = {n: float(g) for n, g in re.findall(r"^(\S+)\s+(-?[\d.]+) %\s+\d+ %", teil, re.M)}
+    if not z: return None, ""
+    best = max(z, key=z.get); gf = z.get("GF-heute-abends")
+    return (f"Kauf im Tief, Gewinn/Einsatz: GF heute (abends) {gf:+.1f} %" if gf is not None else "GF heute ?") + f" · bestes {best} {z[best]:+.1f} %", ""
+
 # id -> (Labor-Argumente, Auswerter, braucht)
 PRUEF = {
     "reset_deckel": (["labor/reset_halt.py"], reset, ""),
@@ -59,6 +70,13 @@ PRUEF = {
     "raid_halten": (["labor/absatz_kreuz.py", "daten/113"], kurz, ""),
     "prog_kern_kal": (["labor/prognose_frist_kal.py"], kurz, ""),
     "deckel": (["labor/deckel_tiefe.py"], kurz, ""),
+    "wand_unter_ziel": (["labor/wand_unter_ziel.py"], kurz, ""),
+    "abbrechen": (["labor/abbrechen.py"], kurz, ""),
+    "reihenfolge": (["labor/reihenfolge.py", "zustand"], kurz, "buch"),
+    "sniper": (["labor/sniper_marge.py", "zustand"], kurz, ""),
+    "dip": (["labor/labor.py", "daten/113", "--aus", "/tmp/labor_rc"], dip, ""),
+    "kauf_regel": (["labor/walkforward.py", "daten/113"], kurz, ""),
+    "dauer": (["labor/laufzeit_anzahlung.py", "daten/113"], dauer, ""),
 }
 d = json.load(open(REG, encoding="utf-8"))
 texte, dauer = alt.get("texte", {}), {}

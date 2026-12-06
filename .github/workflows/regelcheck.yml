@@ -30,7 +30,7 @@ jobs:
           key: zustand-${{ github.run_id }}
           restore-keys: zustand-
       - name: Pakete
-        run: pip install -q numpy
+        run: pip install -q numpy pandas
       - name: Regel-Prüfer
         run: python regelcheck.py --jetzt
       - name: Register committen

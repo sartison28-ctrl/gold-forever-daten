@@ -48,7 +48,7 @@ end
 io.write('],"buch":[')
 erst = true
 for _, x in ipairs(((GoldForeverDB.bilanz or {}).buch) or {}) do
-  if x.art == "kauf" or x.art == "verk" then io.write((erst and "" or ","), obj(x, { "t", "art", "id", "n", "betrag", "char" })); erst = false end
+  if x.art == "kauf" or x.art == "verk" then io.write((erst and "" or ","), obj(x, { "t", "art", "id", "n", "betrag", "char", "r" })); erst = false end
 end
 io.write(']}')
 '''

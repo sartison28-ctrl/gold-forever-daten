@@ -8,7 +8,7 @@ regel = {
   kauf = { minPreis = 100, minStueck = 25, minProzent = 15, minGewinn = 10000, maxStueck = 250, maxBewaehrt = 400, trend = -15,
     grenze = 15, tief = 30, tiefUmsatz = 50, sturz = 25, sturzUmsatz = 200, mengeMax = 2, minUmsatz = 20, wenigUmsatz = 50, wenigRabatt = 25 },
   invest = { basis = 1, trendAnteil = 25, trendKp = 95 },
-  verkauf = { ladenStd = 12, ladenEinst = 3, frist = 24, verlustMax = 10 }, -- 2.84: Ladenhueter-Regel (Analyse Verkaufen 27.11., OK Alex) -- 2.81: Grenzen vom aktuellen Niveau, kleiner Einstieg bei Trend
+  verkauf = { ladenStd = 48, ladenEinst = 6, frist = 48, verlustMax = 10 }, -- 3.1.9 (#148 C, Alex 06.12. 20:45): 12/3/24 -> 48/6/48 (Labor kauf_ausstieg.py: Dip 24 Std. +23,5g -> 48 Std. +31,1g) -- 2.84: Ladenhueter-Regel (Analyse Verkaufen 27.11., OK Alex) -- 2.81: Grenzen vom aktuellen Niveau, kleiner Einstieg bei Trend
   trend = { m0 = 120, tr3 = 10 }, -- 2.80: Trend-Item automatisch (24 Std. >= 120 % vom 7-Tage-Median und 3-Tage-Trend >= +10 %)
   sniper = { margeFels = 10, felsSpanne = 110, felsUmsatz = 5000, spanneFisch = 125 },
   waechter = { zyklusQuote = 40 }, -- 29.11. 22:20: Zyklus-Quote jetzt ehrlich (Preis <= kaufBis UND Verkauf >= Ziel), Prüfstand Variante G

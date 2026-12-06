@@ -1,9 +1,713 @@
 {
-"stand": 1796590694,
-"buch_n": 0,
-"buch_bis": 0,
-"quellen": {},
-"item": {},
+"stand": 1796591840,
+"buch_n": 1536,
+"buch_bis": 1796589531,
+"quellen": {
+"dip": {
+"woche": {
+"kaeufe": 20,
+"stk": 2277,
+"rendite": 13.6,
+"verlust": 16
+},
+"vorwoche": {
+"kaeufe": 14,
+"stk": 334,
+"rendite": 16.9,
+"verlust": 0
+},
+"gebunden": 1
+},
+"unterbieter": {
+"woche": {
+"kaeufe": 11,
+"stk": 10,
+"rendite": 80.3,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 9,
+"stk": 1,
+"rendite": 330.8,
+"verlust": 0
+},
+"gebunden": 2
+},
+"zyklus": {
+"woche": {
+"kaeufe": 8,
+"stk": 352,
+"rendite": 23.5,
+"verlust": 0
+},
+"gebunden": 3
+},
+"etappen": {
+"woche": {
+"kaeufe": 1,
+"stk": 87,
+"rendite": 108.7,
+"verlust": 0
+},
+"gebunden": 0
+},
+"dunkelmond": {
+"woche": {
+"kaeufe": 16,
+"stk": 0,
+"rendite": null,
+"verlust": null
+},
+"gebunden": 13
+},
+"raid": {
+"woche": {
+"kaeufe": 10,
+"stk": 845,
+"rendite": 110.5,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 3,
+"stk": 0,
+"rendite": null,
+"verlust": null
+},
+"gebunden": 9
+},
+"tageshoch": {
+"woche": {
+"kaeufe": 7,
+"stk": 1576,
+"rendite": 19.8,
+"verlust": 0
+},
+"gebunden": 0
+},
+"prognose": {
+"woche": {
+"kaeufe": 22,
+"stk": 2578,
+"rendite": 15.2,
+"verlust": 14
+},
+"gebunden": 5
+},
+"hand": {
+"woche": {
+"kaeufe": 5,
+"stk": 233,
+"rendite": 29.1,
+"verlust": 81
+},
+"gebunden": 0
+},
+"fokus": {
+"woche": {
+"kaeufe": 19,
+"stk": 1440,
+"rendite": 9.8,
+"verlust": 2
+},
+"gebunden": 37
+},
+"raid-zutat": {
+"woche": {
+"kaeufe": 5,
+"stk": 38,
+"rendite": -8.7,
+"verlust": 100
+},
+"gebunden": 0
+},
+"kaufplan": {
+"woche": {
+"kaeufe": 1,
+"stk": 24,
+"rendite": 24.6,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 124,
+"stk": 599,
+"rendite": 24.5,
+"verlust": 1
+},
+"gebunden": 11
+},
+"reset": {
+"woche": {
+"kaeufe": 0,
+"stk": 204,
+"rendite": 12.9,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 3,
+"stk": 159,
+"rendite": 28.2,
+"verlust": 0
+},
+"gebunden": 0
+},
+"handkauf": {
+"woche": {
+"kaeufe": 0,
+"stk": 2,
+"rendite": 49.7,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 63,
+"stk": 97,
+"rendite": 1.0,
+"verlust": 43
+},
+"gebunden": 12
+},
+"vorschlag": {
+"vorwoche": {
+"kaeufe": 36,
+"stk": 261,
+"rendite": 36.9,
+"verlust": 0
+},
+"gebunden": 2
+},
+"sniper": {
+"vorwoche": {
+"kaeufe": 59,
+"stk": 967,
+"rendite": 45.5,
+"verlust": 0
+},
+"gebunden": 0
+},
+"empfehlung": {
+"vorwoche": {
+"kaeufe": 1,
+"stk": 0,
+"rendite": null,
+"verlust": null
+},
+"gebunden": 0
+},
+"invest": {
+"vorwoche": {
+"kaeufe": 13,
+"stk": 150,
+"rendite": 37.5,
+"verlust": 0
+},
+"gebunden": 5
+}
+},
+"item": {
+"7067": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 39.7
+},
+"248683": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 251.2
+},
+"250065": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 33.8
+},
+"10620": {
+"s": "vorsicht",
+"n": 6,
+"ok": 33,
+"avg": 0.8
+},
+"7971": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 19.0
+},
+"248682": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 148.4
+},
+"249427": {
+"s": "bewaehrt",
+"n": 8,
+"ok": 88,
+"avg": 24.0
+},
+"249424": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -12.6
+},
+"4589": {
+"s": "bewaehrt",
+"n": 6,
+"ok": 100,
+"avg": 7.1
+},
+"274964": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -17.0
+},
+"249870": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 47.8
+},
+"4402": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 61.8
+},
+"249425": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -32.3
+},
+"7912": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 30.6
+},
+"13546": {
+"s": "vorsicht",
+"n": 3,
+"ok": 0,
+"avg": -47.7
+},
+"248709": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 41.0
+},
+"4363": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 42.7
+},
+"2453": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 12.7
+},
+"3730": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 42.3
+},
+"785": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 18.0
+},
+"5631": {
+"s": "bewaehrt",
+"n": 10,
+"ok": 80,
+"avg": 33.2
+},
+"3667": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 22.1
+},
+"248698": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 700.4
+},
+"2924": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 25.1
+},
+"4603": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 11.5
+},
+"262889": {
+"s": "bewaehrt",
+"n": 5,
+"ok": 100,
+"avg": 43.3
+},
+"5467": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 43.9
+},
+"262888": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 30.0
+},
+"12184": {
+"s": "bewaehrt",
+"n": 5,
+"ok": 100,
+"avg": 40.6
+},
+"250069": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -15.7
+},
+"12203": {
+"s": "bewaehrt",
+"n": 12,
+"ok": 100,
+"avg": 37.8
+},
+"6450": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 26.3
+},
+"3818": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 47.7
+},
+"8170": {
+"s": "bewaehrt",
+"n": 240,
+"ok": 100,
+"avg": 35.8
+},
+"12202": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 75,
+"avg": 82.3
+},
+"6889": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 5.9
+},
+"3358": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 17.9
+},
+"248686": {
+"s": "bewaehrt",
+"n": 7,
+"ok": 71,
+"avg": 7.7
+},
+"12037": {
+"s": "bewaehrt",
+"n": 14,
+"ok": 100,
+"avg": 21.9
+},
+"4304": {
+"s": "bewaehrt",
+"n": 37,
+"ok": 95,
+"avg": 112.7
+},
+"15564": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 92.0
+},
+"277501": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -63.5
+},
+"4338": {
+"s": "bewaehrt",
+"n": 70,
+"ok": 100,
+"avg": 34.7
+},
+"14227": {
+"s": "bewaehrt",
+"n": 10,
+"ok": 100,
+"avg": 127.2
+},
+"7909": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 12.5
+},
+"264085": {
+"s": "bewaehrt",
+"n": 11,
+"ok": 100,
+"avg": 61.9
+},
+"723": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 50.3
+},
+"3858": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 96.3
+},
+"13447": {
+"s": "vorsicht",
+"n": 7,
+"ok": 43,
+"avg": 31.5
+},
+"2838": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 43.8
+},
+"264088": {
+"s": "bewaehrt",
+"n": 5,
+"ok": 100,
+"avg": 31.8
+},
+"4625": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 303.8
+},
+"5507": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 44.9
+},
+"9252": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 42.7
+},
+"274976": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 24.8
+},
+"277499": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 44.3
+},
+"5470": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 10.5
+},
+"13465": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 39.1
+},
+"248702": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 28.5
+},
+"10593": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 22.1
+},
+"248690": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 36.4
+},
+"1645": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 35.5
+},
+"2674": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 7.7
+},
+"281018": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 59.8
+},
+"13724": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 20.4
+},
+"8391": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 75,
+"avg": 10.7
+},
+"8394": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 19.0
+},
+"2684": {
+"s": "bewaehrt",
+"n": 5,
+"ok": 100,
+"avg": 34.0
+},
+"10514": {
+"s": "bewaehrt",
+"n": 11,
+"ok": 100,
+"avg": 33.1
+},
+"13760": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 10.0
+},
+"17028": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 124.8
+},
+"8766": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 12.3
+},
+"7078": {
+"s": "bewaehrt",
+"n": 7,
+"ok": 100,
+"avg": 30.4
+},
+"12808": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 35.0
+},
+"267341": {
+"s": "bewaehrt",
+"n": 7,
+"ok": 100,
+"avg": 31.5
+},
+"250073": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 22.3
+},
+"5530": {
+"s": "vorsicht",
+"n": 2,
+"ok": 0,
+"avg": -4.2
+},
+"15423": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 100,
+"avg": 10.3
+},
+"2596": {
+"s": "vorsicht",
+"n": 5,
+"ok": 20,
+"avg": -24.5
+},
+"4398": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 48.3
+},
+"264081": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 86.1
+},
+"2673": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 37.8
+},
+"13931": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 174.3
+},
+"1529": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 30.0
+}
+},
 "regeln": [
 {
 "id": "prog_frist",
@@ -12,8 +716,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "72 Std. +19,9 % gegen 24 Std. +10,9 % je Fall (#144)",
 "vorschlag": "",
-"ergebnis": "72 Std. +19,9 % gegen 24 Std. +10,9 % je Fall (#144)"
+"ungeprueft": false
 },
 {
 "id": "prog_ausstieg",
@@ -22,8 +727,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "neutral im Schnitt, schützt vor Flut (#144)",
 "vorschlag": "",
-"ergebnis": "neutral im Schnitt, schützt vor Flut (#144)"
+"ungeprueft": false
 },
 {
 "id": "prog_trend",
@@ -32,8 +738,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "fällt seit Tagen: 24 Std. +6,9 % → 72 Std. +17,0 % (#145)",
 "vorschlag": "",
-"ergebnis": "fällt seit Tagen: 24 Std. +6,9 % → 72 Std. +17,0 % (#145)"
+"ungeprueft": false
 },
 {
 "id": "verkauf_fristen",
@@ -42,8 +749,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "Dip 24 → 48 Std. +23,5g → +31,1g (#148 C)",
 "vorschlag": "",
-"ergebnis": "Dip 24 → 48 Std. +23,5g → +31,1g (#148 C)"
+"ungeprueft": false
 },
 {
 "id": "vor_wand",
@@ -52,8 +760,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -5/+1, 1h ≥10% +0/+1, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
 "vorschlag": "",
-"ergebnis": "angehobene Fälle 24 Std. 96 → 102 %, 48 Std. 99 → 118 % (#147)"
+"ungeprueft": false
 },
 {
 "id": "fokus",
@@ -62,8 +771,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "+7,8 % ehrlich, Varianten schlechter (#148 G)",
 "vorschlag": "",
-"ergebnis": "+7,8 % ehrlich, Varianten schlechter (#148 G)"
+"ungeprueft": false
 },
 {
 "id": "prog_kern_kal",
@@ -72,8 +782,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
+"ergebnis": "Gewinn-Ausstieg 81 % (72 Std.)",
 "vorschlag": "",
-"ergebnis": "Gewinn-Ausstieg 81 % (72 Std.)"
+"ungeprueft": false
 },
 {
 "id": "dauer",
@@ -82,8 +793,9 @@
 "geprueft": "2026-12-05",
 "alter": 1,
 "faellig": false,
+"ergebnis": "+13,3 % gegen +3,5 % (#139)",
 "vorschlag": "",
-"ergebnis": "+13,3 % gegen +3,5 % (#139)"
+"ungeprueft": false
 },
 {
 "id": "deckel",
@@ -92,8 +804,9 @@
 "geprueft": "2026-12-01",
 "alter": 5,
 "faellig": false,
+"ergebnis": "188 von 1041 Items gedeckelt (#42)",
 "vorschlag": "",
-"ergebnis": "188 von 1041 Items gedeckelt (#42)"
+"ungeprueft": false
 },
 {
 "id": "dip",
@@ -102,8 +815,9 @@
 "geprueft": "2026-11-29",
 "alter": 7,
 "faellig": false,
+"ergebnis": "Kombi-Suche 29.11.",
 "vorschlag": "",
-"ergebnis": "Kombi-Suche 29.11."
+"ungeprueft": false
 },
 {
 "id": "kauf_regel",
@@ -112,8 +826,9 @@
 "geprueft": "2026-11-27",
 "alter": 9,
 "faellig": false,
+"ergebnis": "Backtest 27.11.",
 "vorschlag": "",
-"ergebnis": "Backtest 27.11."
+"ungeprueft": false
 },
 {
 "id": "verlust_bremse",
@@ -122,18 +837,20 @@
 "geprueft": "2026-11-27",
 "alter": 9,
 "faellig": true,
+"ergebnis": "Analyse Verkaufen 27.11.",
 "vorschlag": "",
-"ergebnis": "Analyse Verkaufen 27.11."
+"ungeprueft": false
 },
 {
 "id": "mitnehmen",
 "name": "Gewinn mitnehmen bei unbekannten Items (+5 %)",
 "wert": "ohne Erfahrung ab +5 % verkaufen",
-"geprueft": "",
-"alter": 999,
-"faellig": true,
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"ergebnis": "302 unbekannte Käufe: +5 % 77,8g gegen ohne 95,9g, +15 % 99,4g (Verlust-Anteil 28 → 25 %, Ø 6 Std. früher frei); beide Hälften gleich",
 "vorschlag": "",
-"ergebnis": "nie nachgerechnet"
+"ungeprueft": true
 },
 {
 "id": "sniper",
@@ -142,8 +859,9 @@
 "geprueft": "2026-11-23",
 "alter": 13,
 "faellig": false,
+"ergebnis": "Wochenanalyse 23.11.",
 "vorschlag": "",
-"ergebnis": "Wochenanalyse 23.11."
+"ungeprueft": false
 },
 {
 "id": "raid_halten",
@@ -152,18 +870,20 @@
 "geprueft": "2026-12-02",
 "alter": 4,
 "faellig": false,
+"ergebnis": "#70 Frühsignal offen",
 "vorschlag": "",
-"ergebnis": "#70 Frühsignal offen"
+"ungeprueft": false
 },
 {
 "id": "reset_deckel",
 "name": "Einstellen bei Markt-Reset (Deckel 1,5× VK)",
-"wert": "höchstens 1,5× 7-Tage-VK",
+"wert": "Reset (billigstes ≥ 2× VK): Deckel 2× VK, knapp unter glatter Schwelle; sonst 1,5× VK",
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"vorschlag": "Bei Markt-Reset: nicht 1c unter den Reset-Preis (Unterbieter-Welle), sondern ~2× VK, auf glatte Schwelle darunter (z. B. 9s 99c statt 10s 05c) – Labor: 2× VK bestes Verhältnis (+11 % je Stück gegen 1,5×)",
-"ergebnis": "2355 Resets: halten Median 3,5 Std.; Angebot zu f×VK in 8 Std. verkauft: 1,5× 41 %, 2× 34 %, 2,25× 26 %, 3× 15 %; mit Rest später zu 1× VK: 1,5× → 1,21, 2× → 1,34 (bestes), 2,25× → 1,33 je Stück in VK. Alex 21:45: Lebenswurz 9s99c (2,25×) sofort verkauft. Alex-Test 21:45: 1c unter Reset (~14s) sofort von 200–300 Stk. unterboten, billigstes fiel auf ~12,5s; neu zu 9s 99c (unter der 10s-Schwelle, wirkt als Schnapper) sofort verkauft."
+"ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.34, 2.25× → 1.32, 2.5× → 1.31, 3× → 1.30",
+"vorschlag": "",
+"ungeprueft": false
 },
 {
 "id": "reihenfolge",
@@ -172,8 +892,42 @@
 "geprueft": "",
 "alter": 999,
 "faellig": true,
+"ergebnis": "nie geprüft (Feueröl: 24-Std.-Frist vor Halten)",
 "vorschlag": "",
-"ergebnis": "nie geprüft (Feueröl: 24-Std.-Frist vor Halten)"
+"ungeprueft": false
+},
+{
+"id": "unterboten_einzel",
+"name": "Unterboten durch Einzelangebot (≤ 5 Stk.)",
+"wert": "billigstes Einzelangebot zählt als Markt",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"ergebnis": "Regel-Prüfer 06.12.: Markt nach Einzel-Unterbieter -12.9 % gegen -0.7 % ohne",
+"vorschlag": "",
+"ungeprueft": false
+},
+{
+"id": "einzelstueck",
+"name": "Teure Einzelstücke (VK ≥ 1g, 2–100 Verkäufe/Tag)",
+"wert": "keine Kauf-Regel",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"ergebnis": "06.12. Regel 16: von 1.621 Items sind 283 Ausrüstung (Varianten = Schein-Rabatt) und 939 ohne Stammdaten – raus; 333 Rezepte/Verbrauchbares/Verschiedenes/Handwerkswaren: Prüfteil (ab 25.11.) 60 %/90 %/72 Std. 230 Käufe, 93 % Gewinn, Median +60 %. ABER: Verkaufsschätzung bei seltenen Items unzuverlässig (Labor > 3× echter Sniper +45 %) – Labor allein reicht nicht",
+"vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
+"ungeprueft": false
+},
+{
+"id": "abbrechen",
+"name": "Unterboten im AH: abbrechen & neu einstellen oder warten",
+"wert": "abbrechen bei Markt-Fall seit Tagen oder > 30 % über Markt; sonst warten",
+"geprueft": "",
+"alter": 999,
+"faellig": true,
+"ergebnis": "nie nachgerechnet (Alex 06.12. 22:11: Kriecherfleisch „Abbrechen“ mit −14s)",
+"vorschlag": "",
+"ungeprueft": false
 }
 ],
 "gesund": {

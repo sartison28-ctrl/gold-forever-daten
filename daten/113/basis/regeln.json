@@ -223,6 +223,17 @@
    "ergebnis": "nie nachgerechnet (Alex 06.12. 22:11: Kriecherfleisch „Abbrechen“ mit −14s)",
    "abstand": 7,
    "vorschlag": ""
+  },
+  {
+   "id": "wand_unter_ziel",
+   "name": "Große Wand knapp unter dem Ziel: davor einsteigen?",
+   "wo": "Core Tageshoch/Rhythmus/Ziel-Verkauf (stellt zum Ziel ein, ohne Wand darunter zu prüfen)",
+   "wert": "zum Ziel",
+   "labor": "fehlt – Leiter-Labor: Wand unter Ziel, Erlös × Verkaufschance + gebundenes Gold",
+   "geprueft": "",
+   "ergebnis": "nie geprüft (Alex 06.12. 22:21: lieber ein paar % Gewinn opfern, wenn es die Verkaufschance erhöht)",
+   "abstand": 7,
+   "vorschlag": ""
   }
  ],
  "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an"

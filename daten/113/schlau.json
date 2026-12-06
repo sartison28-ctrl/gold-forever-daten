@@ -1,7 +1,7 @@
 {
-"stand": 1796591840,
-"buch_n": 1536,
-"buch_bis": 1796589531,
+"stand": 1796592673,
+"buch_n": 1539,
+"buch_bis": 1796591000,
 "quellen": {
 "dip": {
 "woche": {
@@ -62,7 +62,7 @@
 },
 "raid": {
 "woche": {
-"kaeufe": 10,
+"kaeufe": 11,
 "stk": 845,
 "rendite": 110.5,
 "verlust": 0
@@ -73,16 +73,16 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 9
+"gebunden": 10
 },
 "tageshoch": {
 "woche": {
-"kaeufe": 7,
+"kaeufe": 8,
 "stk": 1576,
 "rendite": 19.8,
 "verlust": 0
 },
-"gebunden": 0
+"gebunden": 3
 },
 "prognose": {
 "woche": {
@@ -105,11 +105,11 @@
 "fokus": {
 "woche": {
 "kaeufe": 19,
-"stk": 1440,
-"rendite": 9.8,
+"stk": 1512,
+"rendite": 9.7,
 "verlust": 2
 },
-"gebunden": 37
+"gebunden": 33
 },
 "raid-zutat": {
 "woche": {
@@ -133,7 +133,7 @@
 "rendite": 24.5,
 "verlust": 1
 },
-"gebunden": 11
+"gebunden": 12
 },
 "reset": {
 "woche": {
@@ -706,6 +706,12 @@
 "n": 2,
 "ok": 100,
 "avg": 30.0
+},
+"3182": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 7.3
 }
 },
 "regeln": [
@@ -928,13 +934,25 @@
 "ergebnis": "nie nachgerechnet (Alex 06.12. 22:11: Kriecherfleisch „Abbrechen“ mit −14s)",
 "vorschlag": "",
 "ungeprueft": false
+},
+{
+"id": "wand_unter_ziel",
+"name": "Große Wand knapp unter dem Ziel: davor einsteigen?",
+"wert": "zum Ziel",
+"geprueft": "",
+"alter": 999,
+"faellig": true,
+"ergebnis": "nie geprüft (Alex 06.12. 22:21: lieber ein paar % Gewinn opfern, wenn es die Verkaufschance erhöht)",
+"vorschlag": "",
+"ungeprueft": false
 }
 ],
 "gesund": {
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-05: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-06: 19 von 20 Stunden, fehlen 2"
+"Stunden 2026-12-06: 19 von 21 Stunden, fehlen 2",
+"Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten – überfällig"
 ]
 }
 }

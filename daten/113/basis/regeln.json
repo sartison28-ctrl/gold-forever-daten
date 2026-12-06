@@ -144,9 +144,11 @@
    "wert": "ohne Erfahrung ab +5 % verkaufen",
    "labor": "labor/mitnehmen.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Regel-Prüfer 06.12.: +10 %        +35.6%   +26.6%    +76.1g       2%     6.7 · +15 %        +36.7%   +26.7%    +78.6g       2%     8.2 · +20 %        +37.8%   +28.1%    +77.9g       2%     8.4",
+   "ergebnis": "Wächter 06.12. 23:55: 302 unbekannte Käufe – +5 % 77,8g · ohne 95,9g · +15 % 99,4g · +20 % 102,2g (Verlust-Anteil 28 → 25 %)",
    "abstand": 7,
-   "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +15 % nach Gebühr: gleich viel Gold wie ohne Regel (+3,5g/3 Wochen gegen +5 % +21,6g), Ware trotzdem ~6 Std. früher verkauft, weniger Verluste"
+   "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +20 % nach Gebühr (Walk-Forward-Wahl; +15 % fast gleich). Wirkung neuere Käufe +19,9g/2 Wochen laut Labor, real eher ~+14g (Gegenprobe −30 %). Schwächen: „unbekannt“ genähert (< 2 frühere Käufe), frei werdendes Gold nicht eingerechnet",
+   "wf": "Gewählt auf 202 älteren Käufen (bis 23.11.): +20 % · geprüft auf 102 neueren: +20 % +81,3g gegen +5 % +61,4g (ohne +76,6g)",
+   "gegenprobe": "28 unbekannte Käufe seit 30.11.: echt +24,1g, Modell +5 % +31,5g → Labor ~30 % zu optimistisch; Reihenfolge (+15/+20 % ≥ ohne > +5 %) unverändert"
   },
   {
    "id": "sniper",

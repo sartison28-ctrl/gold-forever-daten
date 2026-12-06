@@ -52,7 +52,7 @@
    "wert": "≤ 2 Std. Absatz vor dir, ≥ 10 % höher, ≤ 1,5× VK",
    "labor": "labor/vor_wand.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "angehobene Fälle 24 Std. 96 → 102 %, 48 Std. 99 → 118 % (#147)",
+   "ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -5/+1, 1h ≥10% +0/+1, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -173,7 +173,7 @@
    "wert": "Reset (billigstes ≥ 2× VK): Deckel 2× VK, knapp unter glatter Schwelle; sonst 1,5× VK",
    "labor": "labor/reset_halt.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "2355 Resets: halten Median 3,5 Std.; Angebot zu f×VK in 8 Std. verkauft: 1,5× 41 %, 2× 34 %, 2,25× 26 %, 3× 15 %; mit Rest später zu 1× VK: 1,5× → 1,21, 2× → 1,34 (bestes), 2,25× → 1,33 je Stück in VK. Alex 21:45: Lebenswurz 9s99c (2,25×) sofort verkauft. Alex-Test 21:45: 1c unter Reset (~14s) sofort von 200–300 Stk. unterboten, billigstes fiel auf ~12,5s; neu zu 9s 99c (unter der 10s-Schwelle, wirkt als Schnapper) sofort verkauft.",
+   "ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.34, 2.25× → 1.32, 2.5× → 1.31, 3× → 1.30",
    "abstand": 14,
    "vorschlag": "",
    "umgesetzt": "3.2.1 (Alex 06.12. 21:53 „ja“)"
@@ -196,7 +196,7 @@
    "wert": "billigstes Einzelangebot zählt als Markt",
    "labor": "labor/einzel_unterbieter.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "8.868 Fälle: Markt (≥ 20 Stk.) nach 8 Std. Median −12,9 % (ohne Einzel-Unterbieter −0,7 %); fällt ≥ 8 % in 59 % gegen 28 % – Einzelangebot ist ein Frühsignal, Regel bleibt (#155, Alex' Vermutung widerlegt)",
+   "ergebnis": "Regel-Prüfer 06.12.: Markt nach Einzel-Unterbieter -12.9 % gegen -0.7 % ohne",
    "abstand": 14,
    "vorschlag": ""
   }

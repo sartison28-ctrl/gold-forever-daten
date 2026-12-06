@@ -63,6 +63,44 @@ for name, pfad, max_std in (("Leiter", sorted(glob.glob(os.path.join(D, "leiter"
                             ("Vollscan-Upload (PC)", sorted(glob.glob(os.path.join(D, "scans", "voll_*.csv")))[-1:], 30)):
     a = alter_std(pfad[0]) if pfad else None
     pruef(name, "fehler" if a is None else ("ok" if a <= max_std else "warnung"), "fehlt" if a is None else f"zuletzt vor {a:.1f} Std. (Grenze {max_std})")
+# 4) Wachhund des schlauen Systems (#154, Alex 06.12. 21:35 „wie stellen wir sicher, dass es ständig läuft?“)
+try:
+    sl = json.load(open(os.path.join(D, "schlau.json"), encoding="utf-8"))
+    a = (jetzt.timestamp() - sl.get("stand", 0)) / 3600
+    pruef("Schlaues System (lernen.py)", "ok" if a < 3 else "fehler", f"Stand vor {a:.1f} Std.")
+    b = (jetzt.timestamp() - (sl.get("buch_bis") or 0)) / 3600
+    pruef("Bilanz-Buch vom PC", ("warnung" if not sl.get("buch_bis") else ("ok" if b < 48 else ("warnung" if b < 96 else "fehler"))),
+          f"letztes Geschäft vor {b:.0f} Std." if sl.get("buch_bis") else "noch nie angekommen (Addon ≥ 3.2.0 + Ausloggen/Reload + PC an)")
+    alt_r = [r for r in sl.get("regeln", []) if r.get("alter", 0) >= 2 * 7]
+    pruef("Regel-Prüfungen", "ok" if not alt_r else "warnung", "alle im Plan" if not alt_r else ", ".join(r["name"] for r in alt_r[:4]) + " – überfällig")
+except Exception as e:
+    pruef("Schlaues System (lernen.py)", "fehler", "schlau.json fehlt/kaputt: " + str(e)[:80])
+try:
+    rc = json.load(open(os.path.join(D, "regelcheck.json"), encoding="utf-8"))
+    a = (jetzt.timestamp() - rc.get("stand", 0)) / 3600
+    pruef("Regel-Prüfer (nachts)", "ok" if a < 30 else "fehler", f"zuletzt vor {a:.0f} Std.")
+except Exception:
+    pruef("Regel-Prüfer (nachts)", "warnung", "noch nie gelaufen")
+try:
+    fj = json.load(open(os.path.join(D, "fehler.json"), encoding="utf-8"))
+    neu = [x for x in fj.get("fehler", []) if jetzt.timestamp() - x.get("t", 0) < 86400]
+    pruef("Lua-Fehler im Spiel (24 Std.)", "ok" if not neu else "warnung", "keine" if not neu else f"{len(neu)}: " + neu[0]["m"][:90])
+except Exception:
+    pass
 ges = "fehler" if any(p["stufe"] == "fehler" for p in P) else ("warnung" if any(p["stufe"] == "warnung" for p in P) else "ok")
 json.dump({"stand": jetzt.strftime("%Y-%m-%dT%H:%MZ"), "gesamt": ges, "pruefungen": P}, open(os.path.join(D, "gesundheit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"Datencheck {ges}: " + " · ".join(f"{p['name']} {p['stufe']}" for p in P if p["stufe"] != "ok") if ges != "ok" else "Datencheck ok")
+# Handy-Meldung bei Fehler (höchstens alle 12 Std.; Thema nur aus dem Secret, nie im Repo)
+topic = os.environ.get("NTFY_TOPIC", "").strip()
+if ges == "fehler" and topic:
+    zp = os.path.join("zustand", "alarm.json")
+    z = json.load(open(zp, encoding="utf-8")) if os.path.exists(zp) else {}
+    if jetzt.timestamp() - z.get("t", 0) > 12 * 3600:
+        import urllib.request
+        text = "\n".join(p["name"] + ": " + p["text"] for p in P if p["stufe"] == "fehler")[:900]
+        try:
+            urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + topic, data=text.encode("utf-8"), method="POST",
+                headers={"Title": "Gold Forever: schlaues System stockt".encode("utf-8"), "Tags": "warning", "Priority": "high"}), timeout=20).read()
+            os.makedirs("zustand", exist_ok=True); json.dump({"t": int(jetzt.timestamp())}, open(zp, "w", encoding="utf-8"))
+        except Exception as e:
+            print("Alarm nicht gesendet:", e)

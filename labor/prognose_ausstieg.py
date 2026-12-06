@@ -38,19 +38,19 @@ def lauf(reihe, t0, ek, ziel, frist, art):
             return min((nach[0] if nach else last) or ek, ziel) * 0.95 - ek, "danach p25", h + 8
     return None
 
-ap = argparse.ArgumentParser(); ap.add_argument("sv"); ap.add_argument("--daten", default="daten/113"); ap.add_argument("--stunden", type=int, default=300)
+ap = argparse.ArgumentParser(); ap.add_argument("sv"); ap.add_argument("--daten", default="daten/113"); ap.add_argument("--stunden", type=int, default=300); ap.add_argument("--quelle", default="prognose")
 a = ap.parse_args()
 S = E.sv_lesen(a.sv); jetzt = dt.datetime.now(dt.timezone.utc); ab = jetzt - dt.timedelta(hours=a.stunden)
 vor, letzt = [], {}
-for x in sorted((x for x in S["aktionen"] if x["a"] == "vorschl" and x.get("r") == "prognose" and x.get("id")), key=lambda x: x["t"]):
+for x in sorted((x for x in S["aktionen"] if x["a"] == "vorschl" and x.get("r") in a.quelle.split(",") and x.get("id")), key=lambda x: x["t"]):
     t = dt.datetime.fromtimestamp(x["t"], dt.timezone.utc)
     if t < ab or (jetzt - t).total_seconds() < 90 * 3600: continue
     if x["id"] in letzt and x["t"] - letzt[x["id"]] < 86400: continue
     letzt[x["id"]] = x["t"]; vor.append(x)
 R = E.stunden_laden(a.daten, ab - dt.timedelta(days=2), {x["id"] for x in vor})
-print(f"Prognose-Vorschläge (abgeschlossen, {a.stunden} Std.): {len(vor)}")
+print(f"Vorschläge {a.quelle} (abgeschlossen, {a.stunden} Std.): {len(vor)}")
 print(f"{'Frist':>6} {'Ausstieg':12s} {'Ø je Fall':>10} {'Median':>8} {'Summe/EK':>9} {'Ziel':>6} {'Ø Std.':>7}")
-for frist in (24, 48, 72):
+for frist in (12, 24, 48, 72):
     for art in ("p25", "üblich"):
         L = []
         for v in vor:

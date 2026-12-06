@@ -1,31 +1,31 @@
-# Labor 05.12. 21:00 UTC – Dip-Kauf-Regel auf echten Daten
-Fenster 26.11. 22h – 03.12. 22h (Ergebnis je Kauf nach 48 Std. bekannt), Lernen bis 30.11. 10h, danach Prüfen.
+# Labor 06.12. 00:00 UTC – Dip-Kauf-Regel auf echten Daten
+Fenster 27.11. 01h – 04.12. 01h (Ergebnis je Kauf nach 48 Std. bekannt), Lernen bis 30.11. 13h, danach Prüfen.
 Regel jetzt: rabatt=15, tiefs=1, erh=50, flut=225, fall=4, rend=10, minGewinn=1000, minUmsatz=10
 
 ## Ergebnis der Regel (absolut zu optimistisch: kein Gold-Limit, kauft zum billigsten Angebot)
-- Lernen: 553 Käufe, 94.8 % verkauft, 573g 78s 52c, Verluste -14g 81s 51c
-- Prüfen: 388 Käufe, 88.1 % verkauft, 401g 30s 8c, Verluste -27g 81s 52c
-- Tag −3 (02.12.): 131 Käufe, 91.6 % verkauft, 134g 53s 90c, Verluste -16g 18s 2c
+- Lernen: 534 Käufe, 94.8 % verkauft, 538g 36s 54c, Verluste -13g 66s 25c
+- Prüfen: 388 Käufe, 89.2 % verkauft, 409g 5s 47c, Verluste -26g 8s 20c
+- Tag −3 (03.12.): 129 Käufe, 93.8 % verkauft, 133g 81s 40c, Verluste -11g 38s 86c
 
 ## Blockaden (gute Gelegenheiten, die NUR diese Regel sperrt)
-- Rabatt zum echten VK (%): 181 Käufe, 177g 72s 77c entgangen
-- Erholung (%): 159 Käufe, 170g 80s 14c entgangen
-- Flut-Grenze (% Bestand): 113 Käufe, 165g 48s 76c entgangen
-- Tage fallend (ab): 36 Käufe, 56g 97s 35c entgangen
-- Gewinn je Vorschlag (Kupfer): 404 Käufe, 16g 98s 41c entgangen
+- Erholung (%): 155 Käufe, 172g 13s 16c entgangen
+- Rabatt zum echten VK (%): 173 Käufe, 171g 25s 86c entgangen
+- Flut-Grenze (% Bestand): 111 Käufe, 161g 35s 57c entgangen
+- Tage fallend (ab): 34 Käufe, 57g 13s 46c entgangen
+- Gewinn je Vorschlag (Kupfer): 392 Käufe, 16g 46s 75c entgangen
 - Mindest-Tiefs: 8 Käufe, 7g 99s 70c entgangen
 
 ## Stellschrauben ±1 Stufe (Lernen | Prüfen)
-- minGewinn 1000→2000: 496/598g 28s 99c | 333/86.8 %/415g 47s 30c, Verl. -31g 58s 24c
-- rabatt 15→12: 605/575g 4s 19c | 425/88.2 %/418g 55s 43c, Verl. -31g 11s 58c
-- fall 4→5: 558/575g 55s 48c | 395/87.6 %/406g 23s 21c, Verl. -28g 10s 4c
-- flut 225→250: 562/577g 57s 69c | 397/87.9 %/401g 17s 71c, Verl. -27g 27s 28c
-- rend 10→8: 553/573g 33s 86c | 388/88.1 %/401g 30s 8c, Verl. -27g 81s 52c
-- rend 10→12: 545/556g 49s 56c | 376/88.0 %/397g 40s 89c, Verl. -25g 51s 19c
-- tiefs 1→2: 546/569g 92s 56c | 380/88.7 %/362g 45s 18c, Verl. -25g 97s 52c
-- flut 225→200: 536/543g 35s 45c | 363/89.0 %/381g 19s 48c, Verl. -18g 26s 55c
+- minGewinn 1000→2000: 477/563g 61s 34c | 331/87.6 %/420g 35s 23c, Verl. -29g 84s 93c
+- rabatt 15→12: 582/532g 98s 70c | 424/89.2 %/429g 41s 88c, Verl. -29g 35s 72c
+- fall 4→5: 538/539g 41s 41c | 395/88.6 %/413g 73s 0c, Verl. -26g 36s 72c
+- flut 225→250: 542/542g 69s 95c | 399/88.7 %/407g 87s 67c, Verl. -26g 92s 73c
+- rend 10→8: 534/537g 91s 88c | 388/89.2 %/409g 5s 47c, Verl. -26g 8s 20c
+- rend 10→12: 526/521g 15s 33c | 376/89.1 %/405g 16s 28c, Verl. -23g 77s 87c
+- flut 225→200: 520/520g 83s 88c | 364/89.8 %/387g 99s 82c, Verl. -17g 74s 51c
+- tiefs 1→2: 526/534g 15s 92c | 380/89.7 %/370g 20s 57c, Verl. -24g 24s 20c
 
-## EMPFEHLUNG: regel.dip.rabatt = 12 (statt 15) – Lernen 1g 25s 67c mehr, Prüfen 17g 25s 35c mehr, Quote 88.2 %
+## EMPFEHLUNG: regel.dip.fall = 5 (statt 4) – Lernen 1g 4s 87c mehr, Prüfen 4g 67s 53c mehr, Quote 88.6 %
 
 ## Beispiele (Prüfen, beste)
 - Raptorrouladen: 164× zu 5s 88c, Ziel 9s 75c, Notverkauf 29g 30s 68c

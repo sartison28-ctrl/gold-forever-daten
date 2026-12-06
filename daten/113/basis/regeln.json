@@ -205,11 +205,11 @@
    "name": "Teure Einzelstücke (VK ≥ 1g, 2–100 Verkäufe/Tag)",
    "wo": "fehlt – nur der Sniper (wenn er läuft) prüft sie; Prognose braucht ≥ 100/Tag, Flip ≥ 25 Stück",
    "wert": "keine Kauf-Regel",
-   "labor": "labor/einzelstueck.py",
+   "labor": "labor/einzelstueck2.py (streng + Walk-Forward)",
    "geprueft": "2026-12-06",
-   "ergebnis": "1.621 Items fallen durch alle Kauf-Regeln. Labor (optimistisch, Stundenwerte): Kauf ≤ 60 % VK, Ziel 90 % VK: 3.553 Käufe, 89 % mit Gewinn, Summe +58 %; Sniper echt +45 %",
+   "ergebnis": "06.12. Regel 16: von 1.621 Items sind 283 Ausrüstung (Varianten = Schein-Rabatt) und 939 ohne Stammdaten – raus; 333 Rezepte/Verbrauchbares/Verschiedenes/Handwerkswaren: Prüfteil (ab 25.11.) 60 %/90 %/72 Std. 230 Käufe, 93 % Gewinn, Median +60 %. ABER: Verkaufsschätzung bei seltenen Items unzuverlässig (Labor > 3× echter Sniper +45 %) – Labor allein reicht nicht",
    "abstand": 7,
-   "vorschlag": "Neuer Kauf-Bereich „Einzelstück“: Vollscan-Treffer ≤ 60 % VK bei VK ≥ 1g und ≥ 2 Verkäufen/Tag, Ziel 90 % VK, Frist 72 Std., Einsatz je Item ≤ 10 % vom Gold"
+   "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus"
   }
  ]
 }

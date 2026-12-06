@@ -18,7 +18,7 @@ import numpy as np
 
 BERLIN = ZoneInfo("Europe/Berlin")
 FOK = dict(min_vt=300, gebuehr=0.95, marge=1.08, deckel=1.15, absatz=0.20, budget=150000, plaetze=30, stapel=20,
-           min_faelle=7, kauf_aufschlag=1.02, top=10)
+           min_faelle=7, kauf_aufschlag=1.02, top=10, ziel_vk=False, anteil=None)
 RISIKO_GEWICHT = {"niedrig": 1.0, "mittel": 0.7, "hoch": 0.4}
 
 
@@ -80,6 +80,8 @@ def fokus(H, ids, A, F, stamm=None, raid_ids=(), par=FOK, diag=None):
         hoch = np.isin(hb, [(hi + k) % 24 for k in range(3)])
         # Ziel je Tag = Median p25 im Hoch-Fenster dieses Tages
         hoch_tag = {d: np.nanmedian(p[(tag == d) & hoch]) for d in tage if np.isfinite(p[(tag == d) & hoch]).any()}
+        if par.get("ziel_vk"):   # #148 G: Ziel aus ECHTEN Verkäufen im Hoch-Fenster statt aus Angebotspreisen (p25)
+            hoch_tag = {d: np.nanmedian(vpm[(tag == d) & hoch & (vs > 0)]) for d in tage if np.isfinite(vpm[(tag == d) & hoch & (vs > 0)]).any()}
         vk_tag = {d: np.nanmedian(vpm[(tag == d) & (vs > 0)]) for d in tage if np.isfinite(vpm[(tag == d) & (vs > 0)]).any()}
         fertig = [d for d in tage if d != heute]
         # ehrlicher Rückblick
@@ -102,7 +104,15 @@ def fokus(H, ids, A, F, stamm=None, raid_ids=(), par=FOK, diag=None):
             fut = slice(k0 + 1, k0 + 25)
             v = vpm[fut][(vs[fut] > 0) & np.isfinite(vpm[fut])]
             faelle += 1
-            if np.sum(v >= ziel) >= 2:
+            if par.get("anteil"):   # #148 G: ehrlich – nur der eigene Anteil am Absatz zum Ziel geht zum Ziel weg, Rest zum Median
+                vv, vn = vpm[fut], vs[fut]; ok = (vn > 0) & np.isfinite(vv)
+                n_eig = max(1.0, min(par["budget"] / max(kauf, 1), vt * par["absatz"]))
+                zum_ziel = min(n_eig, float(np.nansum(vn[ok & (vv >= ziel)])) * par["anteil"])
+                rest = float(np.median(vv[ok])) if ok.any() else kauf * 0.9
+                stk = (zum_ziel * ziel + (n_eig - zum_ziel) * min(rest, ziel)) / n_eig
+                if zum_ziel >= n_eig * 0.5: gut += 1
+                erg.append(stk * par["gebuehr"] - kauf)
+            elif np.sum(v >= ziel) >= 2:
                 gut += 1
                 erg.append(ziel * par["gebuehr"] - kauf)
             else:

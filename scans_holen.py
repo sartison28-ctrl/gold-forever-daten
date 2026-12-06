@@ -8,6 +8,7 @@ GitHub-Action) holt sie und schreibt
 Ohne Secret NTFY_TOPIC: nichts. Auch direkt aus einer SV-Datei: python3 scans_holen.py --sv GoldForever.lua (Nachtrag).
 """
 import csv, datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.request
+from collections import defaultdict
 
 ORDNER = os.path.join("daten", "113")
 ZIEL = os.path.join(ORDNER, "scans")
@@ -82,6 +83,79 @@ def buch_merken(text):
     return neu
 
 
+def suchen_merken(text):
+    """3.2.1 (#153, Regel 13): Einzelsuchen „S|zeit|n|t:id:p:q:q5;…“ -> daten/113/scans/suche_<Tag>.csv"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "S":
+        return 0
+    rows = defaultdict(list)
+    for e in teile[3].split(";"):
+        f = e.split(":")
+        if len(f) < 5 or not f[0].isdigit():
+            continue
+        t = dt.datetime.fromtimestamp(int(f[0]), dt.timezone.utc)
+        rows[t.strftime("%Y-%m-%d")].append([t.strftime("%Y-%m-%dT%H:%MZ"), f[1], f[2], f[3], f[4]])
+    n = 0
+    for tag, zz in rows.items():
+        pfad = os.path.join(ZIEL, f"suche_{tag}.csv"); os.makedirs(ZIEL, exist_ok=True)
+        da = set(open(pfad, encoding="utf-8").read().splitlines()) if os.path.exists(pfad) else set()
+        with open(pfad, "a", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            if not da:
+                w.writerow(["zeit_utc", "item_id", "min", "stueck", "stueck_bis_5pct"])
+            for z in zz:
+                if ",".join(z) not in da:
+                    w.writerow(z); n += 1
+    return n
+
+
+def fehler_merken(text):
+    """3.2.1 (#152, Regel 14): GF-Lua-Fehler „F|zeit|n|t~n~version~wo~meldung~stack;…“ -> daten/113/fehler.json (Wächter liest es)"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "F":
+        return 0
+    pfad = os.path.join(ORDNER, "fehler.json")
+    alt = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else {"fehler": []}
+    da = {x["m"]: x for x in alt["fehler"]}
+    for e in teile[3].split(";"):
+        f = e.split("~")
+        if len(f) < 5:
+            continue
+        x = {"t": int(f[0] or 0), "n": int(f[1] or 1), "v": f[2], "wo": f[3], "m": f[4], "s": f[5] if len(f) > 5 else ""}
+        if x["m"] in da:
+            da[x["m"]].update(t=max(x["t"], da[x["m"]]["t"]), n=max(x["n"], da[x["m"]]["n"]), v=x["v"])
+        else:
+            da[x["m"]] = x
+    alt["fehler"] = sorted(da.values(), key=lambda x: -x["t"])[:40]
+    alt["stand"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
+    json.dump(alt, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return len(alt["fehler"])
+
+
+def ja_merken(text):
+    """3.2.1 (#154): Alex' Ja im Spiel (/gf ja) „J|zeit|n|regel_id:t;…“ -> daten/113/basis/regeln.json Feld ja (LOGIK baut danach)"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "J":
+        return 0
+    pfad = os.path.join(ORDNER, "basis", "regeln.json")
+    d = json.load(open(pfad, encoding="utf-8"))
+    ja = {}
+    for e in teile[3].split(";"):
+        f = e.split(":")
+        if len(f) == 2 and f[1].isdigit():
+            ja[f[0]] = dt.datetime.fromtimestamp(int(f[1]), dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    n = 0
+    for r in d.get("regeln", []):
+        if r["id"] in ja and r.get("vorschlag") and r.get("ja") != ja[r["id"]]:
+            r["ja"] = ja[r["id"]]; n += 1
+    if n:
+        json.dump(d, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return n
+
+
+EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, "J": ja_merken}
+
+
 def aus_ntfy(topic, schon):
     url = f"https://ntfy.sh/{topic}-scan/json?poll=1&since=12h"
     n = 0
@@ -93,14 +167,14 @@ def aus_ntfy(topic, schon):
                 continue
             a = m.get("attachment") or {}
             name = a.get("name") or ""
-            mt = re.match(r"scan_([VNB])(\d+)\.txt$", name)
+            mt = re.match(r"scan_([VNBSFJ])(\d+)\.txt$", name)
             if not mt or f"{mt.group(1)}{mt.group(2)}" in schon or not a.get("url"):
                 continue
             try:
                 with urllib.request.urlopen(a["url"], timeout=60) as d:
                     roh = d.read().decode("utf-8")
-                if mt.group(1) == "B":
-                    n += buch_merken(roh); schon[f"B{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
+                if mt.group(1) in "BSFJ":
+                    n += EXTRA[mt.group(1)](roh); schon[f"{mt.group(1)}{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
                     continue
                 z = zerlegen(roh)
             except Exception as e:  # Anhang abgelaufen o. ä.
@@ -131,8 +205,8 @@ def aus_sv(pfad, schon):
         os.unlink(skript)
     n = 0
     for zeile in roh.splitlines():
-        if zeile.startswith("B|"):
-            n += buch_merken(zeile); continue
+        if zeile[:2] in ("B|", "S|", "F|", "J|"):
+            n += EXTRA[zeile[0]](zeile); continue
         z = zerlegen(zeile)
         if z:
             n += schreiben(*z, schon)

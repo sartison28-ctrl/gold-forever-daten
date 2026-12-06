@@ -170,12 +170,13 @@
    "id": "reset_deckel",
    "name": "Einstellen bei Markt-Reset (Deckel 1,5× VK)",
    "wo": "Core GF.vorWand vpMax / Preisspitze 1,5× üblich",
-   "wert": "höchstens 1,5× 7-Tage-VK",
+   "wert": "Reset (billigstes ≥ 2× VK): Deckel 2× VK, knapp unter glatter Schwelle; sonst 1,5× VK",
    "labor": "labor/reset_halt.py",
    "geprueft": "2026-12-06",
    "ergebnis": "2355 Resets: halten Median 3,5 Std.; Angebot zu f×VK in 8 Std. verkauft: 1,5× 41 %, 2× 34 %, 2,25× 26 %, 3× 15 %; mit Rest später zu 1× VK: 1,5× → 1,21, 2× → 1,34 (bestes), 2,25× → 1,33 je Stück in VK. Alex 21:45: Lebenswurz 9s99c (2,25×) sofort verkauft. Alex-Test 21:45: 1c unter Reset (~14s) sofort von 200–300 Stk. unterboten, billigstes fiel auf ~12,5s; neu zu 9s 99c (unter der 10s-Schwelle, wirkt als Schnapper) sofort verkauft.",
    "abstand": 14,
-   "vorschlag": "Bei Markt-Reset: nicht 1c unter den Reset-Preis (Unterbieter-Welle), sondern ~2× VK, auf glatte Schwelle darunter (z. B. 9s 99c statt 10s 05c) – Labor: 2× VK bestes Verhältnis (+11 % je Stück gegen 1,5×)"
+   "vorschlag": "",
+   "umgesetzt": "3.2.1 (Alex 06.12. 21:53 „ja“)"
   },
   {
    "id": "reihenfolge",
@@ -186,6 +187,17 @@
    "geprueft": "",
    "ergebnis": "nie geprüft (Feueröl: 24-Std.-Frist vor Halten)",
    "abstand": 7,
+   "vorschlag": ""
+  },
+  {
+   "id": "unterboten_einzel",
+   "name": "Unterboten durch Einzelangebot (≤ 5 Stk.)",
+   "wo": "Core verkaufsPlan Unterboten/Abbrechen, Marktpreis i.p",
+   "wert": "billigstes Einzelangebot zählt als Markt",
+   "labor": "labor/einzel_unterbieter.py",
+   "geprueft": "2026-12-06",
+   "ergebnis": "8.868 Fälle: Markt (≥ 20 Stk.) nach 8 Std. Median −12,9 % (ohne Einzel-Unterbieter −0,7 %); fällt ≥ 8 % in 59 % gegen 28 % – Einzelangebot ist ein Frühsignal, Regel bleibt (#155, Alex' Vermutung widerlegt)",
+   "abstand": 14,
    "vorschlag": ""
   }
  ]

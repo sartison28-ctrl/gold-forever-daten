@@ -64,6 +64,11 @@ jobs:
       - name: Datendatei
         run: python datendatei.py
 
+      # Regel 14 (Alex 06.12. 21:00): Gesundheits-Check aller Sammlungen -> daten/113/gesundheit.json (Wächter liest es zuerst)
+      - name: Datencheck
+        continue-on-error: true
+        run: python datencheck.py
+
       # Handy-Meldung bei neuen Kaufchancen (Dip-Regel des Addons) über ntfy.sh – ohne Secret NTFY_TOPIC nur Log
       - name: Melden
         continue-on-error: true

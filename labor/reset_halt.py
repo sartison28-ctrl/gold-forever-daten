@@ -30,3 +30,19 @@ for g in (2, 4, 8, 24):
     print(f"  billigstes noch >= 1,5× VK nach {g:2d} Std.: {sum(1 for a,_,_,_ in F if a is None or a > g)/len(F)*100:4.0f} %")
 print(f"  Median bis < 1,5× VK: {st.median([a for a,_,_,_ in F if a is not None]):.1f} Std. · in der Zeit Verkäufe zum Reset-Preis (Median Stück): {st.median([v for *_,v,_ in [(a,b,c,d) for a,b,c,d in F]]):.0f}")
 print(f"  Sprung Median {st.median([x[3] for x in F]):.1f}× VK")
+
+# Teil 2 (Alex 21:45: Lebenswurz für 9s 99c = 2,25× VK eingestellt, sofort weg): zu welchem Vielfachen des VK wurde während eines
+# Resets (bis das billigste wieder < 1,5× VK fällt, höchstens 8 Std.) echt verkauft? Erlös je Fall bei Angebot zu f × VK:
+# verkauft, wenn in der Zeit eine Stunde mit Verkäufen und Verkaufs-Median >= f × VK vorkam.
+print("\nTeil 2: Angebot zu f × VK während des Resets – Anteil Fälle mit Verkauf zu >= f × VK (höchstens 8 Std.)")
+for f in (1.5, 1.75, 2.0, 2.25, 2.5, 3.0):
+    ok = n = 0
+    for iid, r in R.items():
+        vp = K[str(iid)]["vp"]
+        for i in range(1, len(r)):
+            if r[i - 1][1] <= vp * 1.2 and r[i][1] >= vp * 2 and (r[i][0] - r[i - 1][0]).total_seconds() <= 2 * 3600:
+                n += 1; t0 = r[i][0]
+                for t, m, vn, vpm in r[i:]:
+                    if (t - t0).total_seconds() > 8 * 3600 or (t > t0 and m < vp * 1.5): break
+                    if vn > 0 and vpm >= vp * f: ok += 1; break
+    print(f"  f = {f:4.2f}: {ok/n*100:4.0f} % verkauft · Erwartung je Stück {ok/n*f:4.2f}× VK (Rest später zu ~1× VK nicht eingerechnet)")

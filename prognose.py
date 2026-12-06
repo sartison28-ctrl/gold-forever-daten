@@ -15,7 +15,7 @@ Handelsplan (Dreifach-Schranke, dynamisch):
   E2 Einstieg   min <= 80 % vom Niveau, Bestand <= üblich, >= 20 Verkäufe/Tag, nicht im fallenden Trend ohne Rückschwung
   Ziel          Rückweg zum Niveau, höchstens +60 % (Start); E1 Ratsche: steigt mit dem Niveau (bis 2,5× Kauf),
                 fällt nie unter das Startziel; liegt das neue Niveau unter Kauf+Gebühr → „neu bewertet“: raus
-  Zeitlimit     24 Std. (#63, vorher 72); MA-Kreuz nach oben mit Gewinn → raus
+  Zeitlimit     72 Std. (#144/#148, wie Addon 3.1.6; #63 hatte 24); MA-Kreuz nach oben mit Gewinn → raus
   E3 Einsatz    nach erwartetem Gewinn × Wahrscheinlichkeit (aus dem Lernfenster, je Item geschrumpft zum Gesamtwert)
 
 Aufruf:  python3 prognose.py daten/113 [--json daten/113/prognose.json]
@@ -39,7 +39,8 @@ PAR = dict(
     min_preis=10,                    # Kupfer (E3 prüft 1s-Untergrenze im Test)
     ziel_max=1.6, ratsche_max=2.5,
     min_rend=0.05,                   # Startziel mindestens +5 % nach Gebühr
-    zeit=24, neu_ab=12,              # Zeitlimit (#63 Alex 01.12. 21:02: 72 -> 24 Std., Labor drei_bereiche: 5× mehr je Gold·Tag), „neu bewertet“ frühestens nach 12 Std.
+    zeit=72, neu_ab=72,              # #148 B (Alex 06.12. 20:45): wie Addon 3.1.6 (#144) – Kalibrierung Gewinn-Ausstieg 53 % -> 81 %
+    # vorher 24/12:            # Zeitlimit (#63 Alex 01.12. 21:02: 72 -> 24 Std., Labor drei_bereiche: 5× mehr je Gold·Tag), „neu bewertet“ frühestens nach 12 Std.
 )
 
 

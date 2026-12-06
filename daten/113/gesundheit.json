@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T22:56Z",
+ "stand": "2026-12-06T23:13Z",
  "gesamt": "warnung",
  "pruefungen": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "Stunden 2026-12-06",
    "stufe": "warnung",
-   "text": "21 von 22 Stunden, fehlen 2"
+   "text": "21 von 23 Stunden, fehlen 2"
   },
   {
    "name": "Haus 113",
@@ -40,32 +40,32 @@
   {
    "name": "Leiter",
    "stufe": "ok",
-   "text": "zuletzt vor 0.5 Std. (Grenze 3)"
+   "text": "zuletzt vor 0.8 Std. (Grenze 3)"
   },
   {
    "name": "Varianten",
    "stufe": "ok",
-   "text": "zuletzt vor 0.5 Std. (Grenze 3)"
+   "text": "zuletzt vor 0.8 Std. (Grenze 3)"
   },
   {
    "name": "Prognose",
    "stufe": "ok",
-   "text": "zuletzt vor 0.9 Std. (Grenze 3)"
+   "text": "zuletzt vor 1.2 Std. (Grenze 3)"
   },
   {
    "name": "Kennzahlen",
    "stufe": "ok",
-   "text": "zuletzt vor 0.5 Std. (Grenze 3)"
+   "text": "zuletzt vor 0.8 Std. (Grenze 3)"
   },
   {
    "name": "Datendatei",
    "stufe": "ok",
-   "text": "zuletzt vor 0.5 Std. (Grenze 3)"
+   "text": "zuletzt vor 0.8 Std. (Grenze 3)"
   },
   {
    "name": "Vollscan-Upload (PC)",
    "stufe": "ok",
-   "text": "zuletzt vor 1.9 Std. (Grenze 30)"
+   "text": "zuletzt vor 2.2 Std. (Grenze 30)"
   },
   {
    "name": "Schlaues System (lernen.py)",
@@ -86,6 +86,11 @@
    "name": "Regel-Prüfer (nachts)",
    "stufe": "ok",
    "text": "zuletzt vor 1 Std."
+  },
+  {
+   "name": "Lua-Fehler im Spiel (24 Std.)",
+   "stufe": "warnung",
+   "text": "1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)"
   }
  ]
 }

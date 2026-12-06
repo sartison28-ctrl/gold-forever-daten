@@ -1,31 +1,22 @@
 {
-"stand": 1796597748,
+"stand": 1796598739,
 "buch_n": 1543,
 "buch_bis": 1796592176,
 "quellen": {
 "dip": {
 "woche": {
-"kaeufe": 15,
+"kaeufe": 14,
 "stk": 2240,
 "rendite": 13.6,
 "verlust": 17
 },
 "vorwoche": {
-"kaeufe": 19,
+"kaeufe": 20,
 "stk": 371,
 "rendite": 16.7,
 "verlust": 0
 },
 "gebunden": 1
-},
-"zyklus": {
-"woche": {
-"kaeufe": 8,
-"stk": 352,
-"rendite": 23.5,
-"verlust": 0
-},
-"gebunden": 3
 },
 "unterbieter": {
 "woche": {
@@ -120,6 +111,21 @@
 },
 "gebunden": 0
 },
+"zyklus": {
+"woche": {
+"kaeufe": 4,
+"stk": 352,
+"rendite": 23.5,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 4,
+"stk": 0,
+"rendite": null,
+"verlust": null
+},
+"gebunden": 3
+},
 "kaufplan": {
 "woche": {
 "kaeufe": 1,
@@ -168,8 +174,8 @@
 "vorschlag": {
 "vorwoche": {
 "kaeufe": 9,
-"stk": 96,
-"rendite": 43.5,
+"stk": 45,
+"rendite": 56.0,
 "verlust": 0
 },
 "gebunden": 2
@@ -854,9 +860,9 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Regel-Prüfer 06.12.: +10 %        +35.6%   +26.6%    +76.1g       2%     6.7 · +15 %        +36.7%   +26.7%    +78.6g       2%     8.2 · +20 %        +37.8%   +28.1%    +77.9g       2%     8.4",
-"vorschlag": "",
-"ungeprueft": true
+"ergebnis": "Wächter 06.12. 23:55: 302 unbekannte Käufe – +5 % 77,8g · ohne 95,9g · +15 % 99,4g · +20 % 102,2g (Verlust-Anteil 28 → 25 %)",
+"vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +20 % nach Gebühr (Walk-Forward-Wahl; +15 % fast gleich). Wirkung neuere Käufe +19,9g/2 Wochen laut Labor, real eher ~+14g (Gegenprobe −30 %). Schwächen: „unbekannt“ genähert (< 2 frühere Käufe), frei werdendes Gold nicht eingerechnet",
+"ungeprueft": false
 },
 {
 "id": "sniper",

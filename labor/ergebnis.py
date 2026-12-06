@@ -211,14 +211,19 @@ def main():
         zeilen.append(dict(id=v["id"], r=r, t=v["t"], stand=e["stand"], ek=e["ek"], ek_quelle=e["ek_q"], ziel=e["ziel"],
                            vorrat=e["vorrat"], frist=e["frist"].isoformat(), gekauft=k))
     print(f"Ergebnis-Check {jetzt.astimezone(BERLIN):%d.%m. %H:%M} – Vorschläge {a.stunden} Std. (Raid/Vorrat bis {raid_frist.astimezone(BERLIN):%d.%m. %H:%M})")
-    print(f"{'Quelle':12} {'Vorschl.':>8} {'Ziel':>5} {'spät':>5} {'fiel':>5} {'Zeit':>5} {'läuft':>6} {'Quote':>6} | gekauft · verkauft · Gewinn")
+    # #148 E (Alex 06.12. 20:45): „Quote“ entfernt – „Ziel“ ist schon erreicht, wenn der Markt einmal den üblichen Preis zahlt
+    # (06.12.: 100 % in allen Quellen, auch mit 3 Stunden). Maßstab ist der echte Gewinn je Quelle (Bilanz-Buch, unten).
+    print(f"{'Quelle':12} {'Vorschl.':>8} {'Ziel':>5} {'spät':>5} {'fiel':>5} {'Zeit':>5} {'läuft':>6} | gekauft · verkauft · Gewinn")
     for r in sorted(tab, key=lambda r: -tab[r]["vorschlaege"]):
         T = tab[r]
-        fertig = T["ziel"] + T["spaet"] + T["fiel"] + T["zeit"]
-        quote = f"{(T['ziel'] + T['spaet']) * 100 / fertig:.0f} %" if fertig else "–"
         K = kauf.get(r)
         ktxt = f"{K['kaeufe']} ({K['n']} Stk) · {K['verkauft']} · {geld(K['gewinn'])}" if K else "–"
-        print(f"{r:12} {T['vorschlaege']:>8} {T['ziel']:>5} {T['spaet']:>5} {T['fiel']:>5} {T['zeit']:>5} {T['laeuft']:>6} {quote:>6} | {ktxt}")
+        print(f"{r:12} {T['vorschlaege']:>8} {T['ziel']:>5} {T['spaet']:>5} {T['fiel']:>5} {T['zeit']:>5} {T['laeuft']:>6} | {ktxt}")
+    print("\nEchter Gewinn je Quelle (Bilanz-Buch, FIFO, nach Gebühr) – Maßstab für Wächter und Wochenanalyse:")
+    try:
+        sys.path.insert(0, os.path.dirname(__file__)); import bilanz_quelle; bilanz_quelle.auswerten(a.sv)
+    except Exception as e:
+        print("  (Bilanz nicht lesbar:", e, ")")
     if a.json:
         json.dump(dict(stand=jetzt.isoformat(), tabelle={r: dict(T) for r, T in tab.items()}, kaeufe=kauf, vorschlaege=zeilen),
                   open(a.json, "w"), ensure_ascii=False, indent=1, default=str)

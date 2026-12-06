@@ -1,7 +1,7 @@
 {
-"stand": 1796592673,
-"buch_n": 1539,
-"buch_bis": 1796591000,
+"stand": 1796594318,
+"buch_n": 1543,
+"buch_bis": 1796592176,
 "quellen": {
 "dip": {
 "woche": {
@@ -58,11 +58,11 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 13
+"gebunden": 12
 },
 "raid": {
 "woche": {
-"kaeufe": 11,
+"kaeufe": 12,
 "stk": 845,
 "rendite": 110.5,
 "verlust": 0
@@ -73,25 +73,25 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 10
+"gebunden": 9
 },
 "tageshoch": {
 "woche": {
-"kaeufe": 8,
+"kaeufe": 9,
 "stk": 1576,
 "rendite": 19.8,
 "verlust": 0
 },
-"gebunden": 3
+"gebunden": 6
 },
 "prognose": {
 "woche": {
-"kaeufe": 22,
+"kaeufe": 23,
 "stk": 2578,
 "rendite": 15.2,
 "verlust": 14
 },
-"gebunden": 5
+"gebunden": 8
 },
 "hand": {
 "woche": {
@@ -105,11 +105,11 @@
 "fokus": {
 "woche": {
 "kaeufe": 19,
-"stk": 1512,
-"rendite": 9.7,
+"stk": 1539,
+"rendite": 9.5,
 "verlust": 2
 },
-"gebunden": 33
+"gebunden": 30
 },
 "raid-zutat": {
 "woche": {
@@ -133,7 +133,7 @@
 "rendite": 24.5,
 "verlust": 1
 },
-"gebunden": 12
+"gebunden": 11
 },
 "reset": {
 "woche": {
@@ -163,13 +163,13 @@
 "rendite": 1.0,
 "verlust": 43
 },
-"gebunden": 12
+"gebunden": 11
 },
 "vorschlag": {
 "vorwoche": {
-"kaeufe": 36,
-"stk": 261,
-"rendite": 36.9,
+"kaeufe": 11,
+"stk": 119,
+"rendite": 49.2,
 "verlust": 0
 },
 "gebunden": 2
@@ -709,9 +709,9 @@
 },
 "3182": {
 "s": "bewaehrt",
-"n": 2,
+"n": 3,
 "ok": 100,
-"avg": 7.3
+"avg": 6.5
 }
 },
 "regeln": [
@@ -722,7 +722,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "72 Std. +19,9 % gegen 24 Std. +10,9 % je Fall (#144)",
+"ergebnis": "Regel-Prüfer 06.12.: 48h üblicher Preis     +16.2 %   +20.8 %    +13.7 %    57 %   38.2 · 72h billigstes       +19.9 %   +22.2 %    +30.0 %    73 %   43.9 · 72h üblicher Preis     +19.1 %   +21.6 %    +26.1 %    73 %   45.7",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -733,7 +733,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "neutral im Schnitt, schützt vor Flut (#144)",
+"ergebnis": "Regel-Prüfer 06.12.: 48h üblicher Preis     +16.2 %   +20.8 %    +13.7 %    57 %   38.2 · 72h billigstes       +19.9 %   +22.2 %    +30.0 %    73 %   43.9 · 72h üblicher Preis     +19.1 %   +21.6 %    +26.1 %    73 %   45.7",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -744,7 +744,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "fällt seit Tagen: 24 Std. +6,9 % → 72 Std. +17,0 % (#145)",
+"ergebnis": "Regel-Prüfer 06.12.: KW47: Tue  -5.6  Wed  -2.9  Thu  -4.0  Fri  -2.6  Sat  -3.2  Sun  -5.5 · KW48: Mon  -4.0  Tue  -2.1  Wed  -2.5  Thu  -1.6  Fri  +2.1  Sat  -0.3  Sun  +2.0 · KW49: Mon  +4.1  Tue  +8.6  Wed +14.7  Thu +14.4  Fri +13.9  Sat +14.0  Sun +14.8",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -755,7 +755,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Dip 24 → 48 Std. +23,5g → +31,1g (#148 C)",
+"ergebnis": "Regel-Prüfer 06.12.: unterbieter     17    +64.8%   +4.0g   24%    +65.4%   +4.0g   53%    +68.7%   +4.1g   71%    +68.7%   +4.1g   76% · prognose        13    +18.7%  +16.8g    0%    +17.1%  +16.3g   54%    +20.3%  +16.9g   62%    +24.9%  +20.5g   92% · zyklus           6     +5.7%   +1.4g    0%     +3.3%   +0.9g    0%     +3.7%   +0.9g    0%     +0.7%   +0.0g   67%",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -766,7 +766,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -5/+1, 1h ≥10% +0/+1, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
+"ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -4/+2, 1h ≥10% +0/+2, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -777,7 +777,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "+7,8 % ehrlich, Varianten schlechter (#148 G)",
+"ergebnis": "Regel-Prüfer 06.12.: Verkauf, 105 %               Käufe   9  Einsatz  106.9g  Gewinn   +6.4g  Rendite  +6.0 %  Ø Anteil zum Ziel   29 % · alt + ehrlicher Rückblick    Käufe  32  Einsatz  422.2g  Gewinn  +29.9g  Rendite  +7.1 %  Ø Anteil zum Ziel   36 % · Verkauf 105 % + ehrlich      Käufe   9  Einsatz   97.4g  Gewinn   +5.2g  Rendite  +5.4 %  Ø Anteil zum Ziel   29 %",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -788,7 +788,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Gewinn-Ausstieg 81 % (72 Std.)",
+"ergebnis": "Regel-Prüfer 06.12.: {'ziel': (3448, np.float32(42.8)), 'zeit': (2998, 16.5), 'neu': (118, -16.4), 'kreuz': (102, 18.3)} · zeit 72 neu_ab 72: Fälle 6517, Gewinn-Ausstieg 82 %, Ø Rendite +36.7 %, Items mit Einsatz>0 (mit Fällen) 1313 von 1391 · {'ziel': (5064, np.float32(43.9)), 'zeit': (1042, 9.4), 'neu': (160, 2.9), 'kreuz': (251, 26.4)}",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -807,10 +807,10 @@
 "id": "deckel",
 "name": "Ausreißer-Deckel beim Einstellen",
 "wert": "> 130 % VK → 115 % VK",
-"geprueft": "2026-12-01",
-"alter": 5,
+"geprueft": "2026-12-06",
+"alter": 0,
 "faellig": false,
-"ergebnis": "188 von 1041 Items gedeckelt (#42)",
+"ergebnis": "Regel-Prüfer 06.12.: Instabiler Auslöser 01.12 02:49 Angebot 35.50s, üblich 23.97s, Tiefe 49 Stk = 4% Tagesabsatz -> NICHT verkauft (12) · Instabiler Auslöser 03.12 00:31 Angebot 33.05s, üblich 24.00s, Tiefe 113 Stk = 13% Tagesabsatz -> NICHT verkauft (0) · Instabiler Auslöser 05.12 04:40 Angebot 34.20s, üblich 24.10s, Tiefe 6 Stk = 1% Tagesabsatz -> NICHT verkauft (0)",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -840,10 +840,10 @@
 "id": "verlust_bremse",
 "name": "Verlust begrenzen (normale Ware, Beträge)",
 "wert": "40 % sofort, 25 % bestätigt, 5 % bei fallendem Markt nach Frist",
-"geprueft": "2026-11-27",
-"alter": 9,
-"faellig": true,
-"ergebnis": "Analyse Verkaufen 27.11.",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"ergebnis": "Regel-Prüfer 06.12.: 5477  EK     36  alt      -1c (20 Std.)  neu ziel      +10c (34 Std.) · neu: Ziel doch erreicht 11 · später verkauft 23 · offen 3 · je Stück Summe: alt -2735c (-7.2 % vom EK) · neu -1444c (-3.8 % vom EK)",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -854,7 +854,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "302 unbekannte Käufe: +5 % 77,8g gegen ohne 95,9g, +15 % 99,4g (Verlust-Anteil 28 → 25 %, Ø 6 Std. früher frei); beide Hälften gleich",
+"ergebnis": "Regel-Prüfer 06.12.: +10 %        +35.6%   +26.6%    +76.2g       2%     6.8 · +15 %        +36.7%   +26.6%    +78.7g       2%     8.3 · +20 %        +37.8%   +28.1%    +78.0g       2%     8.5",
 "vorschlag": "",
 "ungeprueft": true
 },
@@ -873,10 +873,10 @@
 "id": "raid_halten",
 "name": "Raid-Ware halten bis Raid-Fenster",
 "wert": "halten bis 09.12., Spitze ≥ 150 % verkaufen",
-"geprueft": "2026-12-02",
-"alter": 4,
+"geprueft": "2026-12-06",
+"alter": 0,
 "faellig": false,
-"ergebnis": "#70 Frühsignal offen",
+"ergebnis": "Regel-Prüfer 06.12.: auf: nur Preis-Kreuz hoch (heute im Kern)           4478   -23.2%   -23.0%        13%        62%       0.0% · ab: Absatz-Kreuz runter, Preis hoch                 3585    -7.0%    -4.3%        27%        42%      27.2% · ab: Vergleich – Preis hoch, kein Kreuz             35643     nan%    -5.4%        26%        43%      24.1%",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -887,7 +887,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.34, 2.25× → 1.32, 2.5× → 1.31, 3× → 1.30",
+"ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.35, 2.25× → 1.34, 2.5× → 1.31, 3× → 1.30",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -909,7 +909,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "Regel-Prüfer 06.12.: Markt nach Einzel-Unterbieter -12.9 % gegen -0.7 % ohne",
+"ergebnis": "Regel-Prüfer 06.12.: (b) Markt fiel binnen 8 Std. auf den Einzelpreis: 51 % · (c) Markt nach 8 Std. gegen jetzt: Median -12.9 % (n=4984) · Vergleich ohne Einzel-Unterbieter: Markt nach 8 Std. Median -0.7 % (n=94511) · fällt ≥ 8 %: 28 % gegen 59 % mit Einzel-Unterbieter",
 "vorschlag": "",
 "ungeprueft": false
 },
@@ -920,7 +920,7 @@
 "geprueft": "2026-12-06",
 "alter": 0,
 "faellig": false,
-"ergebnis": "06.12. Regel 16: von 1.621 Items sind 283 Ausrüstung (Varianten = Schein-Rabatt) und 939 ohne Stammdaten – raus; 333 Rezepte/Verbrauchbares/Verschiedenes/Handwerkswaren: Prüfteil (ab 25.11.) 60 %/90 %/72 Std. 230 Käufe, 93 % Gewinn, Median +60 %. ABER: Verkaufsschätzung bei seltenen Items unzuverlässig (Labor > 3× echter Sniper +45 %) – Labor allein reicht nicht",
+"ergebnis": "Regel-Prüfer 06.12.: 50% / 90% / 48 Std.: 448 · 80% · +166 % · +71 % · -18 % · PRÜFTEIL gewählt (Lernteil-Bester) 50%/100%/72 Std.: 124 Käufe · 96% mit Gewinn · Ø +296 % · Median +108 % · schlechteste 10 % +24 % · PRÜFTEIL Vorschlag von vorhin 60%/90%/72 Std.: 238 Käufe · 95% mit Gewinn · Ø +162 % · Median +61 % · schlechteste 10 % +21 %",
 "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
 "ungeprueft": false
 },
@@ -951,8 +951,8 @@
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-05: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-06: 19 von 21 Stunden, fehlen 2",
-"Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten – überfällig"
+"Stunden 2026-12-06: 20 von 21 Stunden, fehlen 2",
+"Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten, Große Wand knapp unter dem Ziel: davor einsteigen? – überfällig"
 ]
 }
 }

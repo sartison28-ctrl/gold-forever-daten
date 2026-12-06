@@ -54,6 +54,34 @@ def schreiben(art, t, zeilen, schon):
     return len(zeilen)
 
 
+BUCH = os.path.join("zustand", "eigen_buch.json")   # privat: nur im Actions-Cache, nie im (öffentlichen) Git
+
+
+def buch_merken(text):
+    """3.2.0 (#150 Schlaues System): „B|zeit|n|t:k/v:id:n:betrag:r:ziel;…“ -> zustand/eigen_buch.json (zusammengeführt, ohne Doppeltes)"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "B":
+        return 0
+    alt = json.load(open(BUCH, encoding="utf-8")) if os.path.exists(BUCH) else []
+    da = {(x["t"], x["a"], x["id"], x["n"], x["b"]) for x in alt}
+    neu = 0
+    for e in teile[3].split(";"):
+        f = e.split(":")
+        if len(f) < 7 or not f[0].isdigit():
+            continue
+        try:
+            x = {"t": int(f[0]), "a": f[1], "id": int(f[2]), "n": int(f[3]), "b": int(f[4]), "r": f[5], "z": int(f[6] or 0)}
+        except ValueError:
+            continue
+        k = (x["t"], x["a"], x["id"], x["n"], x["b"])
+        if k not in da:
+            da.add(k); alt.append(x); neu += 1
+    alt.sort(key=lambda x: x["t"])
+    os.makedirs(os.path.dirname(BUCH), exist_ok=True)
+    json.dump(alt, open(BUCH, "w", encoding="utf-8"))
+    return neu
+
+
 def aus_ntfy(topic, schon):
     url = f"https://ntfy.sh/{topic}-scan/json?poll=1&since=12h"
     n = 0
@@ -65,12 +93,16 @@ def aus_ntfy(topic, schon):
                 continue
             a = m.get("attachment") or {}
             name = a.get("name") or ""
-            mt = re.match(r"scan_([VN])(\d+)\.txt$", name)
+            mt = re.match(r"scan_([VNB])(\d+)\.txt$", name)
             if not mt or f"{mt.group(1)}{mt.group(2)}" in schon or not a.get("url"):
                 continue
             try:
                 with urllib.request.urlopen(a["url"], timeout=60) as d:
-                    z = zerlegen(d.read().decode("utf-8"))
+                    roh = d.read().decode("utf-8")
+                if mt.group(1) == "B":
+                    n += buch_merken(roh); schon[f"B{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
+                    continue
+                z = zerlegen(roh)
             except Exception as e:  # Anhang abgelaufen o. ä.
                 print("scans: Anhang nicht abrufbar", name, e)
                 continue
@@ -83,6 +115,10 @@ LUA = r'''
 dofile(arg[1])
 for _, v in ipairs(GoldForeverDB.vollKurz or {}) do if v.s then io.write("V|", string.format("%.0f", v.t), "|", v.auk or 0, "|", v.s, "\n") end end
 for _, v in ipairs(GoldForeverDB.snStunden or {}) do if v.s then io.write("N|", string.format("%.0f", v.t), "|0|", v.s, "\n") end end
+local b = {}
+for _, x in ipairs(((GoldForeverDB.bilanz or {}).buch) or {}) do if (x.art == "kauf" or x.art == "verk") and x.id then
+  b[#b + 1] = string.format("%.0f:%s:%d:%d:%.0f:%s:%.0f", x.t, x.art == "kauf" and "k" or "v", x.id, x.n or 0, x.betrag or 0, tostring(x.r or (x.v and "vorschlag") or "handkauf"):gsub("[^%w%-]", ""), x.ziel or 0) end end
+io.write("B|0|", #b, "|", table.concat(b, ";"), "\n")
 '''
 
 
@@ -95,6 +131,8 @@ def aus_sv(pfad, schon):
         os.unlink(skript)
     n = 0
     for zeile in roh.splitlines():
+        if zeile.startswith("B|"):
+            n += buch_merken(zeile); continue
         z = zerlegen(zeile)
         if z:
             n += schreiben(*z, schon)

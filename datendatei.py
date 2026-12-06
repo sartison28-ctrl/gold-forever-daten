@@ -414,6 +414,14 @@ def haus(ordner):
                                    "fokus": pg.get("fokus") or []}
     except Exception as e:  # Prognose darf die Datendatei nie verhindern
         print("Prognose nicht übernommen:", e, flush=True)
+    try:   # #150 Schlaues System (lernen.py): Quellen, bewährt/Vorsicht, Regel-Register, Gesundheit – /gf lernen im Addon
+        sp = os.path.join(ordner, "schlau.json")
+        if os.path.exists(sp):
+            sl = json.load(open(sp, encoding="utf-8"))
+            sl["item"] = {int(k): v for k, v in (sl.get("item") or {}).items()}
+            doc["schlau"] = sl
+    except Exception as e:  # darf die Datendatei nie verhindern
+        print("Schlau nicht übernommen:", e, flush=True)
     pfad = os.path.join(ordner, "GoldForever_Daten.lua")
     with open(pfad, "w", encoding="utf-8", newline="\n") as f:
         f.write('-- Gold Forever Datendatei (GitHub, automatisch, ersetzt TSM/gf_addon.py) – stand = "%s"\n' % stand.strftime("%Y-%m-%dT%H:%MZ"))

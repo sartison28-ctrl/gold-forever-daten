@@ -60,6 +60,11 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python stammdaten.py
 
+      # #150 Schlaues System (Alex 06.12. 21:07): echter Gewinn je Quelle, bewährt/Vorsicht, Regel-Register -> schlau.json
+      - name: Lernen
+        continue-on-error: true
+        run: python lernen.py
+
       # Datendatei fürs Addon (ersetzt TSM/gf_addon.py auf dem PC): Zeitfenster, Tagesprofil, Raid-Katalog, Events
       - name: Datendatei
         run: python datendatei.py

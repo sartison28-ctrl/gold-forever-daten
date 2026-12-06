@@ -178,7 +178,68 @@ def vorschl_merken(text):
     return n
 
 
-EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, "J": ja_merken, "A": vorschl_merken}
+ROH_ZIEL = {"W": "eigen_bestand", "E": "eigen_angebote", "K": "eigen_sniperlog", "Z": "eigen_sniperdiag", "M": "eigen_vermoegen"}
+
+
+def roh_merken(text):
+    """3.2.7 (#163, Alex 07.12. „das soll alles rein gehen“): W Bestand, E eigene Angebote, K Sniper-Protokoll,
+    Z Sniper-Diagnose, M Vermögen -> zustand/<name>.json (privat, nur Actions-Cache). Je Export ein Schnappschuss
+    {t, zeilen}; Zeilen, die schon im letzten Schnappschuss stehen (K, M = Verläufe), werden nicht doppelt gespeichert."""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] not in ROH_ZIEL or not teile[1].isdigit():
+        return 0
+    art, t = teile[0], int(teile[1])
+    pfad = os.path.join("zustand", ROH_ZIEL[art] + ".json")
+    alt = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else []
+    if any(x["t"] == t for x in alt):
+        return 0
+    zeilen = [z for z in teile[3].split(";") if z]
+    if art in "KM":   # Verläufe: nur neue Zeilen
+        da = {z for x in alt for z in x["zeilen"]}
+        zeilen = [z for z in zeilen if z not in da]
+    alt.append({"t": t, "zeilen": zeilen})
+    grenze = t - 60 * 86400
+    alt = [x for x in alt if x["t"] >= grenze]
+    alt.sort(key=lambda x: x["t"])
+    os.makedirs("zustand", exist_ok=True)
+    json.dump(alt, open(pfad, "w", encoding="utf-8"), ensure_ascii=False)
+    return len(zeilen) or 1
+
+
+def leiter_merken(text):
+    """3.2.7 (#163/#158): volle Preisleiter eigener Suchen „L|zeit|n|t:id:p,q/p,q/…;…“ -> daten/113/scans/leiter_<Tag>.csv"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "L":
+        return 0
+    n = 0
+    neu = {}
+    for e in teile[3].split(";"):
+        f = e.split(":")
+        if len(f) < 3 or not f[0].isdigit() or not f[1].isdigit():
+            continue
+        tag = dt.datetime.fromtimestamp(int(f[0]), dt.timezone.utc).strftime("%Y-%m-%d")
+        neu.setdefault(tag, []).append((int(f[0]), int(f[1]), f[2]))
+    for tag, zeilen in neu.items():
+        pfad = os.path.join(ZIEL, f"leiter_{tag}.csv"); os.makedirs(ZIEL, exist_ok=True)
+        da = set()
+        if os.path.exists(pfad):
+            for z in open(pfad, encoding="utf-8").read().splitlines()[1:]:
+                a = z.split(",", 2)
+                if len(a) >= 2:
+                    da.add((a[0], a[1]))
+        neu_datei = not os.path.exists(pfad)
+        with open(pfad, "a", encoding="utf-8") as f:
+            if neu_datei:
+                f.write("t,id,stufen_p_q\n")
+            for t, i, st in zeilen:
+                if (str(t), str(i)) in da:
+                    continue
+                f.write(f"{t},{i},{st}\n"); da.add((str(t), str(i))); n += 1
+    return n
+
+
+EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, "J": ja_merken, "A": vorschl_merken,
+         "W": roh_merken, "E": roh_merken, "K": roh_merken, "Z": roh_merken, "M": roh_merken, "L": leiter_merken}
 
 
 def aus_ntfy(topic, schon):
@@ -192,13 +253,13 @@ def aus_ntfy(topic, schon):
                 continue
             a = m.get("attachment") or {}
             name = a.get("name") or ""
-            mt = re.match(r"scan_([VNBSFJA])(\d+)\.txt$", name)
+            mt = re.match(r"scan_([VNBSFJAWEKZLM])(\d+)\.txt$", name)
             if not mt or f"{mt.group(1)}{mt.group(2)}" in schon or not a.get("url"):
                 continue
             try:
                 with urllib.request.urlopen(a["url"], timeout=60) as d:
                     roh = d.read().decode("utf-8")
-                if mt.group(1) in "BSFJA":
+                if mt.group(1) in "BSFJAWEKZLM":
                     n += EXTRA[mt.group(1)](roh); schon[f"{mt.group(1)}{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
                     continue
                 z = zerlegen(roh)

@@ -87,6 +87,18 @@ try:
     pruef("Lua-Fehler im Spiel (24 Std.)", "ok" if not neu else "warnung", "keine" if not neu else f"{len(neu)}: " + neu[0]["m"][:90])
 except Exception:
     pass
+# 3.2.7 (#163, Regel 14): kommen die neuen Spieldaten an? (Vorschläge, Bestand, Angebote, Sniper, Vermögen) – Schnappschuss-Zeit im Zustand
+for datei, name in [("eigen_vorschl", "Vorschläge"), ("eigen_bestand", "Bestand"), ("eigen_angebote", "eigene Angebote"),
+                    ("eigen_sniperlog", "Sniper-Protokoll"), ("eigen_vermoegen", "Vermögen-Verlauf")]:
+    pf = os.path.join("zustand", datei + ".json")
+    try:
+        d = json.load(open(pf, encoding="utf-8"))
+        tz = max((x.get("t") or 0) for x in d) if d else 0
+    except (OSError, ValueError):
+        tz = 0
+    a = (jetzt.timestamp() - tz) / 3600 if tz else None
+    pruef(f"{name} vom PC", "warnung" if a is None or a >= 48 else "ok",
+          "noch nie angekommen (Addon ≥ 3.2.7 + Ausloggen/Reload + PC an)" if a is None else f"zuletzt vor {a:.0f} Std.")
 ges = "fehler" if any(p["stufe"] == "fehler" for p in P) else ("warnung" if any(p["stufe"] == "warnung" for p in P) else "ok")
 json.dump({"stand": jetzt.strftime("%Y-%m-%dT%H:%MZ"), "gesamt": ges, "pruefungen": P}, open(os.path.join(D, "gesundheit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"Datencheck {ges}: " + " · ".join(f"{p['name']} {p['stufe']}" for p in P if p["stufe"] != "ok") if ges != "ok" else "Datencheck ok")

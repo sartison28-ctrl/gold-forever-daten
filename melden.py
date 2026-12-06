@@ -209,9 +209,8 @@ def nachricht(liste, neu, max_items=8):
             continue
         zeilen.append(f"{kopf} ({len(g)})")
         for x in g:
-            zeit = f" · {x['vh'][0]}–{x['vh'][1]} Uhr" if x.get("vh") else ""
-            zeilen.append(f"• {'★ ' if x in neu else ''}{x['name']} {x['n']}×")
-            zeilen.append(f"   {preis(x['kauf_bis'])} → {preis(x['ziel'])}{zeit}   +{gk(x['gewinn'])}")
+            # #140 (Alex 06.12. 10:15): nur Item + möglicher Gewinn – Preise/Mengen sind beim Einloggen eh schon anders
+            zeilen.append(f"• {'★ ' if x in neu else ''}{x['name']}  +{gk(x['gewinn'])}")
         zeilen.append("")
     rest = liste[max_items:]
     if rest:

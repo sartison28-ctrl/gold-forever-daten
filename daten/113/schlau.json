@@ -1,5 +1,5 @@
 {
-"stand": 1796589478,
+"stand": 1796590694,
 "buch_n": 0,
 "buch_bis": 0,
 "quellen": {},
@@ -154,6 +154,26 @@
 "faellig": false,
 "vorschlag": "",
 "ergebnis": "#70 Frühsignal offen"
+},
+{
+"id": "reset_deckel",
+"name": "Einstellen bei Markt-Reset (Deckel 1,5× VK)",
+"wert": "höchstens 1,5× 7-Tage-VK",
+"geprueft": "2026-12-06",
+"alter": 0,
+"faellig": false,
+"vorschlag": "Bei Markt-Reset: nicht 1c unter den Reset-Preis (Unterbieter-Welle), sondern ~2× VK, auf glatte Schwelle darunter (z. B. 9s 99c statt 10s 05c) – Labor: 2× VK bestes Verhältnis (+11 % je Stück gegen 1,5×)",
+"ergebnis": "2355 Resets: halten Median 3,5 Std.; Angebot zu f×VK in 8 Std. verkauft: 1,5× 41 %, 2× 34 %, 2,25× 26 %, 3× 15 %; mit Rest später zu 1× VK: 1,5× → 1,21, 2× → 1,34 (bestes), 2,25× → 1,33 je Stück in VK. Alex 21:45: Lebenswurz 9s99c (2,25×) sofort verkauft. Alex-Test 21:45: 1c unter Reset (~14s) sofort von 200–300 Stk. unterboten, billigstes fiel auf ~12,5s; neu zu 9s 99c (unter der 10s-Schwelle, wirkt als Schnapper) sofort verkauft."
+},
+{
+"id": "reihenfolge",
+"name": "Reihenfolge der Verkaufs-Regeln",
+"wert": "erste passende Regel gewinnt",
+"geprueft": "",
+"alter": 999,
+"faellig": true,
+"vorschlag": "",
+"ergebnis": "nie geprüft (Feueröl: 24-Std.-Frist vor Halten)"
 }
 ],
 "gesund": {

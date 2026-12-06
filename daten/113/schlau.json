@@ -1,7 +1,7 @@
 {
-"stand": 1796598739,
-"buch_n": 1543,
-"buch_bis": 1796592176,
+"stand": 1796599658,
+"buch_n": 1545,
+"buch_bis": 1796597098,
 "quellen": {
 "dip": {
 "woche": {
@@ -31,7 +31,7 @@
 "rendite": 330.8,
 "verlust": 0
 },
-"gebunden": 2
+"gebunden": 3
 },
 "etappen": {
 "woche": {
@@ -49,7 +49,7 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 12
+"gebunden": 13
 },
 "raid": {
 "woche": {
@@ -64,16 +64,16 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 9
+"gebunden": 10
 },
 "tageshoch": {
 "woche": {
 "kaeufe": 9,
-"stk": 1576,
-"rendite": 19.8,
+"stk": 1616,
+"rendite": 27.3,
 "verlust": 0
 },
-"gebunden": 6
+"gebunden": 0
 },
 "prognose": {
 "woche": {
@@ -96,11 +96,11 @@
 "fokus": {
 "woche": {
 "kaeufe": 19,
-"stk": 1539,
-"rendite": 9.5,
+"stk": 1607,
+"rendite": 13.3,
 "verlust": 2
 },
-"gebunden": 30
+"gebunden": 31
 },
 "raid-zutat": {
 "woche": {
@@ -139,7 +139,7 @@
 "rendite": 24.6,
 "verlust": 1
 },
-"gebunden": 11
+"gebunden": 12
 },
 "reset": {
 "woche": {
@@ -169,13 +169,13 @@
 "rendite": 1.0,
 "verlust": 43
 },
-"gebunden": 11
+"gebunden": 12
 },
 "vorschlag": {
 "vorwoche": {
 "kaeufe": 9,
-"stk": 45,
-"rendite": 56.0,
+"stk": 22,
+"rendite": 62.7,
 "verlust": 0
 },
 "gebunden": 2
@@ -436,6 +436,12 @@
 "n": 7,
 "ok": 71,
 "avg": 7.7
+},
+"248706": {
+"s": "bewaehrt",
+"n": 3,
+"ok": 100,
+"avg": 32.6
 },
 "12037": {
 "s": "bewaehrt",
@@ -718,6 +724,12 @@
 "n": 3,
 "ok": 100,
 "avg": 6.5
+},
+"3357": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 123.4
 }
 },
 "regeln": [
@@ -957,8 +969,9 @@
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-05: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-06: 21 von 22 Stunden, fehlen 2",
-"Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten, Große Wand knapp unter dem Ziel: davor einsteigen? – überfällig"
+"Stunden 2026-12-06: 21 von 23 Stunden, fehlen 2",
+"Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten, Große Wand knapp unter dem Ziel: davor einsteigen? – überfällig",
+"Lua-Fehler im Spiel (24 Std.): 1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)"
 ]
 }
 }

@@ -19,8 +19,13 @@ a = ap.parse_args()
 LUA = r'''dofile(arg[1]); io.write("[") local k=0
 for _, x in ipairs(((GoldForeverDB.bilanz or {}).buch) or {}) do if x.art=="kauf" and x.id and (x.n or 0)>0 then k=k+1
 io.write((k>1 and "," or "")..string.format('{"t":%d,"id":%d,"n":%d,"b":%d,"z":%d,"r":"%s"}',x.t,x.id,x.n,x.betrag or 0,x.ziel or 0,tostring(x.r or (x.v and "vorschlag") or "eigen"))) end end io.write("]")'''
-f = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False); f.write(LUA); f.close()
-K = sorted(json.loads(subprocess.run(["texlua", f.name, a.sv], capture_output=True, text=True, check=True).stdout), key=lambda x: x["t"])
+if a.sv in ("zustand", "github") or os.path.isdir(a.sv):   # #160: Buch aus dem Actions-Zustand
+    sys.path.insert(0, os.path.dirname(__file__)); import ergebnis as _E
+    K = sorted(({"t": x["t"], "id": x["id"], "n": x["n"], "b": x["betrag"], "z": x.get("ziel") or 0, "r": x.get("r") or "eigen"}
+                for x in _E.zustand_sv(a.sv if os.path.isdir(a.sv) else "zustand")["buch"] if x["art"] == "kauf" and x["n"] > 0), key=lambda x: x["t"])
+else:
+    f = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False); f.write(LUA); f.close()
+    K = sorted(json.loads(subprocess.run(["texlua", f.name, a.sv], capture_output=True, text=True, check=True).stdout), key=lambda x: x["t"])
 jetzt = dt.datetime.now(dt.timezone.utc)
 vorher = defaultdict(int); F = []
 for x in K:

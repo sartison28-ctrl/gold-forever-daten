@@ -153,7 +153,32 @@ def ja_merken(text):
     return n
 
 
-EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, "J": ja_merken}
+def vorschl_merken(text):
+    """3.2.6 (#160): Vorschläge „A|zeit|n|t:id:n:p:r:z:m;…“ -> zustand/eigen_vorschl.json (privat, nur Actions-Cache)"""
+    teile = text.strip().split("|", 3)
+    if len(teile) < 4 or teile[0] != "A":
+        return 0
+    pfad = os.path.join("zustand", "eigen_vorschl.json")
+    alt = json.load(open(pfad, encoding="utf-8")) if os.path.exists(pfad) else []
+    da = {(x["t"], x["id"], x["r"]) for x in alt}
+    n = 0
+    for e in teile[3].split(";"):
+        f = e.split(":")
+        if len(f) < 7 or not f[0].isdigit():
+            continue
+        try:
+            x = {"t": int(f[0]), "id": int(f[1]), "n": int(f[2] or 0), "p": int(f[3] or 0), "r": f[4], "z": int(f[5] or 0) or None, "m": int(f[6] or 0) or None}
+        except ValueError:
+            continue
+        if (x["t"], x["id"], x["r"]) not in da:
+            da.add((x["t"], x["id"], x["r"])); alt.append(x); n += 1
+    alt.sort(key=lambda x: x["t"])
+    os.makedirs("zustand", exist_ok=True)
+    json.dump(alt, open(pfad, "w", encoding="utf-8"))
+    return n
+
+
+EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, "J": ja_merken, "A": vorschl_merken}
 
 
 def aus_ntfy(topic, schon):
@@ -167,13 +192,13 @@ def aus_ntfy(topic, schon):
                 continue
             a = m.get("attachment") or {}
             name = a.get("name") or ""
-            mt = re.match(r"scan_([VNBSFJ])(\d+)\.txt$", name)
+            mt = re.match(r"scan_([VNBSFJA])(\d+)\.txt$", name)
             if not mt or f"{mt.group(1)}{mt.group(2)}" in schon or not a.get("url"):
                 continue
             try:
                 with urllib.request.urlopen(a["url"], timeout=60) as d:
                     roh = d.read().decode("utf-8")
-                if mt.group(1) in "BSFJ":
+                if mt.group(1) in "BSFJA":
                     n += EXTRA[mt.group(1)](roh); schon[f"{mt.group(1)}{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
                     continue
                 z = zerlegen(roh)
@@ -193,6 +218,10 @@ local b = {}
 for _, x in ipairs(((GoldForeverDB.bilanz or {}).buch) or {}) do if (x.art == "kauf" or x.art == "verk") and x.id then
   b[#b + 1] = string.format("%.0f:%s:%d:%d:%.0f:%s:%.0f", x.t, x.art == "kauf" and "k" or "v", x.id, x.n or 0, x.betrag or 0, tostring(x.r or (x.v and "vorschlag") or "handkauf"):gsub("[^%w%-]", ""), x.ziel or 0) end end
 io.write("B|0|", #b, "|", table.concat(b, ";"), "\n")
+local a = {}
+for _, x in ipairs(GoldForeverDB.aktionen or {}) do if x.a == "vorschl" and x.id then
+  a[#a + 1] = string.format("%.0f:%d:%d:%.0f:%s:%.0f:%.0f", x.t, x.id, x.n or 0, x.p or 0, tostring(x.r or "?"):gsub("[^%w%-]", ""), x.z or 0, x.m or 0) end end
+io.write("A|0|", #a, "|", table.concat(a, ";"), "\n")
 '''
 
 
@@ -205,7 +234,7 @@ def aus_sv(pfad, schon):
         os.unlink(skript)
     n = 0
     for zeile in roh.splitlines():
-        if zeile[:2] in ("B|", "S|", "F|", "J|"):
+        if zeile[:2] in ("B|", "S|", "F|", "J|", "A|"):
             n += EXTRA[zeile[0]](zeile); continue
         z = zerlegen(zeile)
         if z:

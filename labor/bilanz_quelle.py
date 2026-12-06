@@ -15,8 +15,17 @@ end
 io.write("]")
 '''
 def auswerten(sv):
+    if sv in ("zustand", "github") or os.path.isdir(sv):   # #160: Buch aus dem Actions-Zustand
+        sys.path.insert(0, os.path.dirname(__file__)); import ergebnis as _E
+        sv_json = [{"t": x["t"], "art": x["art"], "id": x["id"], "n": x["n"], "betrag": x["betrag"], "r": x.get("r") if x.get("r") not in ("vorschlag", "handkauf") else None,
+                    "v": x.get("r") == "vorschlag"} for x in _E.zustand_sv(sv if os.path.isdir(sv) else "zustand")["buch"]]
+        return _auswerten_buch(sv_json)
     f = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False); f.write(LUA); f.close()
     buch = json.loads(subprocess.run(["texlua", f.name, sv], capture_output=True, text=True, check=True).stdout)
+    return _auswerten_buch(buch)
+
+
+def _auswerten_buch(buch):
     K = json.load(open(os.path.join(os.path.dirname(__file__), "..", "daten", "113", "kennzahlen.json")))["items"]
     arten = defaultdict(int)
     for x in buch: arten[x.get("art")] += 1

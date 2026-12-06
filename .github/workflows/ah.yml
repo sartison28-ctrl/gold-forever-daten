@@ -65,11 +65,7 @@ jobs:
         continue-on-error: true
         run: python lernen.py
 
-      # #154 Regel-Prüfer (einmal am Tag, Sperre 20 Std.): Labore ohne Claude -> Regel-Register + Vorschläge
-      - name: Regel-Prüfer
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python regelcheck.py
+      # Regel-Prüfer läuft seit #160 im eigenen Workflow regelcheck.yml (täglich 03:17 UTC)
 
       # Datendatei fürs Addon (ersetzt TSM/gf_addon.py auf dem PC): Zeitfenster, Tagesprofil, Raid-Katalog, Events
       - name: Datendatei

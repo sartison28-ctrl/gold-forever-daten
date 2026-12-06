@@ -54,7 +54,17 @@ io.write(']}')
 '''
 
 
+def zustand_sv(ordner="zustand"):
+    """#160: Bilanz-Buch + Vorschläge vom PC (Actions-Zustand) im Format von sv_lesen – Labore laufen damit ohne Spielstand."""
+    buch = json.load(open(os.path.join(ordner, "eigen_buch.json"), encoding="utf-8")) if os.path.exists(os.path.join(ordner, "eigen_buch.json")) else []
+    vor = json.load(open(os.path.join(ordner, "eigen_vorschl.json"), encoding="utf-8")) if os.path.exists(os.path.join(ordner, "eigen_vorschl.json")) else []
+    return {"aktionen": [{"t": x["t"], "a": "vorschl", "id": x["id"], "n": x["n"], "p": x["p"], "r": x["r"], "z": x.get("z"), "m": x.get("m")} for x in vor],
+            "buch": [{"t": x["t"], "art": "kauf" if x["a"] == "k" else "verk", "id": x["id"], "n": x["n"], "betrag": x["b"], "r": x["r"], "ziel": x.get("z") or None} for x in buch]}
+
+
 def sv_lesen(pfad):
+    if pfad in ("zustand", "github") or os.path.isdir(pfad):
+        return zustand_sv(pfad if os.path.isdir(pfad) else "zustand")
     with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
         f.write(LUA_DUMP)
         skript = f.name

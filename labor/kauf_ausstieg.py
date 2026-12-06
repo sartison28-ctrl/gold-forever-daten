@@ -9,8 +9,12 @@ exec(open(ns["__file__"], encoding="utf-8").read().split("ap = argparse")[0], ns
 LUA = r'''dofile(arg[1]); io.write("[") local k=0
 for _, x in ipairs(((GoldForeverDB.bilanz or {}).buch) or {}) do if x.art=="kauf" and x.id and (x.n or 0)>0 then k=k+1
 io.write((k>1 and "," or "")..string.format('{"t":%d,"id":%d,"n":%d,"b":%d,"z":%d,"r":"%s"}',x.t,x.id,x.n,x.betrag or 0,x.ziel or 0,tostring(x.r or (x.v and "vorschlag") or "eigen"))) end end io.write("]")'''
-f = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False); f.write(LUA); f.close()
-K = json.loads(subprocess.run(["texlua", f.name, sys.argv[1]], capture_output=True, text=True, check=True).stdout)
+if sys.argv[1] in ("zustand", "github") or os.path.isdir(sys.argv[1]):   # #160: Buch aus dem Actions-Zustand
+    K = [{"t": x["t"], "id": x["id"], "n": x["n"], "b": x["betrag"], "z": x.get("ziel") or 0, "r": x.get("r") or "handkauf"}
+         for x in E.zustand_sv(sys.argv[1] if os.path.isdir(sys.argv[1]) else "zustand")["buch"] if x["art"] == "kauf" and x["n"] > 0]
+else:
+    f = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False); f.write(LUA); f.close()
+    K = json.loads(subprocess.run(["texlua", f.name, sys.argv[1]], capture_output=True, text=True, check=True).stdout)
 jetzt = dt.datetime.now(dt.timezone.utc)
 K = [x for x in K if (jetzt - dt.datetime.fromtimestamp(x["t"], dt.timezone.utc)).total_seconds() > 80 * 3600 and x["r"] not in E.VORRAT]
 R = E.stunden_laden(os.path.join(os.path.dirname(__file__), "..", "daten", "113"), jetzt - dt.timedelta(days=30), {x["id"] for x in K})

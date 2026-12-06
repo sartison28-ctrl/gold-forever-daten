@@ -8,7 +8,7 @@
    "wert": "72 Std.",
    "labor": "labor/prognose_ausstieg.py --quelle prognose",
    "geprueft": "2026-12-06",
-   "ergebnis": "72 Std. +19,9 % gegen 24 Std. +10,9 % je Fall (#144)",
+   "ergebnis": "Regel-Prüfer 06.12.: 48h üblicher Preis     +16.2 %   +20.8 %    +13.7 %    57 %   38.2 · 72h billigstes       +19.9 %   +22.2 %    +30.0 %    73 %   43.9 · 72h üblicher Preis     +19.1 %   +21.6 %    +26.1 %    73 %   45.7",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -19,7 +19,7 @@
    "wert": "üblicher Preis (Fenster/7-Tage-VK), nie unter Markt−1c, nie über Ziel",
    "labor": "labor/prognose_ausstieg.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "neutral im Schnitt, schützt vor Flut (#144)",
+   "ergebnis": "Regel-Prüfer 06.12.: 48h üblicher Preis     +16.2 %   +20.8 %    +13.7 %    57 %   38.2 · 72h billigstes       +19.9 %   +22.2 %    +30.0 %    73 %   43.9 · 72h üblicher Preis     +19.1 %   +21.6 %    +26.1 %    73 %   45.7",
    "abstand": 14,
    "vorschlag": ""
   },
@@ -30,7 +30,7 @@
    "wert": "kein Trend-Ausstieg vor 72 Std.",
    "labor": "labor/prognose_trend.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "fällt seit Tagen: 24 Std. +6,9 % → 72 Std. +17,0 % (#145)",
+   "ergebnis": "Regel-Prüfer 06.12.: KW47: Tue  -5.6  Wed  -2.9  Thu  -4.0  Fri  -2.6  Sat  -3.2  Sun  -5.5 · KW48: Mon  -4.0  Tue  -2.1  Wed  -2.5  Thu  -1.6  Fri  +2.1  Sat  -0.3  Sun  +2.0 · KW49: Mon  +4.1  Tue  +8.6  Wed +14.7  Thu +14.4  Fri +13.9  Sat +14.0  Sun +14.8",
    "abstand": 14,
    "vorschlag": ""
   },
@@ -41,7 +41,7 @@
    "wert": "48 Std. / 6× eingestellt / 48 Std.",
    "labor": "labor/kauf_ausstieg.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Dip 24 → 48 Std. +23,5g → +31,1g (#148 C)",
+   "ergebnis": "Regel-Prüfer 06.12.: unterbieter     17    +64.8%   +4.0g   24%    +65.4%   +4.0g   53%    +68.7%   +4.1g   71%    +68.7%   +4.1g   76% · prognose        13    +18.7%  +16.8g    0%    +17.1%  +16.3g   54%    +20.3%  +16.9g   62%    +24.9%  +20.5g   92% · zyklus           6     +5.7%   +1.4g    0%     +3.3%   +0.9g    0%     +3.7%   +0.9g    0%     +0.7%   +0.0g   67%",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -52,7 +52,7 @@
    "wert": "≤ 2 Std. Absatz vor dir, ≥ 10 % höher, ≤ 1,5× VK",
    "labor": "labor/vor_wand.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -5/+1, 1h ≥10% +0/+1, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
+   "ergebnis": "Regel-Prüfer 06.12.: alle Fälle, Erlös B−A in Prozentpunkten (24/48 Std.): 1h – -1/+1, 2h – -2/+1, 4h – -4/+2, 1h ≥10% +0/+2, 2h ≥10% +0/+2, 2h ≥20% +0/+2, 4h ≥10% +0/+3",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -63,7 +63,7 @@
    "wert": "Ziel = Angebot im Hoch-Fenster ≤ 115 % VK, Grenze Ziel×0,95/1,08",
    "labor": "labor/fokus_ehrlich.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "+7,8 % ehrlich, Varianten schlechter (#148 G)",
+   "ergebnis": "Regel-Prüfer 06.12.: Verkauf, 105 %               Käufe   9  Einsatz  106.9g  Gewinn   +6.4g  Rendite  +6.0 %  Ø Anteil zum Ziel   29 % · alt + ehrlicher Rückblick    Käufe  32  Einsatz  422.2g  Gewinn  +29.9g  Rendite  +7.1 %  Ø Anteil zum Ziel   36 % · Verkauf 105 % + ehrlich      Käufe   9  Einsatz   97.4g  Gewinn   +5.2g  Rendite  +5.4 %  Ø Anteil zum Ziel   29 %",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -74,7 +74,7 @@
    "wert": "Rabatt 0,80, Zielmax 1,6, Ratsche 2,5, min vt 100",
    "labor": "labor/prognose_frist_kal.py · labor/walkforward.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Gewinn-Ausstieg 81 % (72 Std.)",
+   "ergebnis": "Regel-Prüfer 06.12.: {'ziel': (3448, np.float32(42.8)), 'zeit': (2998, 16.5), 'neu': (118, -16.4), 'kreuz': (102, 18.3)} · zeit 72 neu_ab 72: Fälle 6517, Gewinn-Ausstieg 82 %, Ø Rendite +36.7 %, Items mit Einsatz>0 (mit Fällen) 1313 von 1391 · {'ziel': (5064, np.float32(43.9)), 'zeit': (1042, 9.4), 'neu': (160, 2.9), 'kreuz': (251, 26.4)}",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -95,8 +95,8 @@
    "wo": "Core GF.postDeckel/vkDeckel",
    "wert": "> 130 % VK → 115 % VK",
    "labor": "labor/deckel_tiefe.py",
-   "geprueft": "2026-12-01",
-   "ergebnis": "188 von 1041 Items gedeckelt (#42)",
+   "geprueft": "2026-12-06",
+   "ergebnis": "Regel-Prüfer 06.12.: Instabiler Auslöser 01.12 02:49 Angebot 35.50s, üblich 23.97s, Tiefe 49 Stk = 4% Tagesabsatz -> NICHT verkauft (12) · Instabiler Auslöser 03.12 00:31 Angebot 33.05s, üblich 24.00s, Tiefe 113 Stk = 13% Tagesabsatz -> NICHT verkauft (0) · Instabiler Auslöser 05.12 04:40 Angebot 34.20s, üblich 24.10s, Tiefe 6 Stk = 1% Tagesabsatz -> NICHT verkauft (0)",
    "abstand": 14,
    "vorschlag": ""
   },
@@ -128,8 +128,8 @@
    "wo": "Core verlustBremse",
    "wert": "40 % sofort, 25 % bestätigt, 5 % bei fallendem Markt nach Frist",
    "labor": "labor/kauf_ausstieg.py (+ Bremse-Variante fehlt)",
-   "geprueft": "2026-11-27",
-   "ergebnis": "Analyse Verkaufen 27.11.",
+   "geprueft": "2026-12-06",
+   "ergebnis": "Regel-Prüfer 06.12.: 5477  EK     36  alt      -1c (20 Std.)  neu ziel      +10c (34 Std.) · neu: Ziel doch erreicht 11 · später verkauft 23 · offen 3 · je Stück Summe: alt -2735c (-7.2 % vom EK) · neu -1444c (-3.8 % vom EK)",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -140,7 +140,7 @@
    "wert": "ohne Erfahrung ab +5 % verkaufen",
    "labor": "labor/mitnehmen.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "302 unbekannte Käufe: +5 % 77,8g gegen ohne 95,9g, +15 % 99,4g (Verlust-Anteil 28 → 25 %, Ø 6 Std. früher frei); beide Hälften gleich",
+   "ergebnis": "Regel-Prüfer 06.12.: +10 %        +35.6%   +26.6%    +76.2g       2%     6.8 · +15 %        +36.7%   +26.6%    +78.7g       2%     8.3 · +20 %        +37.8%   +28.1%    +78.0g       2%     8.5",
    "abstand": 7,
    "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +15 % nach Gebühr: gleich viel Gold wie ohne Regel (+3,5g/3 Wochen gegen +5 % +21,6g), Ware trotzdem ~6 Std. früher verkauft, weniger Verluste"
   },
@@ -161,8 +161,8 @@
    "wo": "Core Raid-Plan",
    "wert": "halten bis 09.12., Spitze ≥ 150 % verkaufen",
    "labor": "labor/absatz_kreuz.py NUR_RAID",
-   "geprueft": "2026-12-02",
-   "ergebnis": "#70 Frühsignal offen",
+   "geprueft": "2026-12-06",
+   "ergebnis": "Regel-Prüfer 06.12.: auf: nur Preis-Kreuz hoch (heute im Kern)           4478   -23.2%   -23.0%        13%        62%       0.0% · ab: Absatz-Kreuz runter, Preis hoch                 3585    -7.0%    -4.3%        27%        42%      27.2% · ab: Vergleich – Preis hoch, kein Kreuz             35643     nan%    -5.4%        26%        43%      24.1%",
    "abstand": 7,
    "vorschlag": ""
   },
@@ -173,7 +173,7 @@
    "wert": "Reset (billigstes ≥ 2× VK): Deckel 2× VK, knapp unter glatter Schwelle; sonst 1,5× VK",
    "labor": "labor/reset_halt.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.34, 2.25× → 1.32, 2.5× → 1.31, 3× → 1.30",
+   "ergebnis": "Regel-Prüfer 06.12.: Erlös je Stück (Rest später zum VK): 1.5× → 1.21, 1.75× → 1.29, 2× → 1.35, 2.25× → 1.34, 2.5× → 1.31, 3× → 1.30",
    "abstand": 14,
    "vorschlag": "",
    "umgesetzt": "3.2.1 (Alex 06.12. 21:53 „ja“)"
@@ -196,7 +196,7 @@
    "wert": "billigstes Einzelangebot zählt als Markt",
    "labor": "labor/einzel_unterbieter.py",
    "geprueft": "2026-12-06",
-   "ergebnis": "Regel-Prüfer 06.12.: Markt nach Einzel-Unterbieter -12.9 % gegen -0.7 % ohne",
+   "ergebnis": "Regel-Prüfer 06.12.: (b) Markt fiel binnen 8 Std. auf den Einzelpreis: 51 % · (c) Markt nach 8 Std. gegen jetzt: Median -12.9 % (n=4984) · Vergleich ohne Einzel-Unterbieter: Markt nach 8 Std. Median -0.7 % (n=94511) · fällt ≥ 8 %: 28 % gegen 59 % mit Einzel-Unterbieter",
    "abstand": 14,
    "vorschlag": ""
   },
@@ -207,7 +207,7 @@
    "wert": "keine Kauf-Regel",
    "labor": "labor/einzelstueck2.py (streng + Walk-Forward)",
    "geprueft": "2026-12-06",
-   "ergebnis": "06.12. Regel 16: von 1.621 Items sind 283 Ausrüstung (Varianten = Schein-Rabatt) und 939 ohne Stammdaten – raus; 333 Rezepte/Verbrauchbares/Verschiedenes/Handwerkswaren: Prüfteil (ab 25.11.) 60 %/90 %/72 Std. 230 Käufe, 93 % Gewinn, Median +60 %. ABER: Verkaufsschätzung bei seltenen Items unzuverlässig (Labor > 3× echter Sniper +45 %) – Labor allein reicht nicht",
+   "ergebnis": "Regel-Prüfer 06.12.: 50% / 90% / 48 Std.: 448 · 80% · +166 % · +71 % · -18 % · PRÜFTEIL gewählt (Lernteil-Bester) 50%/100%/72 Std.: 124 Käufe · 96% mit Gewinn · Ø +296 % · Median +108 % · schlechteste 10 % +24 % · PRÜFTEIL Vorschlag von vorhin 60%/90%/72 Std.: 238 Käufe · 95% mit Gewinn · Ø +162 % · Median +61 % · schlechteste 10 % +21 %",
    "abstand": 7,
    "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
    "wf": "Lernen bis 25.11., Prüfen danach: 230 Käufe, 93 % Gewinn, Median +60 %",

@@ -71,43 +71,47 @@ def chancen():
     kz = json.load(open(os.path.join(ORDNER, "kennzahlen.json"), encoding="utf-8"))
     stamm = json.load(open(os.path.join(ORDNER, "basis", "stamm.json"), encoding="utf-8"))
     out = []
+    # #143 (Alex 06.12. 17:07 „ja natürlich, sonst bringt mir die ntfy-Meldung nichts“): dieselben Kandidaten wie das Addon.
+    # Die alte Dip-Regel (GF.dipPruefen, 2.88) nutzt das Addon seit 2.93 nicht mehr für Kaufen – stattdessen das Kaufsignal des
+    # Prognose-Kerns (prognose.json: kauf = Grenze, ziel, menge). Grenzen wie im Addon: ab 100 Verkäufen/Tag (#92), Preis jetzt
+    # <= Grenze, Einsatz höchstens 30g, Gewinn je Karte >= 50s (sonst „unter 50s Gewinn“ ausgeblendet).
+    PG = json.load(open(os.path.join(ORDNER, "prognose.json"), encoding="utf-8")).get("items", {})
+    # Addon-Regeln, die ohne Spiel prüfbar sind (GF.kaufRegelGrund + Wächter-Blick): Mindestpreis 1s, je Stück >= 25c und
+    # >= 15 %, kein fallender Preis (tr3 <= -15 % oder 3 Tage fallend), Wächter „geflutet“ / „fällt“
+    try:
+        WB = {str(b["id"]) for b in (json.load(open(os.path.join(ORDNER, "waechter.json"), encoding="utf-8")).get("blick") or [])
+              if b.get("art") in ("flut", "faellt")}
+    except Exception:
+        WB = set()
     with open(os.path.join(ORDNER, "aktuell.csv"), encoding="utf-8") as f:
         for z in csv.DictReader(f):
-            iid = z["item_id"]; e = kz["items"].get(iid); s = stamm.get(iid)
-            if not e or not isinstance(s, dict) or s.get("k") in KEINE_STAPELWARE:
+            iid = z["item_id"]; g = PG.get(iid); s = stamm.get(iid)
+            if not g or "kauf" not in g or not isinstance(s, dict) or s.get("k") in KEINE_STAPELWARE:
+                continue
+            if (g.get("vt") or 0) < 100:
                 continue
             try:
-                p = int(z["min"]); stk = int(z["stueck"] or 0); da = int(z["stueck_bis_5pct"] or 0)   # MINDESTPREIS-OK: Kauf-Meldung: billigstes Angebot JETZT, Menge aus stueck_bis_5pct
+                p = int(z["min"]); da = int(z["stueck_bis_5pct"] or 0)   # MINDESTPREIS-OK: billigstes Angebot JETZT, Menge aus stueck_bis_5pct
             except ValueError:
                 continue
-            ms = [x for x in (e.get("m") or [])[:7] if x is not None]
-            vp, vt = e.get("vp") or 0, e.get("vt") or 0
-            if len(ms) < 2 or not vp or vt < P["minUmsatz"] or p < 100:
+            kauf_bis, ziel = int(g["kauf"]), int(g["ziel"])
+            if p < 100 or p > kauf_bis or ziel * 0.95 <= p or iid in WB:
                 continue
-            m, m0 = statistics.median(ms), (e.get("m") or [None])[0]
-            ref = vp
-            if (e.get("tr3") or 0) <= P["trendRef"] and m0 and m0 < ref:
-                ref = m0
-            kauf_bis = int(ref * (100 - P["rabatt"]) / 100)
-            dip, erh = e.get("dip") or 0, e.get("erh") or 0
-            if p > kauf_bis or dip < P["tiefs"] or erh * 100 < dip * P["erh"]:
+            stk_gw = ziel * 0.95 - p
+            if stk_gw < 25 or stk_gw < p * 0.15:
                 continue
-            sta = e.get("sta")
-            if sta and stk * 100 >= sta * P["flut"]:
+            e = kz["items"].get(iid) or {}
+            if (e.get("tr3") or 0) <= -15 or (e.get("fall") or 0) >= 3:
                 continue
-            if (e.get("fall") or 0) >= P["fall"]:
-                continue
-            ziel = min(ref, int(m * 1.15))
-            stueck = int(ziel * 0.95) - p
-            if stueck * 100 < p * P["rend"]:
-                continue
-            alt = max(1, min(int(P["max"]), int(vt * P["anteil"] / 100)))
-            menge = menge_gold(kauf_bis, vt, da, dip >= 3 and erh * 100 >= dip * 80, alt)
-            gewinn = stueck * menge
-            if gewinn < P["minGewinn"]:
+            menge = int(g.get("menge") or 0)
+            if da > 0:
+                menge = min(menge, da)
+            menge = min(menge, 300000 // p)          # höchstens 30g Einsatz
+            gewinn = int((ziel * 0.95 - p) * menge)
+            if menge <= 0 or gewinn < 5000:          # wie Addon: unter 50s Gewinn nicht zeigen
                 continue
             out.append(dict(id=iid, name=s.get("n") or iid, p=p, kauf_bis=kauf_bis, ziel=ziel, n=menge, gewinn=gewinn,
-                            rabatt=int((1 - p / ref) * 100), erh=erh, dip=dip))
+                            rabatt=int((1 - p / ziel) * 100), prognose=True))
     # Zyklus-Käufe (Alex 29.11. 20:25: „wann kommen endlich mal Zyklus-Käufe“): liegt die aktuelle Stunde (deutsche Zeit) im
     # Kauffenster eines Wächter-Zyklus und der Preis ist bis „kaufBis“, zählt das auch als Chance. Verkauf im Verkaufsfenster.
     try:
@@ -193,7 +197,7 @@ def preis(c):
     return " ".join(t)
 
 
-GRUPPEN = (("dip", "📉 DIP – unter üblichem Preis"), ("zyklus", "🔁 ZYKLUS"), ("tageshoch", "☀ TAGESHOCH"))
+GRUPPEN = (("dip", "📉 PROGNOSE – Preis kommt zurück"), ("zyklus", "🔁 ZYKLUS"), ("tageshoch", "☀ TAGESHOCH"))
 
 
 def nachricht(liste, neu, max_items=8):

@@ -76,7 +76,10 @@ for r in R:
     try: alt = (jetzt.date() - dt.date.fromisoformat(r["geprueft"])).days if r.get("geprueft") else 999
     except ValueError: alt = 999
     regeln.append({"id": r["id"], "name": r["name"], "wert": r.get("wert", ""), "geprueft": r.get("geprueft", ""), "alter": alt,
-                   "faellig": alt >= r.get("abstand", 7), "vorschlag": r.get("vorschlag", ""), "ergebnis": r.get("ergebnis", "")})
+                   "faellig": alt >= r.get("abstand", 7), "ergebnis": r.get("ergebnis", ""),
+                   # Regel 17 (Alex 06.12. 22:08): ein Vorschlag erscheint NUR mit Labor, Walk-Forward und Gegenprobe gegen echte Ergebnisse
+                   "vorschlag": r.get("vorschlag", "") if (r.get("labor") and r.get("wf") and r.get("gegenprobe")) else "",
+                   "ungeprueft": bool(r.get("vorschlag")) and not (r.get("labor") and r.get("wf") and r.get("gegenprobe"))})
 out["regeln"] = regeln
 out["gesund"] = {"gesamt": G.get("gesamt", "?"), "warn": [p["name"] + ": " + p["text"] for p in G.get("pruefungen", []) if p.get("stufe") != "ok"]}
 json.dump(out, open(os.path.join(D, "schlau.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)

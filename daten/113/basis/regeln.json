@@ -209,7 +209,10 @@
    "geprueft": "2026-12-06",
    "ergebnis": "06.12. Regel 16: von 1.621 Items sind 283 Ausrüstung (Varianten = Schein-Rabatt) und 939 ohne Stammdaten – raus; 333 Rezepte/Verbrauchbares/Verschiedenes/Handwerkswaren: Prüfteil (ab 25.11.) 60 %/90 %/72 Std. 230 Käufe, 93 % Gewinn, Median +60 %. ABER: Verkaufsschätzung bei seltenen Items unzuverlässig (Labor > 3× echter Sniper +45 %) – Labor allein reicht nicht",
    "abstand": 7,
-   "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus"
+   "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
+   "wf": "Lernen bis 25.11., Prüfen danach: 230 Käufe, 93 % Gewinn, Median +60 %",
+   "gegenprobe": "echter Sniper (gleiche Art Käufe) +45 % bei 59 Käufen – Labor > 3× zu hoch; deshalb nur Probe mit Deckel"
   }
- ]
+ ],
+ "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an"
 }

@@ -1,37 +1,22 @@
 {
-"stand": 1796599658,
-"buch_n": 1545,
-"buch_bis": 1796597098,
+"stand": 1796601280,
+"buch_n": 1549,
+"buch_bis": 1796598616,
 "quellen": {
 "dip": {
 "woche": {
-"kaeufe": 14,
+"kaeufe": 13,
 "stk": 2240,
 "rendite": 13.6,
 "verlust": 17
 },
 "vorwoche": {
-"kaeufe": 20,
+"kaeufe": 21,
 "stk": 371,
 "rendite": 16.7,
 "verlust": 0
 },
 "gebunden": 1
-},
-"unterbieter": {
-"woche": {
-"kaeufe": 8,
-"stk": 10,
-"rendite": 80.3,
-"verlust": 0
-},
-"vorwoche": {
-"kaeufe": 12,
-"stk": 1,
-"rendite": 330.8,
-"verlust": 0
-},
-"gebunden": 3
 },
 "etappen": {
 "woche": {
@@ -42,6 +27,21 @@
 },
 "gebunden": 0
 },
+"unterbieter": {
+"woche": {
+"kaeufe": 7,
+"stk": 10,
+"rendite": 80.3,
+"verlust": 0
+},
+"vorwoche": {
+"kaeufe": 13,
+"stk": 1,
+"rendite": 330.8,
+"verlust": 0
+},
+"gebunden": 2
+},
 "dunkelmond": {
 "woche": {
 "kaeufe": 16,
@@ -49,7 +49,7 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 13
+"gebunden": 12
 },
 "raid": {
 "woche": {
@@ -64,20 +64,20 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 10
+"gebunden": 9
 },
 "tageshoch": {
 "woche": {
-"kaeufe": 9,
+"kaeufe": 10,
 "stk": 1616,
 "rendite": 27.3,
 "verlust": 0
 },
-"gebunden": 0
+"gebunden": 1
 },
 "prognose": {
 "woche": {
-"kaeufe": 23,
+"kaeufe": 24,
 "stk": 2578,
 "rendite": 15.2,
 "verlust": 14
@@ -95,12 +95,12 @@
 },
 "fokus": {
 "woche": {
-"kaeufe": 19,
+"kaeufe": 21,
 "stk": 1607,
 "rendite": 13.3,
 "verlust": 2
 },
-"gebunden": 31
+"gebunden": 35
 },
 "raid-zutat": {
 "woche": {
@@ -139,7 +139,7 @@
 "rendite": 24.6,
 "verlust": 1
 },
-"gebunden": 12
+"gebunden": 11
 },
 "reset": {
 "woche": {
@@ -169,7 +169,7 @@
 "rendite": 1.0,
 "verlust": 43
 },
-"gebunden": 12
+"gebunden": 11
 },
 "vorschlag": {
 "vorwoche": {
@@ -178,7 +178,7 @@
 "rendite": 62.7,
 "verlust": 0
 },
-"gebunden": 2
+"gebunden": 1
 },
 "sniper": {
 "vorwoche": {
@@ -969,9 +969,13 @@
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-05: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-06: 21 von 23 Stunden, fehlen 2",
+"Stunden 2026-12-06: 22 von 23 Stunden, fehlen 2",
 "Regel-Prüfungen: Reihenfolge der Verkaufs-Regeln, Unterboten im AH: abbrechen & neu einstellen oder warten, Große Wand knapp unter dem Ziel: davor einsteigen? – überfällig",
-"Lua-Fehler im Spiel (24 Std.): 1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)"
+"Lua-Fehler im Spiel (24 Std.): 1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)",
+"Bestand vom PC: noch nie angekommen (Addon ≥ 3.2.7 + Ausloggen/Reload + PC an)",
+"eigene Angebote vom PC: noch nie angekommen (Addon ≥ 3.2.7 + Ausloggen/Reload + PC an)",
+"Sniper-Protokoll vom PC: noch nie angekommen (Addon ≥ 3.2.7 + Ausloggen/Reload + PC an)",
+"Vermögen-Verlauf vom PC: noch nie angekommen (Addon ≥ 3.2.7 + Ausloggen/Reload + PC an)"
 ]
 }
 }

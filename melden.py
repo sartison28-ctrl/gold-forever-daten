@@ -210,7 +210,9 @@ def nachricht(liste, neu, max_items=8):
         zeilen.append(f"{kopf} ({len(g)})")
         for x in g:
             # #140 (Alex 06.12. 10:15): nur Item + möglicher Gewinn – Preise/Mengen sind beim Einloggen eh schon anders
-            zeilen.append(f"• {'★ ' if x in neu else ''}{x['name']}  +{gk(x['gewinn'])}")
+            # #142 (Alex 06.12. 17:04): „mit wie viel g Einsatz“ – Einsatz = billigstes Angebot jetzt × Menge
+            einsatz = int(x.get("p") or x.get("kauf_bis") or 0) * int(x.get("n") or 0)
+            zeilen.append(f"• {'★ ' if x in neu else ''}{x['name']}  +{gk(x['gewinn'])} · Einsatz {gk(einsatz)}")
         zeilen.append("")
     rest = liste[max_items:]
     if rest:

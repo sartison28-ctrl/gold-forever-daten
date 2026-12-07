@@ -263,6 +263,18 @@
    "wf": "ja",
    "gegenprobe": null,
    "vorschlag": null
+  },
+  {
+   "id": "raid_fenster",
+   "name": "Raid-Fenster (Wochen-Zyklus)",
+   "wert": "Raid-Ware: Mo/Di einkaufen, Verkauf Mi–So (Mi = Tag vor dem Raid/EU-Reset), Di nur bei Preisspitze ≥ 150 % (#51)",
+   "quelle": "Addon 3.2.13 GF.raidSt/raidLaeuft (#185/#186/#188, Alex 07.12. 17:03 ja)",
+   "labor": "labor/raid_fenster.py",
+   "ergebnis": "07.12.: 108 Raid-Items, 3 Wochen (ohne echte Raids): Kauftag Mo 31 % billigster / Di Rang 2,33 am billigsten; Kauf Mo → Mi 16.11. −14,9 % · 23.11. −5,0 % · 30.11. +19,4 %; WF (So auf älteren Wochen) in Prüfwoche −3,7 Pp gegen Mi → Mi bleibt; Di-Signal Umsatz > 1,2× Mo 52 % vs. 40 % (zu schwach).",
+   "geprueft": "2026-12-07",
+   "faellig": "wöchentlich (Wochenanalyse + Regel-Prüfer); ab 14.12. erste echte Raid-Woche (Raids ab Do 10.12. 00:00)",
+   "vorschlag": "",
+   "schwaechen": "vor dem 10.12. keine Raids – misst nur das Wochenmuster; Gegenprobe an echten Raid-Verkäufen (labor/verkauf_nachher.py, Quelle raid) erst ab der ersten Raid-Woche"
   }
  ],
  "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an",

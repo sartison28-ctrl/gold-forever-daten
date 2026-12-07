@@ -2,7 +2,7 @@
 -- kaufH/verkH = billigstes/teuerstes 4-Std.-Fenster je Item (GitHub-Stundendaten 15.–23.11., p10 je Stunde relativ zum Tagesmedian, Ortszeit).
 -- Quelle: claude/wochenanalyse-2026-11-23.md + Investment Alex 23.11. (Instabiler Ausloeser). Gilt bis zur naechsten Analyse (Mo 30.11.).
 GoldForeverLernen = {stand = "2026-11-23T18:50Z", t = 1795459800, standText = "Mo 23.11.",
-waechter = { t = 1796633798, text = "07.12. 10:35" },
+waechter = { t = 1796658636, text = "07.12. 16:50" },
 regel = {
   -- 2.81 (Backtest 27.11.): Rabatt-Staffel, Preissturz bei liquiden Items = Kaufchance (Wochenanalyse stellt nach)
   kauf = { minPreis = 100, minStueck = 25, minProzent = 15, minGewinn = 10000, maxStueck = 250, maxBewaehrt = 400, trend = -15,
@@ -24,18 +24,18 @@ aenderungen = {
   { t = 1795967370, k = "dip.flut", alt = 150, neu = 175, erwartung = "Lernen +10g 91s 56c, Prüfen +4g 57s 96c, Quote 92.2 %", beleg = "Labor 29.11.", von = "Wächter" },
 },
 -- 2.81: Bericht (Waechter/Analyse) – Addon zeigt ihn einmal im Chat, /gf bericht zeigt alles
-bericht = { t = 1796633798, von = "Wächter", text = "Mo 07.12.",
-  gut = "Letzte 24 Std. 29g 39s 72c realisiert: Tageshoch 15g 89s 27c, Fokus 10g 12s 2c, Prognose 3g 38s 43c (Raid 4 Käufe, noch nichts verkauft). Jahrmarkt-Start: deine Dunkelmond-Ware ist heute rund 120g Gewinn wert",
-  schlecht = "Größte Labor-Blockade: Rabatt zum echten VK (167 Käufe, 163g 58s entgangen, Labor-Zahl zu optimistisch). Verlust: Item 6371 -2s 3c. Essenz des Feuers 5 St. unter EK",
-  tun = "GF_Start.bat + /reload, Vollscan, Top-Käufe prüfen. Dunkelmond-Ware HEUTE in Teilen einstellen (Preise seit 05 Uhr stark gestiegen, Spitze kann wieder fallen) - Liste unten. Test: Einsatz bei Top-Karten (seit 29.11.) - passt er? Vorschläge: keine geprüften (rabatt 12 ist ungeprüft) - Antwort im Chat. Dunkelmond: Dingsda, Modulator, Reparierset, Tatze, Gewichtsstein verkaufen 7.-9.12., nichts mehr kaufen",
+bericht = { t = 1796658636, von = "Wächter", text = "Mo 07.12. (2. Lauf 16:50)",
+  gut = "Letzte 24 Std. 24g 71s 37c realisiert: Tageshoch 10g 76s 77c, Fokus 10g 10s 5c, Prognose 3g 72s 34c, Zyklus 12s 22c. Seit 10:49 keine neuen Spieldaten",
+  schlecht = "Dunkelmond-Spitze ist weg: seit 05 Uhr fallen die Preise, das Angebot hat sich verdoppelt (Dingsda 34s auf 12s, 5427 St. im AH bei ca. 1000-2000 Verkäufen/Tag). Labor-Blockade: Rabatt zum echten VK (171 Käufe, 160g 38s entgangen, zu optimistisch)",
+  tun = "GF_Start.bat + /reload, Vollscan, Top-Käufe prüfen. Dunkelmond-Ware JETZT zum Marktpreis verkaufen, die Grenzen von heute früh (Dingsda nicht unter 20s) sind überholt - neue Grenzen unten. Test: Einsatz bei Top-Karten (seit 29.11.) - passt er? Vorschläge: keine geprüften (rabatt 12 ist ungeprüft) - Antwort im Chat. Dunkelmond: beim letzten Jahrmarkt lagen die Preise am Ende fast auf Normalniveau (Dingsda 15.11. 4s 49c) - nicht auf eine neue Spitze warten",
   item = {
     [7078] = "Essenz des Feuers: 5 St. (EK 1g 0s 88c), Käufer nur bis ca. 98s - halten, nicht unter EK verkaufen, nicht nachkaufen",
-    [7909] = "Aquamarin: 130 St. (EK 16s 19c), 25 % der Käufer zahlen über 17s 4c - im Tageshoch einstellen, nicht unter 17s 4c",
-    [4375] = "Dunkelmond: verkaufen 7.-9.12. ab 30s, 245 St. (EK 5s 14c, Käufer heute 34s) - in Teilen zu 50 St., nicht unter 20s",
-    [4363] = "Dunkelmond: verkaufen 7.-9.12. ab 23s, 206 St. (EK 9s 57c, Käufer heute 25s) - in Teilen, nicht unter 15s",
-    [11590] = "Dunkelmond: verkaufen 7.-9.12. ab 80s, 40 St. (EK 16s 36c, Käufer heute 89-99s) - nicht unter 40s",
-    [5134] = "Dunkelmond: verkaufen 7.-9.12. ab 9s 50c, 152 St. (EK 96c, Käufer heute 10-11s) - nicht unter 5s",
-    [3240] = "Dunkelmond: verkaufen 7.-9.12. ab 5s, 74 St. (EK 99c, Käufer heute 4-8s) - nicht unter 3s",
+    [7909] = "Aquamarin: 129 St. (EK 16s 19c), 26 % der Käufer zahlen über 17s 4c - im Tageshoch einstellen, nicht unter 17s 4c",
+    [4375] = "Dunkelmond: verkaufen jetzt ab 13s, ca. 218 St. (EK 5s 14c, Käufer zuletzt 12-14s, Angebot 5427 St.) - in Teilen, nicht unter 9s",
+    [4363] = "Dunkelmond: verkaufen jetzt ab 17s 50c, 206 St. (EK 9s 57c, Käufer zuletzt 17s) - in Teilen, nicht unter 12s",
+    [11590] = "Dunkelmond: verkaufen jetzt ab 29s 80c, ca. 35 St. (EK 16s 36c, Käufer zuletzt 29-30s) - nicht unter 20s",
+    [5134] = "Dunkelmond: verkaufen jetzt ab 5s, 152 St. (EK 96c, Käufer zuletzt 6s, Angebot 11836 St.) - nicht unter 2s",
+    [3240] = "Dunkelmond: verkaufen jetzt ab 3s 80c, 74 St. (EK 99c, Käufer zuletzt 3s) - nicht unter 1s 50c",
   },
 },
 -- s = bewaehrt | vorsicht (aus allen Geschaeften der Woche)

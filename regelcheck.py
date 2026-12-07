@@ -84,6 +84,7 @@ PRUEF = {
     "dauer": (["labor/laufzeit_anzahlung.py", "daten/113"], dauer, ""),
     "deckel_menge": (["labor/deckel_chance.py"], kurz, ""),
     "raid_fenster": (["labor/raid_fenster.py", "daten/113"], raidf, ""),
+    "kapital": (["labor/kapital.py", "zustand"], kurz, "buch"),
 }
 d = json.load(open(REG, encoding="utf-8"))
 texte, dauer = alt.get("texte", {}), {}

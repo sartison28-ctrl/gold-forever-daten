@@ -69,6 +69,20 @@ for iid, r in I.items():
     ok = sum(1 for x in r if x > 0) / len(r); avg = sum(r) / len(r)
     if ok >= 0.7 and avg > 0.05: item[str(iid)] = {"s": "bewaehrt", "n": len(r), "ok": round(ok * 100), "avg": round(avg * 100, 1)}
     elif ok < 0.5: item[str(iid)] = {"s": "vorsicht", "n": len(r), "ok": round(ok * 100), "avg": round(avg * 100, 1)}
+# #192 (Alex 07.12. 20:26): Top-Items nach Gewinn je Gold-Tag (labor/kapital.py, Grenze aus dem Register „kapital“,
+# Walk-Forward 07.12.: Top ≥ 100 %/Tag in der Prüfzeit 28,7 % gegen alle 19,2 %, n = 29). Bremser NICHT automatisch
+# (nicht prüfbar – nur Warnung im Wächter aus offener Ware).
+try:
+    import sys as _s2; _s2.path.insert(0, "labor"); import kapital as KP
+    _kr = next((x for x in R if x.get("id") == "kapital"), {})
+    _top = _kr.get("top_grenze")
+    if _top:
+        _vb = [{"t": x["t"], "art": "kauf" if x["a"] == "k" else "verk", "id": x["id"], "n": x["n"], "betrag": x["b"], "r": x["r"]} for x in buch]
+        for _iid, (_k, _rt) in KP.klassen(KP.verkaeufe(_vb), _top, None).items():
+            item.setdefault(str(_iid), {"n": 0})
+            item[str(_iid)]["kl"] = _k; item[str(_iid)]["rt"] = round(_rt, 1)
+except Exception as _e:
+    print("kapital:", _e)
 out["item"] = item
 # Regeln
 regeln = []

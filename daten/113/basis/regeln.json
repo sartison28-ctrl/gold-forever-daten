@@ -275,6 +275,22 @@
    "faellig": "wöchentlich (Wochenanalyse + Regel-Prüfer); ab 14.12. erste echte Raid-Woche (Raids ab Do 10.12. 00:00)",
    "vorschlag": "",
    "schwaechen": "vor dem 10.12. keine Raids – misst nur das Wochenmuster; Gegenprobe an echten Raid-Verkäufen (labor/verkauf_nachher.py, Quelle raid) erst ab der ersten Raid-Woche"
+  },
+  {
+   "id": "kapital",
+   "name": "Kapitalbindung: Top-Items",
+   "wert": "Top-Item = ≥ 100 % Gewinn je Gold-Tag (≥ 2 Verkaufs-Posten) → wie bewährt (mehr Menge) + in Kaufen nach oben; Bremser nur Warnung (Alex entscheidet per Knopf)",
+   "top_grenze": 100,
+   "quelle": "#192 Alex 07.12. 20:26 „direkt alles umbauen“; Addon 3.3 GF.itemUrteil",
+   "labor": "labor/kapital.py",
+   "ergebnis": "07.12.: 817 Verkaufs-Posten, WF Lernen bis 28.11. / Prüfen danach: Top ≥ 100 %/Tag in der Prüfzeit 28,7 % Gewinn je Gold-Tag gegen alle 19,2 % (n = 29) → 40 Top-Items; Bremser nicht prüfbar (danach kaum wieder gekauft, n = 1) → keine automatische Strafe.",
+   "wf": "Lernen bis 28.11. 14:19 (628 Posten), Prüfen danach (189)",
+   "gegenprobe": "Prüfzeit = echte Verkäufe aus dem Bilanz-Buch",
+   "labor_ok": true,
+   "geprueft": "2026-12-07",
+   "faellig": "wöchentlich",
+   "vorschlag": "",
+   "schwaechen": "3 Wochen Daten, Haltetage ab Kauf (nicht ab Einstellen), wenige Wiederholungen je Item"
   }
  ],
  "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an",

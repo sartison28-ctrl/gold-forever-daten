@@ -128,6 +128,14 @@ def meldungen(plan, preis, state, jetzt):
             if ab and jetzt >= ab:
                 melde(f"d:{iid}:{ab}", f"Raid läuft: {wer} jetzt einstellen{markt}",
                       gruppe="vorrat", z1=wer, z2="Raid läuft → einstellen" + (f" · jetzt {geld(p)}" if p else ""))
+        # 07.12. 22:00 (Alex, Großer Trank des Heilers 852 % vom Niveau, 600× – „da hätten alle Alarmglocken läuten müssen“):
+        # Preisspitze bei JEDER eigenen Ware (auch Raid/Event – die bekamen bisher keine Meldung): billigstes Angebot ≥ 150 % vom
+        # üblichen 7-Tage-Verkaufspreis (#51, gleiche Schwelle wie im Addon) und über EK → eigene, laute Meldung, alle 3 Std. erneut
+        if vp and p and p >= vp * 1.5 and int(p * 0.95) > ek and (not ziel or p >= ziel):
+            gew = f" · ≈ +{geld(int((p * 0.95 - ek) * (n_ges - ah_n)))}" if ek else ""
+            melde(f"s:{iid}", f"PREISSPITZE: {wer} – billigstes Angebot {geld(p)} = {int(p / vp * 100)} % vom üblichen {geld(vp)} → jetzt einstellen{gew}",
+                  3 * 3600, gruppe="spitze", z1=wer, z2=f"{int(p / vp * 100)} % vom üblichen ({geld(vp)}) · jetzt {geld(p)}{gew}")
+            continue
         # #42/#68: Ausreißer-Sperre – liegt das billigste Angebot > 130 % über dem echten 7-Tage-Verkaufspreis, ist nur das
         # Billige weggekauft (Kicherfangunterkiefer 22s64 bei echten ~13s) -> für „Ziel erreicht“ höchstens 115 % vom VK
         pz = min(p, int(vp * 1.15)) if vp and p > vp * 1.3 else p
@@ -137,7 +145,7 @@ def meldungen(plan, preis, state, jetzt):
     return nachr, neu
 
 
-GRUPPEN = (("verkauft", "💰 WAHRSCHEINLICH VERKAUFT"), ("ziel", "🎯 ZIEL ERREICHT"), ("jetzt", "⏱ JETZT IM HOCH"), ("vorrat", "📦 VORRAT – EVENT LÄUFT"), ("frist", "⌛ FRIST VORBEI"))
+GRUPPEN = (("spitze", "🚨 PREISSPITZE – JETZT VERKAUFEN"), ("verkauft", "💰 WAHRSCHEINLICH VERKAUFT"), ("ziel", "🎯 ZIEL ERREICHT"), ("jetzt", "⏱ JETZT IM HOCH"), ("vorrat", "📦 VORRAT – EVENT LÄUFT"), ("frist", "⌛ FRIST VORBEI"))
 
 
 def nachricht(nachr, stand):

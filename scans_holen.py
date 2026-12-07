@@ -246,6 +246,20 @@ EXTRA = {"B": lambda t: buch_merken(t), "S": suchen_merken, "F": fehler_merken, 
          "W": roh_merken, "E": roh_merken, "K": roh_merken, "Z": roh_merken, "M": roh_merken, "L": leiter_merken}
 
 
+TRENN = "\n<<GF>>\n"   # 07.12. (ntfy 429): PC schickt alle neuen Exporte einer Runde als EIN Paket scan_paket_<zeit>.txt
+
+
+def eintrag(art, key, roh, schon):
+    """Ein Export (V/N/B/S/F/J/A/W/E/K/Z/L/M) verarbeiten; gibt neue Zeilen zurück."""
+    if key in schon:
+        return 0
+    if art in "BSFJAWEKZLM":
+        n = EXTRA[art](roh); schon[key] = int(dt.datetime.now(dt.timezone.utc).timestamp())
+        return n
+    z = zerlegen(roh)
+    return schreiben(*z, schon) if z else 0
+
+
 def aus_ntfy(topic, schon):
     url = f"https://ntfy.sh/{topic}-scan/json?poll=1&since=12h"
     n = 0
@@ -258,20 +272,25 @@ def aus_ntfy(topic, schon):
             a = m.get("attachment") or {}
             name = a.get("name") or ""
             mt = re.match(r"scan_([VNBSFJAWEKZLM])(\d+)\.txt$", name)
-            if not mt or f"{mt.group(1)}{mt.group(2)}" in schon or not a.get("url"):
+            paket = re.match(r"scan_paket_\d+\.txt$", name)
+            if not (mt or paket) or not a.get("url") or (mt and f"{mt.group(1)}{mt.group(2)}" in schon):
                 continue
             try:
                 with urllib.request.urlopen(a["url"], timeout=60) as d:
                     roh = d.read().decode("utf-8")
-                if mt.group(1) in "BSFJAWEKZLM":
-                    n += EXTRA[mt.group(1)](roh); schon[f"{mt.group(1)}{mt.group(2)}"] = int(dt.datetime.now(dt.timezone.utc).timestamp())
-                    continue
-                z = zerlegen(roh)
             except Exception as e:  # Anhang abgelaufen o. ä.
                 print("scans: Anhang nicht abrufbar", name, e)
                 continue
-            if z:
-                n += schreiben(*z, schon)
+            teile = roh.split(TRENN) if paket else [roh]
+            for t in teile:
+                t = t.strip()
+                k = re.match(r"([VNBSFJAWEKZLM])\|(\d+)\|", t)
+                if not k:
+                    continue
+                try:
+                    n += eintrag(k.group(1), f"{k.group(1)}{k.group(2)}", t, schon)
+                except Exception as e:
+                    print("scans: Eintrag fehlerhaft", name, k.group(0), e)
     return n
 
 

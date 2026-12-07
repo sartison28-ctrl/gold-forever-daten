@@ -78,9 +78,9 @@ try:
     _top = _kr.get("top_grenze")
     if _top:
         _vb = [{"t": x["t"], "art": "kauf" if x["a"] == "k" else "verk", "id": x["id"], "n": x["n"], "betrag": x["b"], "r": x["r"]} for x in buch]
-        for _iid, (_k, _rt) in KP.klassen(KP.verkaeufe(_vb), _top, None).items():
-            item.setdefault(str(_iid), {"n": 0})
-            item[str(_iid)]["kl"] = _k; item[str(_iid)]["rt"] = round(_rt, 1)
+        # eigener Block (nicht in item: ein Eintrag ohne s würde im Addon den Bilanz-Rückweg von bewaehrtListe abschneiden)
+        out["kapital"] = {"top": _top, "item": {str(_iid): {"kl": _k, "rt": round(_rt, 1)}
+                          for _iid, (_k, _rt) in KP.klassen(KP.verkaeufe(_vb), _top, None).items()}}
 except Exception as _e:
     print("kapital:", _e)
 out["item"] = item

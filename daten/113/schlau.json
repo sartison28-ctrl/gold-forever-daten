@@ -1,5 +1,5 @@
 {
-"stand": 1796674869,
+"stand": 1796676520,
 "buch_n": 1565,
 "buch_bis": 1796636181,
 "quellen": {
@@ -1191,6 +1191,17 @@
 "ergebnis": "07.12.: 817 Verkaufs-Posten, WF Lernen bis 28.11. / Prüfen danach: Top ≥ 100 %/Tag in der Prüfzeit 28,7 % Gewinn je Gold-Tag gegen alle 19,2 % (n = 29) → 40 Top-Items; Bremser nicht prüfbar (danach kaum wieder gekauft, n = 1) → keine automatische Strafe. · Nachprobe 07.12. 20:50 mit frischer SV (20:26, 847 Posten): Top ≥ 100 %/Tag Prüfzeit 20,7 % gegen alle 18,6 % (n = 31) – Vorsprung deutlich kleiner (vorher 28,7/19,2) → knapp; Wochenlauf prüft nach, bei Abstand < 1 Punkt Marke aus.",
 "vorschlag": "",
 "ungeprueft": false
+},
+{
+"id": "flut_frueh",
+"name": "Flut-Frühwarnung: neuer Nachschub (neu_stueck) gegen Tagesabsatz",
+"wert": "keine",
+"geprueft": "2026-12-07",
+"alter": 0,
+"faellig": false,
+"ergebnis": "Wächter 07.12.: 535.941 Item-Stunden (≥ 30 Verk./Tag). neu_stueck in einer Stunde ≥ 1× Tagesabsatz → 53 % fallen ≥ 8 % in 24 Std. (Median −9,9 %), ≥ 2× → 62 % (−17,6 %), Rest 29–30 % (±0). neu/Angebot ≥ 50 % → 43 % (−4,0 %). Umsteller kaum Signal (≥ 30 %: 37 % gegen 30 %).",
+"vorschlag": "",
+"ungeprueft": false
 }
 ],
 "verkauf_nachher": {
@@ -1240,7 +1251,7 @@
 "verkaeufe": 7,
 "zu_billig_proz": 0,
 "liegen_proz": 0.0,
-"netto_proz": -19.0
+"netto_proz": -19.1
 },
 "raid": {
 "verkaeufe": 5,
@@ -1263,8 +1274,8 @@
 "tageshoch": {
 "verkaeufe": 7,
 "zu_billig_proz": 14,
-"liegen_proz": 4.2,
-"netto_proz": -8.4
+"liegen_proz": 4.0,
+"netto_proz": -8.7
 },
 "hand": {
 "verkaeufe": 4,
@@ -1276,7 +1287,7 @@
 "verkaeufe": 17,
 "zu_billig_proz": 6,
 "liegen_proz": 2.4,
-"netto_proz": -7.3
+"netto_proz": -7.1
 },
 "raid-zutat": {
 "verkaeufe": 1,
@@ -1289,7 +1300,7 @@
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-06: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-07: 17 von 19 Stunden, fehlen 3",
+"Stunden 2026-12-07: 17 von 20 Stunden, fehlen 3",
 "Lua-Fehler im Spiel (24 Std.): 9: Vermögen-Einbruch: 188g -> 133g (Ware 84g, AH 78g, Items 19, ohne Wert 0, Live 1827)"
 ]
 }

@@ -2,7 +2,7 @@
 -- kaufH/verkH = billigstes/teuerstes 4-Std.-Fenster je Item (GitHub-Stundendaten 15.–23.11., p10 je Stunde relativ zum Tagesmedian, Ortszeit).
 -- Quelle: claude/wochenanalyse-2026-11-23.md + Investment Alex 23.11. (Instabiler Ausloeser). Gilt bis zur naechsten Analyse (Mo 30.11.).
 GoldForeverLernen = {stand = "2026-11-23T18:50Z", t = 1795459800, standText = "Mo 23.11.",
-waechter = { t = 1796075611, text = "30.11. 22:55" },
+waechter = { t = 1796633798, text = "07.12. 10:35" },
 regel = {
   -- 2.81 (Backtest 27.11.): Rabatt-Staffel, Preissturz bei liquiden Items = Kaufchance (Wochenanalyse stellt nach)
   kauf = { minPreis = 100, minStueck = 25, minProzent = 15, minGewinn = 10000, maxStueck = 250, maxBewaehrt = 400, trend = -15,
@@ -24,16 +24,18 @@ aenderungen = {
   { t = 1795967370, k = "dip.flut", alt = 150, neu = 175, erwartung = "Lernen +10g 91s 56c, Prüfen +4g 57s 96c, Quote 92.2 %", beleg = "Labor 29.11.", von = "Wächter" },
 },
 -- 2.81: Bericht (Waechter/Analyse) – Addon zeigt ihn einmal im Chat, /gf bericht zeigt alles
-bericht = { t = 1796076327, von = "Wochenanalyse", text = "Mo 30.11.",
-  gut = "Woche 62g 5s realisiert (Flip 18g 14s, Sniper 12g 16s, eigene Ware 11g 18s, Dip 10g 60s, Invest 5g 52s); Dip 22/22 und Flip 32/34 mit Gewinn; 2.89-Käufe: alle 6 fertig verkauften mit Gewinn",
-  schlecht = "Zyklus-Kauf Essenz des Feuers 14 Stk. liegt unter Einkauf (-63s); Instabiler Auslöser nur 10/15 mit Gewinn; 35 von 48 Vorschlägen nicht gekauft, obwohl der Preis danach stieg",
-  tun = "Vorschläge W1-W8 im Chat beantworten (z. B. ja W1, W2) - ohne Antwort bleibt alles; Ware unten einstellen, nicht nachkaufen",
+bericht = { t = 1796633798, von = "Wächter", text = "Mo 07.12.",
+  gut = "Letzte 24 Std. 29g 39s 72c realisiert: Tageshoch 15g 89s 27c, Fokus 10g 12s 2c, Prognose 3g 38s 43c (Raid 4 Käufe, noch nichts verkauft). Jahrmarkt-Start: deine Dunkelmond-Ware ist heute rund 120g Gewinn wert",
+  schlecht = "Größte Labor-Blockade: Rabatt zum echten VK (167 Käufe, 163g 58s entgangen, Labor-Zahl zu optimistisch). Verlust: Item 6371 -2s 3c. Essenz des Feuers 5 St. unter EK",
+  tun = "GF_Start.bat + /reload, Vollscan, Top-Käufe prüfen. Dunkelmond-Ware HEUTE in Teilen einstellen (Preise seit 05 Uhr stark gestiegen, Spitze kann wieder fallen) - Liste unten. Test: Einsatz bei Top-Karten (seit 29.11.) - passt er? Vorschläge: keine geprüften (rabatt 12 ist ungeprüft) - Antwort im Chat. Dunkelmond: Dingsda, Modulator, Reparierset, Tatze, Gewichtsstein verkaufen 7.-9.12., nichts mehr kaufen",
   item = {
-    [13724] = "Angereicherter Manakeks: 184 Stk. im AH zu 13s 51c - so lassen, nicht unter 12s 9c (Einkauf 11s 48c), Ziel 16s 83c ist zu hoch",
-    [7078] = "Essenz des Feuers: 14 Stk. (Zyklus, gekauft 1g 4s 99c), Markt 1g 5s 75c - halten bis Preis über 1g 10s 52c, nicht nachkaufen",
-    [249429] = "Makellose Schuppe: 30 Stk. (gekauft 14s 99c), Markt 13s 97c - halten, Gewinnschwelle 15s 78c",
-    [10514] = "Mithrilschrapnellbombe: 122 Stk. im AH zu 14s 96c - Ziel war 9s 89c, bei Bedarf bis 9s 50c senken (Einkauf 7s 99c)",
-    [8394] = "Basiliskengehirn: 26 Stk. im AH zu 1g 53s 7c - über 115 % vom Wochenpreis (1g 17s 85c) - wenn es nicht weggeht, auf höchstens 1g 35s senken, nicht unter 95s 3c",
+    [7078] = "Essenz des Feuers: 5 St. (EK 1g 0s 88c), Käufer nur bis ca. 98s - halten, nicht unter EK verkaufen, nicht nachkaufen",
+    [7909] = "Aquamarin: 130 St. (EK 16s 19c), 25 % der Käufer zahlen über 17s 4c - im Tageshoch einstellen, nicht unter 17s 4c",
+    [4375] = "Dunkelmond: verkaufen 7.-9.12. ab 30s, 245 St. (EK 5s 14c, Käufer heute 34s) - in Teilen zu 50 St., nicht unter 20s",
+    [4363] = "Dunkelmond: verkaufen 7.-9.12. ab 23s, 206 St. (EK 9s 57c, Käufer heute 25s) - in Teilen, nicht unter 15s",
+    [11590] = "Dunkelmond: verkaufen 7.-9.12. ab 80s, 40 St. (EK 16s 36c, Käufer heute 89-99s) - nicht unter 40s",
+    [5134] = "Dunkelmond: verkaufen 7.-9.12. ab 9s 50c, 152 St. (EK 96c, Käufer heute 10-11s) - nicht unter 5s",
+    [3240] = "Dunkelmond: verkaufen 7.-9.12. ab 5s, 74 St. (EK 99c, Käufer heute 4-8s) - nicht unter 3s",
   },
 },
 -- s = bewaehrt | vorsicht (aus allen Geschaeften der Woche)

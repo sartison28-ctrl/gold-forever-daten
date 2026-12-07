@@ -139,15 +139,19 @@ def ja_merken(text):
         return 0
     pfad = os.path.join(ORDNER, "basis", "regeln.json")
     d = json.load(open(pfad, encoding="utf-8"))
-    ja = {}
+    ja, nein = {}, {}
     for e in teile[3].split(";"):
         f = e.split(":")
-        if len(f) == 2 and f[1].isdigit():
-            ja[f[0]] = dt.datetime.fromtimestamp(int(f[1]), dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        if len(f) >= 2 and f[1].isdigit():
+            zeit = dt.datetime.fromtimestamp(int(f[1]), dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            # 3.2.11 (#167): Nein aus dem Addon kommt als „id:zeit:n“
+            (nein if len(f) >= 3 and f[2] == "n" else ja)[f[0]] = zeit
     n = 0
     for r in d.get("regeln", []):
         if r["id"] in ja and r.get("vorschlag") and r.get("ja") != ja[r["id"]]:
-            r["ja"] = ja[r["id"]]; n += 1
+            r["ja"] = ja[r["id"]]; r.pop("nein", None); n += 1
+        if r["id"] in nein and r.get("vorschlag") and r.get("nein") != nein[r["id"]] and not r.get("ja"):
+            r["nein"] = nein[r["id"]]; n += 1
     if n:
         json.dump(d, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return n

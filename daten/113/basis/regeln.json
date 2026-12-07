@@ -144,7 +144,14 @@
    "abstand": 7,
    "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +20 % nach Gebühr (Walk-Forward-Wahl; +15 % fast gleich). Wirkung neuere Käufe +19,9g/2 Wochen laut Labor, real eher ~+14g (Gegenprobe −30 %). Schwächen: „unbekannt“ genähert (< 2 frühere Käufe), frei werdendes Gold nicht eingerechnet",
    "wf": "Gewählt auf 202 älteren Käufen (bis 23.11.): +20 % · geprüft auf 102 neueren: +20 % +81,3g gegen +5 % +61,4g (ohne +76,6g)",
-   "gegenprobe": "28 unbekannte Käufe seit 30.11.: echt +24,1g, Modell +5 % +31,5g → Labor ~30 % zu optimistisch; Reihenfolge (+15/+20 % ≥ ohne > +5 %) unverändert"
+   "gegenprobe": "28 unbekannte Käufe seit 30.11.: echt +24,1g, Modell +5 % +31,5g → Labor ~30 % zu optimistisch; Reihenfolge (+15/+20 % ≥ ohne > +5 %) unverändert",
+   "vorschlag_daten": {
+    "alt": "unbekannte Items ab +5 % nach Gebühr verkaufen",
+    "neu": "ab +20 % nach Gebühr (+15 % fast gleich gut)",
+    "warum": "Walk-Forward: gewählt auf 202 älteren Käufen, geprüft auf 102 neueren: +20 % brachte +81,3g, +5 % nur +61,4g",
+    "erwartet": "+19,9g je 2 Wochen laut Labor, real eher ~+14g (Gegenprobe: Labor ~30 % zu optimistisch)",
+    "schwaechen": "„unbekannt“ nur genähert (< 2 frühere Käufe); frei werdendes Gold nicht eingerechnet"
+   }
   },
   {
    "id": "sniper",
@@ -213,7 +220,14 @@
    "abstand": 7,
    "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
    "wf": "Lernen bis 25.11., Prüfen danach: 230 Käufe, 93 % Gewinn, Median +60 %",
-   "gegenprobe": "echter Sniper (gleiche Art Käufe) +45 % bei 59 Käufen – Labor > 3× zu hoch; deshalb nur Probe mit Deckel"
+   "gegenprobe": "echter Sniper (gleiche Art Käufe) +45 % bei 59 Käufen – Labor > 3× zu hoch; deshalb nur Probe mit Deckel",
+   "vorschlag_daten": {
+    "alt": "keine Kauf-Regel für teure Einzelstücke",
+    "neu": "Probe: Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., max. 3 Käufe/Tag à ≤ 5 % vom Gold",
+    "warum": "Walk-Forward (Lernen bis 25.11., Prüfen danach): 230 Käufe, 93 % mit Gewinn, Median +60 %",
+    "erwartet": "echte vergleichbare Sniper-Käufe: +45 % bei 59 Käufen – Auswertung nach 20 Probe-Käufen",
+    "schwaechen": "Labor > 3× zu optimistisch gegenüber echten Käufen – deshalb nur Probe mit Deckel"
+   }
   },
   {
    "id": "abbrechen",
@@ -251,5 +265,6 @@
    "vorschlag": null
   }
  ],
- "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an"
+ "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an",
+ "_vorschlag_daten": "3.2.11 (#167): optional je Regel „vorschlag_daten“ = {alt, neu, warum, erwartet, schwaechen} (kurze Texte mit Zahlen) – das Addon zeigt sie auf der Vorschlags-Karte (Was alt → neu · Warum · Erwartet ± Spanne · Schwächen). Fehlt es, zeigt das Addon wert → vorschlag und ergebnis. Nein aus dem Addon steht unter „nein“."
 }

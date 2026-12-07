@@ -80,6 +80,13 @@ for r in R:
                    # Regel 17 (Alex 06.12. 22:08): ein Vorschlag erscheint NUR mit Labor, Walk-Forward und Gegenprobe gegen echte Ergebnisse
                    "vorschlag": r.get("vorschlag", "") if (r.get("labor") and r.get("wf") and r.get("gegenprobe")) else "",
                    "ungeprueft": bool(r.get("vorschlag")) and not (r.get("labor") and r.get("wf") and r.get("gegenprobe"))})
+    # 3.2.11 (#167): Vorschlag als Datensatz fürs Addon (Ja/Nein-Knöpfe) – nur bei geprüftem Vorschlag (Regel 17)
+    if regeln[-1]["vorschlag"]:
+        v = r.get("vorschlag_daten") or {}
+        regeln[-1].update({k: str(v[k])[:400] for k in ("alt", "neu", "warum", "erwartet", "schwaechen") if v.get(k)})
+        regeln[-1]["pruef"] = {"labor": bool(r.get("labor")), "wf": bool(r.get("wf")), "gegenprobe": bool(r.get("gegenprobe"))}
+        for k in ("ja", "nein"):
+            if r.get(k): regeln[-1][k] = r[k]
 out["regeln"] = regeln
 out["gesund"] = {"gesamt": G.get("gesamt", "?"), "warn": [p["name"] + ": " + p["text"] for p in G.get("pruefungen", []) if p.get("stufe") != "ok"]}
 json.dump(out, open(os.path.join(D, "schlau.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)

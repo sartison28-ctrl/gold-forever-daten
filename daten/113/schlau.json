@@ -1,19 +1,19 @@
 {
-"stand": 1796639324,
+"stand": 1796641196,
 "buch_n": 1549,
 "buch_bis": 1796598616,
 "quellen": {
 "dip": {
 "woche": {
-"kaeufe": 10,
-"stk": 2149,
-"rendite": 13.6,
-"verlust": 17
+"kaeufe": 8,
+"stk": 1940,
+"rendite": 11.1,
+"verlust": 19
 },
 "vorwoche": {
-"kaeufe": 24,
-"stk": 462,
-"rendite": 14.9,
+"kaeufe": 26,
+"stk": 671,
+"rendite": 19.8,
 "verlust": 0
 },
 "gebunden": 1
@@ -144,14 +144,14 @@
 "handkauf": {
 "woche": {
 "kaeufe": 0,
-"stk": 2,
+"stk": 1,
 "rendite": 49.7,
 "verlust": 0
 },
 "vorwoche": {
 "kaeufe": 53,
-"stk": 95,
-"rendite": 1.9,
+"stk": 96,
+"rendite": 3.1,
 "verlust": 42
 },
 "gebunden": 11
@@ -201,8 +201,8 @@
 "vorschlag": {
 "vorwoche": {
 "kaeufe": 0,
-"stk": 22,
-"rendite": 62.7,
+"stk": 21,
+"rendite": 62.0,
 "verlust": 0
 },
 "gebunden": 1
@@ -996,11 +996,103 @@
 "ungeprueft": false
 }
 ],
+"verkauf_nachher": {
+"unbekannt": {
+"verkaeufe": 21,
+"zu_billig_proz": 19,
+"liegen_proz": 1.5,
+"netto_proz": -9.2
+},
+"gesamt": {
+"verkaeufe": 132,
+"zu_billig_proz": 23,
+"liegen_proz": 8.0,
+"netto_proz": 0.5
+},
+"dip": {
+"verkaeufe": 30,
+"zu_billig_proz": 13,
+"liegen_proz": 5.5,
+"netto_proz": -0.0
+},
+"handkauf": {
+"verkaeufe": 1,
+"zu_billig_proz": 0,
+"liegen_proz": 0.1,
+"netto_proz": 0.1
+},
+"kaufplan": {
+"verkaeufe": 3,
+"zu_billig_proz": 67,
+"liegen_proz": 4.0,
+"netto_proz": 0.8
+},
+"etappen": {
+"verkaeufe": 3,
+"zu_billig_proz": 33,
+"liegen_proz": 19.7,
+"netto_proz": 17.3
+},
+"reset": {
+"verkaeufe": 2,
+"zu_billig_proz": 50,
+"liegen_proz": 8.7,
+"netto_proz": 8.2
+},
+"zyklus": {
+"verkaeufe": 6,
+"zu_billig_proz": 0,
+"liegen_proz": 0.0,
+"netto_proz": -19.2
+},
+"raid": {
+"verkaeufe": 5,
+"zu_billig_proz": 0,
+"liegen_proz": 2.7,
+"netto_proz": -5.4
+},
+"prognose": {
+"verkaeufe": 31,
+"zu_billig_proz": 39,
+"liegen_proz": 22.4,
+"netto_proz": 19.7
+},
+"unterbieter": {
+"verkaeufe": 6,
+"zu_billig_proz": 83,
+"liegen_proz": 58.5,
+"netto_proz": 57.5
+},
+"tageshoch": {
+"verkaeufe": 6,
+"zu_billig_proz": 17,
+"liegen_proz": 5.3,
+"netto_proz": -7.7
+},
+"hand": {
+"verkaeufe": 4,
+"zu_billig_proz": 0,
+"liegen_proz": 0.0,
+"netto_proz": -21.6
+},
+"fokus": {
+"verkaeufe": 13,
+"zu_billig_proz": 0,
+"liegen_proz": 0.7,
+"netto_proz": -5.5
+},
+"raid-zutat": {
+"verkaeufe": 1,
+"zu_billig_proz": 0,
+"liegen_proz": 0.0,
+"netto_proz": -12.3
+}
+},
 "gesund": {
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-06: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-07: 8 von 9 Stunden, fehlen 2",
+"Stunden 2026-12-07: 9 von 10 Stunden, fehlen 2",
 "Lua-Fehler im Spiel (24 Std.): 1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)"
 ]
 }

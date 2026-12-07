@@ -1,5 +1,8 @@
 name: Auktionshaus sammeln
 
+# #195 (Alex 07.12. 22:22): öffentlich nur noch Preise sammeln (Blizzard-AH-Daten, Kennzahlen, GoldForever_Realm.lua, Stammdaten).
+# Alles Private (Spieldaten, Lernen, Prognose, Datendatei, Labore, Regeln, Handy-Meldungen) läuft im privaten Repo gold-forever-kern.
+
 on:
   schedule:
     - cron: "37 * * * *"   # Minute 37 UTC (Blizzard aktualisiert ca. Minute 19)
@@ -44,14 +47,6 @@ jobs:
       - name: Kennzahlen
         run: python kennzahlen.py
 
-      # Prognose-Kern (#44/#45): robuster Preis, Schwankung, Erholung, Regime, Handelsplan je Item → daten/113/prognose.json
-      # (fließt in die Datendatei; das Addon nutzt es erst nach dem Umschalten). Fehler stoppen nie.
-      - name: Prognose
-        continue-on-error: true
-        run: |
-          pip install -q numpy
-          python prognose.py daten/113 --json daten/113/prognose.json
-
       # Stammdaten (Name, Warenklasse) je Item – für Namen und Markt-Segmente des Wächters; Fehler stoppen nie
       - name: Stammdaten
         continue-on-error: true
@@ -59,56 +54,6 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python stammdaten.py
-
-      # #150 Schlaues System (Alex 06.12. 21:07): echter Gewinn je Quelle, bewährt/Vorsicht, Regel-Register -> schlau.json
-      - name: Lernen
-        continue-on-error: true
-        run: python lernen.py
-
-      # Regel-Prüfer läuft seit #160 im eigenen Workflow regelcheck.yml (täglich 03:17 UTC)
-
-      # Datendatei fürs Addon (ersetzt TSM/gf_addon.py auf dem PC): Zeitfenster, Tagesprofil, Raid-Katalog, Events
-      - name: Datendatei
-        run: python datendatei.py
-
-      # Regel 14 (Alex 06.12. 21:00): Gesundheits-Check aller Sammlungen -> daten/113/gesundheit.json (Wächter liest es zuerst)
-      - name: Datencheck
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python datencheck.py
-
-      # Handy-Meldung bei neuen Kaufchancen (Dip-Regel des Addons) über ntfy.sh – ohne Secret NTFY_TOPIC nur Log
-      - name: Melden
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python melden.py
-
-      # Handy-Meldung, wann verkauft werden soll (#66/#67): Plan kommt vom PC über ntfy (<NTFY_TOPIC>-plan), liegt im Zustand
-      - name: Verkaufen
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python verkaufen.py
-
-      # Eigene Scans aus dem Spiel (Vollscan + Sniper-Stunden, #86): PC lädt sie als Anhang an <NTFY_TOPIC>-scan hoch,
-      # hier nach daten/113/scans/ – Grundlage, damit der Prognose-Kern sie nutzen kann. Fehler stoppen nie.
-      - name: Scans holen
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python scans_holen.py
-
-      # Labor (Prüfstand) im Hintergrund, alle 3 Std. (Alex 30.11. 01:39: „Labor immer im Hintergrund → Wächter“) –
-      # misst die Kaufregel des Addons auf echten Daten, Ergebnis daten/113/labor/labor.md + labor.json; Fehler stoppen nie
-      - name: Labor
-        continue-on-error: true
-        run: |
-          if [ $(( 10#$(date -u +%H) % 3 )) -eq 0 ]; then
-            pip install -q numpy
-            python labor/labor.py daten/113 daten/113/GoldForever_Lernen.lua --aus daten/113/labor
-          else echo "Labor nur alle 3 Std."; fi
 
       - name: Zustand sichern
         if: always()

@@ -88,6 +88,16 @@ for r in R:
         for k in ("ja", "nein"):
             if r.get(k): regeln[-1][k] = r[k]
 out["regeln"] = regeln
+# #184 (Alex 07.12. 11:42): Verkauf vs. Markt danach – öffentlich nur Prozente/Zählungen, Gold-Beträge privat in zustand/
+try:
+    import sys as _sys; _sys.path.insert(0, "labor"); import verkauf_nachher as VN
+    _vb = [{"t": x["t"], "art": "kauf" if x["a"] == "k" else "verk", "id": x["id"], "n": x["n"], "betrag": x["b"], "r": x["r"]} for x in buch]
+    _F = VN.berechnen(_vb, D, 7, T); _Z = VN.zusammenfassen(_F)
+    out["verkauf_nachher"] = {k: {kk: v[kk] for kk in ("verkaeufe", "zu_billig_proz", "liegen_proz", "netto_proz")} for k, v in _Z.items()}
+    if os.path.isdir("zustand"):
+        json.dump({"stand": int(T), "tage": 7, "zusammen": _Z, "faelle": _F}, open(os.path.join("zustand", "eigen_verkauf_nachher.json"), "w", encoding="utf-8"), ensure_ascii=False)
+except Exception as _e:
+    print("verkauf_nachher:", _e)
 out["gesund"] = {"gesamt": G.get("gesamt", "?"), "warn": [p["name"] + ": " + p["text"] for p in G.get("pruefungen", []) if p.get("stufe") != "ok"]}
 json.dump(out, open(os.path.join(D, "schlau.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 f = sum(1 for r in regeln if r["faellig"])

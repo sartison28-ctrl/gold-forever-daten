@@ -77,6 +77,7 @@ PRUEF = {
     "dip": (["labor/labor.py", "daten/113", "--aus", "/tmp/labor_rc"], dip, ""),
     "kauf_regel": (["labor/walkforward.py", "daten/113"], kurz, ""),
     "dauer": (["labor/laufzeit_anzahlung.py", "daten/113"], dauer, ""),
+    "deckel_menge": (["labor/deckel_chance.py"], kurz, ""),
 }
 d = json.load(open(REG, encoding="utf-8"))
 texte, dauer = alt.get("texte", {}), {}

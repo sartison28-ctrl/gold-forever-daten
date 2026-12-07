@@ -236,6 +236,19 @@
    "ergebnis": "Regel-Prüfer 07.12.: Walk-Forward: Lernen 2026-12-01–2026-12-02, Prüfen 2026-12-03–2026-12-05: B (vor die Wand) in 8 von 9 Gruppen gewählt, im Prüfteil +4.1 Prozentpunkte je Fall gegen „immer zum Ziel“ (37355 Fälle) · Gesamt 55904 Fälle: Erlös 48 Std. zum Ziel 75 %, vor der Wand 79 % (in % vom Ziel-Erlös) · Schwächen: „an der Reihe“ ist optimistisch (Käufer nicht garantiert); nur 6 Tage Leitern; Ziel hier = 7-Tage-VK ",
    "abstand": 7,
    "vorschlag": ""
+  },
+  {
+   "id": "deckel_menge",
+   "name": "Ausreißer-Deckel je Menge (Deckel / Mitte / Markt)",
+   "seit": "2026-12-07",
+   "quelle": "#173 Alex 07.12. 09:19 Trank des Zauberschlags 3s82 statt 4s99",
+   "labor": "labor/deckel_chance.py",
+   "geprueft": "2026-12-07",
+   "faellig_tage": 7,
+   "ergebnis": "Menge 40 % Tagesabsatz: Deckel bester Weg (150–200 %: D 91 %, Mitte 85 %, Markt 56 % in 48 Std.); Menge 10 %: Mitte besser (150–200 %: 108 % vs D 98 %). WF +9,1 Pp nur für ≥200 %/kleine Menge. Gegenprobe (E|) fehlt → ungeprüft",
+   "wf": "ja",
+   "gegenprobe": null,
+   "vorschlag": null
   }
  ],
  "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an"

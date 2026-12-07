@@ -1,7 +1,7 @@
 {
-"stand": 1796643757,
-"buch_n": 1549,
-"buch_bis": 1796598616,
+"stand": 1796645411,
+"buch_n": 1565,
+"buch_bis": 1796636181,
 "quellen": {
 "dip": {
 "woche": {
@@ -53,7 +53,7 @@
 },
 "raid": {
 "woche": {
-"kaeufe": 12,
+"kaeufe": 14,
 "stk": 845,
 "rendite": 110.5,
 "verlust": 0
@@ -64,25 +64,25 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 9
+"gebunden": 13
 },
 "tageshoch": {
 "woche": {
-"kaeufe": 10,
-"stk": 1616,
-"rendite": 27.3,
+"kaeufe": 11,
+"stk": 1623,
+"rendite": 33.7,
 "verlust": 0
 },
-"gebunden": 1
+"gebunden": 0
 },
 "prognose": {
 "woche": {
-"kaeufe": 24,
-"stk": 2578,
-"rendite": 15.2,
+"kaeufe": 27,
+"stk": 2651,
+"rendite": 15.0,
 "verlust": 14
 },
-"gebunden": 8
+"gebunden": 12
 },
 "hand": {
 "woche": {
@@ -96,11 +96,11 @@
 "fokus": {
 "woche": {
 "kaeufe": 21,
-"stk": 1607,
-"rendite": 13.3,
+"stk": 1793,
+"rendite": 17.0,
 "verlust": 2
 },
-"gebunden": 35
+"gebunden": 30
 },
 "raid-zutat": {
 "woche": {
@@ -114,8 +114,8 @@
 "zyklus": {
 "woche": {
 "kaeufe": 4,
-"stk": 352,
-"rendite": 23.5,
+"stk": 366,
+"rendite": 22.6,
 "verlust": 0
 },
 "vorwoche": {
@@ -124,7 +124,7 @@
 "rendite": null,
 "verlust": null
 },
-"gebunden": 3
+"gebunden": 2
 },
 "kaufplan": {
 "woche": {
@@ -140,6 +140,21 @@
 "verlust": 1
 },
 "gebunden": 11
+},
+"sniper": {
+"woche": {
+"kaeufe": 1,
+"stk": 0,
+"rendite": null,
+"verlust": null
+},
+"vorwoche": {
+"kaeufe": 59,
+"stk": 967,
+"rendite": 45.5,
+"verlust": 0
+},
+"gebunden": 0
 },
 "handkauf": {
 "woche": {
@@ -167,15 +182,6 @@
 "kaeufe": 3,
 "stk": 179,
 "rendite": 35.3,
-"verlust": 0
-},
-"gebunden": 0
-},
-"sniper": {
-"vorwoche": {
-"kaeufe": 59,
-"stk": 967,
-"rendite": 45.5,
 "verlust": 0
 },
 "gebunden": 0
@@ -244,6 +250,12 @@
 "n": 2,
 "ok": 100,
 "avg": 148.4
+},
+"15408": {
+"s": "bewaehrt",
+"n": 4,
+"ok": 75,
+"avg": 7.3
 },
 "249427": {
 "s": "bewaehrt",
@@ -427,9 +439,9 @@
 },
 "3358": {
 "s": "bewaehrt",
-"n": 4,
+"n": 5,
 "ok": 100,
-"avg": 17.9
+"avg": 32.3
 },
 "248686": {
 "s": "bewaehrt",
@@ -481,9 +493,9 @@
 },
 "7909": {
 "s": "bewaehrt",
-"n": 2,
-"ok": 100,
-"avg": 12.5
+"n": 4,
+"ok": 75,
+"avg": 5.0
 },
 "264085": {
 "s": "bewaehrt",
@@ -589,9 +601,9 @@
 },
 "2674": {
 "s": "bewaehrt",
-"n": 2,
+"n": 3,
 "ok": 100,
-"avg": 7.7
+"avg": 9.0
 },
 "281018": {
 "s": "bewaehrt",
@@ -718,6 +730,12 @@
 "n": 2,
 "ok": 100,
 "avg": 30.0
+},
+"250933": {
+"s": "bewaehrt",
+"n": 2,
+"ok": 100,
+"avg": 126.3
 },
 "3182": {
 "s": "bewaehrt",
@@ -1004,10 +1022,10 @@
 "netto_proz": -9.2
 },
 "gesamt": {
-"verkaeufe": 132,
+"verkaeufe": 141,
 "zu_billig_proz": 23,
 "liegen_proz": 8.0,
-"netto_proz": 0.7
+"netto_proz": -0.1
 },
 "dip": {
 "verkaeufe": 30,
@@ -1040,10 +1058,10 @@
 "netto_proz": 8.2
 },
 "zyklus": {
-"verkaeufe": 6,
+"verkaeufe": 7,
 "zu_billig_proz": 0,
 "liegen_proz": 0.0,
-"netto_proz": -19.2
+"netto_proz": -18.4
 },
 "raid": {
 "verkaeufe": 5,
@@ -1052,10 +1070,10 @@
 "netto_proz": -5.4
 },
 "prognose": {
-"verkaeufe": 31,
-"zu_billig_proz": 39,
-"liegen_proz": 22.4,
-"netto_proz": 19.7
+"verkaeufe": 34,
+"zu_billig_proz": 41,
+"liegen_proz": 22.2,
+"netto_proz": 19.6
 },
 "unterbieter": {
 "verkaeufe": 6,
@@ -1064,10 +1082,10 @@
 "netto_proz": 57.5
 },
 "tageshoch": {
-"verkaeufe": 6,
-"zu_billig_proz": 17,
-"liegen_proz": 5.3,
-"netto_proz": -7.1
+"verkaeufe": 7,
+"zu_billig_proz": 14,
+"liegen_proz": 4.8,
+"netto_proz": -8.6
 },
 "hand": {
 "verkaeufe": 4,
@@ -1076,10 +1094,10 @@
 "netto_proz": -21.6
 },
 "fokus": {
-"verkaeufe": 13,
-"zu_billig_proz": 0,
-"liegen_proz": 0.9,
-"netto_proz": -5.2
+"verkaeufe": 17,
+"zu_billig_proz": 6,
+"liegen_proz": 1.5,
+"netto_proz": -8.1
 },
 "raid-zutat": {
 "verkaeufe": 1,

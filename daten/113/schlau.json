@@ -1,5 +1,5 @@
 {
-"stand": 1796658503,
+"stand": 1796662311,
 "buch_n": 1565,
 "buch_bis": 1796636181,
 "quellen": {
@@ -207,8 +207,8 @@
 "vorschlag": {
 "vorwoche": {
 "kaeufe": 0,
-"stk": 21,
-"rendite": 62.0,
+"stk": 18,
+"rendite": 50.2,
 "verlust": 0
 },
 "gebunden": 1
@@ -1012,6 +1012,17 @@
 "ergebnis": "Menge 40 % Tagesabsatz: Deckel bester Weg (150–200 %: D 91 %, Mitte 85 %, Markt 56 % in 48 Std.); Menge 10 %: Mitte besser (150–200 %: 108 % vs D 98 %). WF +9,1 Pp nur für ≥200 %/kleine Menge. Gegenprobe (E|) fehlt → ungeprüft",
 "vorschlag": "",
 "ungeprueft": false
+},
+{
+"id": "raid_fenster",
+"name": "Raid-Fenster (Wochen-Zyklus)",
+"wert": "Raid-Ware: Mo/Di einkaufen, Verkauf Mi–So (Mi = Tag vor dem Raid/EU-Reset), Di nur bei Preisspitze ≥ 150 % (#51)",
+"geprueft": "2026-12-07",
+"alter": 0,
+"faellig": false,
+"ergebnis": "07.12.: 108 Raid-Items, 3 Wochen (ohne echte Raids): Kauftag Mo 31 % billigster / Di Rang 2,33 am billigsten; Kauf Mo → Mi 16.11. −14,9 % · 23.11. −5,0 % · 30.11. +19,4 %; WF (So auf älteren Wochen) in Prüfwoche −3,7 Pp gegen Mi → Mi bleibt; Di-Signal Umsatz > 1,2× Mo 52 % vs. 40 % (zu schwach).",
+"vorschlag": "",
+"ungeprueft": false
 }
 ],
 "verkauf_nachher": {
@@ -1073,7 +1084,7 @@
 "verkaeufe": 34,
 "zu_billig_proz": 38,
 "liegen_proz": 21.3,
-"netto_proz": 18.5
+"netto_proz": 18.4
 },
 "unterbieter": {
 "verkaeufe": 6,
@@ -1084,8 +1095,8 @@
 "tageshoch": {
 "verkaeufe": 7,
 "zu_billig_proz": 14,
-"liegen_proz": 4.4,
-"netto_proz": -7.8
+"liegen_proz": 4.3,
+"netto_proz": -7.6
 },
 "hand": {
 "verkaeufe": 4,
@@ -1097,7 +1108,7 @@
 "verkaeufe": 17,
 "zu_billig_proz": 6,
 "liegen_proz": 2.4,
-"netto_proz": -7.0
+"netto_proz": -7.1
 },
 "raid-zutat": {
 "verkaeufe": 1,

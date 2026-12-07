@@ -291,6 +291,22 @@
    "faellig": "wöchentlich",
    "vorschlag": "",
    "schwaechen": "3 Wochen Daten, Haltetage ab Kauf (nicht ab Einstellen), wenige Wiederholungen je Item"
+  },
+  {
+   "id": "flut_frueh",
+   "name": "Flut-Frühwarnung: neuer Nachschub (neu_stueck) gegen Tagesabsatz",
+   "seit": "2026-12-07",
+   "quelle": "DATENKATALOG ⚠️ teilverkauf/neu_stueck/umgestellt (Termin 07.12.); passt zu #172 (b) „Absatz vor dir gegen Nachschub rechnen“",
+   "wo": "fehlt – noch keine Regel (Prognose-Kern/vor die Wand nutzen neu_stueck nicht)",
+   "wert": "keine",
+   "labor": "labor/flut_frueh.py",
+   "geprueft": "2026-12-07",
+   "abstand": 7,
+   "ergebnis": "Wächter 07.12.: 535.941 Item-Stunden (≥ 30 Verk./Tag). neu_stueck in einer Stunde ≥ 1× Tagesabsatz → 53 % fallen ≥ 8 % in 24 Std. (Median −9,9 %), ≥ 2× → 62 % (−17,6 %), Rest 29–30 % (±0). neu/Angebot ≥ 50 % → 43 % (−4,0 %). Umsteller kaum Signal (≥ 30 %: 37 % gegen 30 %).",
+   "wf": "Grenze auf älterer Hälfte (bis 25.11.) gewählt: neu ≥ 2× Tagesabsatz → neuere Hälfte 2.926 Fälle 63 % fallen (Median −16,6 %) gegen Rest 28 % (±0) – stabil",
+   "gegenprobe": null,
+   "vorschlag": null,
+   "schwaechen": "keine Gegenprobe gegen echte Käufe/Angebote (Bilanz-Buch, E|); Messung am Mindestpreis, Dunkelmond-Woche (Flut-Sonderfall) noch nicht drin"
   }
  ],
  "_regel17": "Vorschlag nur mit labor + wf (Walk-Forward: Werte auf älteren Daten gewählt, auf neueren geprüft) + gegenprobe (Vergleich mit echten Ergebnissen aus dem Bilanz-Buch); sonst zeigt lernen.py ihn nicht an",

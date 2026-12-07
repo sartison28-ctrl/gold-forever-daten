@@ -1,5 +1,5 @@
 {
-"stand": 1796635099,
+"stand": 1796637154,
 "buch_n": 1549,
 "buch_bis": 1796598616,
 "quellen": {
@@ -874,7 +874,17 @@
 "faellig": false,
 "ergebnis": "Regel-Prüfer 07.12.: +20 %        +37.8%   +28.1%    +77.9g       2%     8.4 · Walk-Forward: gewählt auf 196 älteren Käufen (bis 24.11.): +20 % (+25.4g, +5 % +20.7g) · geprüft auf 99 neueren: +20 % +80.2g gegen +5 % +58.5g, ohne +75.4g · Gegenprobe: 30 unbekannte Käufe seit 30.11. (≥ 80 % verkauft): echt +25.7g · Modell +5 % +32.8g · Modell ohne +39.8g · Modell +15 % +39.5g",
 "vorschlag": "Schwelle „Gewinn mitnehmen“ bei unbekannten Items von +5 % auf +20 % nach Gebühr (Walk-Forward-Wahl; +15 % fast gleich). Wirkung neuere Käufe +19,9g/2 Wochen laut Labor, real eher ~+14g (Gegenprobe −30 %). Schwächen: „unbekannt“ genähert (< 2 frühere Käufe), frei werdendes Gold nicht eingerechnet",
-"ungeprueft": false
+"ungeprueft": false,
+"alt": "unbekannte Items ab +5 % nach Gebühr verkaufen",
+"neu": "ab +20 % nach Gebühr (+15 % fast gleich gut)",
+"warum": "Walk-Forward: gewählt auf 202 älteren Käufen, geprüft auf 102 neueren: +20 % brachte +81,3g, +5 % nur +61,4g",
+"erwartet": "+19,9g je 2 Wochen laut Labor, real eher ~+14g (Gegenprobe: Labor ~30 % zu optimistisch)",
+"schwaechen": "„unbekannt“ nur genähert (< 2 frühere Käufe); frei werdendes Gold nicht eingerechnet",
+"pruef": {
+"labor": true,
+"wf": true,
+"gegenprobe": true
+}
 },
 {
 "id": "sniper",
@@ -940,7 +950,17 @@
 "faellig": false,
 "ergebnis": "Regel-Prüfer 07.12.: 50% / 90% / 48 Std.: 467 · 78% · +161 % · +71 % · -18 % · PRÜFTEIL gewählt (Lernteil-Bester) 50%/100%/72 Std.: 133 Käufe · 93% mit Gewinn · Ø +302 % · Median +100 % · schlechteste 10 % +21 % · PRÜFTEIL Vorschlag von vorhin 60%/90%/72 Std.: 250 Käufe · 94% mit Gewinn · Ø +156 % · Median +60 % · schlechteste 10 % +21 %",
 "vorschlag": "Echte Probe statt Vollbau: Einzelstück-Karten nur für Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., höchstens 3 Käufe/Tag à ≤ 5 % vom Gold; lernen.py wertet die Quelle „einzelstueck“ nach 20 Käufen aus",
-"ungeprueft": false
+"ungeprueft": false,
+"alt": "keine Kauf-Regel für teure Einzelstücke",
+"neu": "Probe: Rezept/Verbrauchbar/Verschiedenes/Handwerkswaren, Kauf ≤ 60 % VK, Ziel 90 % VK, Frist 72 Std., max. 3 Käufe/Tag à ≤ 5 % vom Gold",
+"warum": "Walk-Forward (Lernen bis 25.11., Prüfen danach): 230 Käufe, 93 % mit Gewinn, Median +60 %",
+"erwartet": "echte vergleichbare Sniper-Käufe: +45 % bei 59 Käufen – Auswertung nach 20 Probe-Käufen",
+"schwaechen": "Labor > 3× zu optimistisch gegenüber echten Käufen – deshalb nur Probe mit Deckel",
+"pruef": {
+"labor": true,
+"wf": true,
+"gegenprobe": true
+}
 },
 {
 "id": "abbrechen",
@@ -980,7 +1000,7 @@
 "gesamt": "warnung",
 "warn": [
 "Stunden 2026-12-06: 22 von 24 Stunden, fehlen 2",
-"Stunden 2026-12-07: 7 von 8 Stunden, fehlen 2",
+"Stunden 2026-12-07: 7 von 9 Stunden, fehlen 2",
 "Lua-Fehler im Spiel (24 Std.): 1: Vermögen-Einbruch: 113g -> 55g (Ware 36g, AH 29g, Items 12, ohne Wert 0, Live 1814)"
 ]
 }

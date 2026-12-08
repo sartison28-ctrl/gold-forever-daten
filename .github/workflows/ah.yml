@@ -55,6 +55,11 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python stammdaten.py
 
+      # #207 Terminal (Alex 08.12. 12:48): Tageskerzen 21 Tage je gehandeltem Item (Horde 113) – höchstens einmal je Stunde
+      - name: Kerzen
+        continue-on-error: true
+        run: python kerzen.py --haus 113
+
       - name: Zustand sichern
         if: always()
         uses: actions/cache/save@v4

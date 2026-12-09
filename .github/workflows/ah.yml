@@ -5,9 +5,9 @@ name: Auktionshaus sammeln
 
 on:
   schedule:
-    - cron: "37 * * * *"   # Minute 37 UTC (Blizzard aktualisiert ca. Minute 19)
-    - cron: "7 * * * *"    # Reserve: GitHub verspätet Zeitpläne oft um 30–60 Min; unveränderte Stände werden übersprungen
-    - cron: "22 * * * *"   # #148 A (Alex 06.12. 20:45): 01.–03.12. fehlten 8–14 Stunden je Tag – 4 Läufe je Stunde
+    - cron: "7 * * * *"    # 4 Starts je Stunde (#148 A); seit 09.12. bleibt jeder Lauf ~55 Min. aktiv – fällt ein Start aus,
+    - cron: "22 * * * *"   # sammelt der laufende weiter. Weitere Starts warten (concurrency) und übernehmen danach.
+    - cron: "37 * * * *"
     - cron: "52 * * * *"
   workflow_dispatch: {}
 
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   sammeln:
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # 7 Häuser: 113 Horde, 116 Schwarzwasser, 110 Allianz (seit 29.11.) + 111/112/114/115 (Alex 01.12.2026 15:11)
+    timeout-minutes: 75   # Schleife ~55 Min. + 7 Häuser: 113 Horde, 116 Schwarzwasser, 110 Allianz (seit 29.11.) + 111/112/114/115 (Alex 01.12.2026 15:11)
     steps:
       - uses: actions/checkout@v4
 
@@ -37,28 +37,33 @@ jobs:
           key: zustand-${{ github.run_id }}
           restore-keys: zustand-
 
-      - name: Sammeln
+      # 09.12. (Alex 13:06 „Ja“): GitHub startet Zeitpläne bei Last zu spät oder gar nicht (09.12.: 08–09 und 11–12 Uhr 0 von 4
+      # Läufen → „Stunden 7 von 11“). Darum bleibt jeder Lauf ~55 Min. aktiv und fragt alle 10 Min. bei Blizzard nach; der nächste
+      # Start wartet (concurrency) und übernimmt nahtlos. Unveränderte Stände überspringt sammeln.py selbst.
+      - name: Sammeln (Schleife ~55 Min.)
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: python sammeln.py
-
-      # Kennzahlen je Item (Tagesmediane, Trend, Verkäufe/Tag, Verkaufspreis, Verkaufsstunden) für das Addon
-      - name: Kennzahlen
-        run: python kennzahlen.py
-
-      # Stammdaten (Name, Warenklasse) je Item – für Namen und Markt-Segmente des Wächters; Fehler stoppen nie
-      - name: Stammdaten
-        continue-on-error: true
-        env:
-          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
-          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: python stammdaten.py
-
-      # #207 Terminal (Alex 08.12. 12:48): Tageskerzen 21 Tage je gehandeltem Item (Horde 113) – höchstens einmal je Stunde
-      - name: Kerzen
-        continue-on-error: true
-        run: python kerzen.py --haus 113
+          DAUER_SEK: ${{ github.event_name == 'workflow_dispatch' && '60' || '3300' }}
+        run: |
+          git config user.name  "gold-forever-bot"
+          git config user.email "actions@users.noreply.github.com"
+          start=$(date +%s); runde=0
+          while :; do
+            runde=$((runde+1)); echo "== Runde $runde $(date -u +%H:%M)"
+            if python sammeln.py; then
+              python kennzahlen.py || echo "Kennzahlen-Fehler"
+              python stammdaten.py || echo "Stammdaten-Fehler (stoppt nie)"
+              python kerzen.py --haus 113 || echo "Kerzen-Fehler"
+              git add daten
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Daten $(date -u +%Y-%m-%dT%H:%MZ)"
+                for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+              else echo "keine Änderungen"; fi
+            else echo "Sammeln-Fehler – nächste Runde"; fi
+            [ $(( $(date +%s) - start + 600 )) -gt "$DAUER_SEK" ] && break
+            sleep 600
+          done
 
       - name: Zustand sichern
         if: always()
@@ -76,17 +81,3 @@ jobs:
           path: zustand/
           retention-days: 2
           compression-level: 0
-
-      - name: Daten committen
-        if: success()
-        run: |
-          git config user.name  "gold-forever-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add daten
-          if git diff --cached --quiet; then echo "keine Änderungen"; exit 0; fi
-          git commit -q -m "Daten $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
-            sleep 5
-          done
-          exit 1

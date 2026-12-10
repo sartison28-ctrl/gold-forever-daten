@@ -9,10 +9,15 @@ on:
     - cron: "22 * * * *"   # sammelt der laufende weiter. Weitere Starts warten (concurrency) und übernehmen danach.
     - cron: "37 * * * *"
     - cron: "52 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dauer:
+        description: "Laufzeit in Sekunden (Kette: 3300, Test: 60)"
+        default: "3300"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ah-sammeln
@@ -48,7 +53,7 @@ jobs:
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-          DAUER_SEK: ${{ github.event_name == 'workflow_dispatch' && '60' || '3300' }}
+          DAUER_SEK: ${{ github.event.inputs.dauer || '3300' }}
         run: |
           git config user.name  "gold-forever-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -74,6 +79,16 @@ jobs:
             [ $(( $(date +%s) - start + 600 )) -gt "$DAUER_SEK" ] && break
             sleep 600
           done
+
+      # 10.12. (#239): GitHub startet Zeitpläne bei Last stundenlang nicht (08:52–09:31 UTC kein Lauf). Darum stößt jeder Lauf
+      # am Ende selbst den nächsten an (Kette); die Zeitpläne bleiben als Reserve. concurrency hält höchstens einen wartenden Lauf.
+      - name: Nächsten Lauf anstoßen
+        if: always() && (github.event.inputs.dauer || '3300') != '60'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o /dev/null -w "Kette: %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ah.yml/dispatches" -d '{"ref":"main","inputs":{"dauer":"3300"}}' || true
 
       - name: Zustand sichern
         if: always()

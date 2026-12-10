@@ -23,7 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75   # Schleife ~55 Min. + 7 Häuser: 113 Horde, 116 Schwarzwasser, 110 Allianz (seit 29.11.) + 111/112/114/115 (Alex 01.12.2026 15:11)
     steps:
+      # 10.12. (#239): ein wartender Lauf hat sonst den Stand von seiner Erstellung (github.sha) → Rebase-Konflikt beim
+      # Hochladen, danach jede Runde „Sammeln-Fehler“ (09./10.12.: Stunden 02, 03, 05, 06 … fehlten). Immer den neuesten main nehmen.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -51,6 +55,9 @@ jobs:
           start=$(date +%s); runde=0
           while :; do
             runde=$((runde+1)); echo "== Runde $runde $(date -u +%H:%M)"
+            # #239: hängt ein Rebase von der Vorrunde, auflösen und auf den neuesten Stand gehen
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main || echo "Abgleich-Fehler"
             if python sammeln.py; then
               python kennzahlen.py || echo "Kennzahlen-Fehler"
               python stammdaten.py || echo "Stammdaten-Fehler (stoppt nie)"
@@ -58,7 +65,10 @@ jobs:
               git add daten
               if ! git diff --cached --quiet; then
                 git commit -q -m "Daten $(date -u +%Y-%m-%dT%H:%MZ)"
-                for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+                ok=0; for i in 1 2 3; do
+                  if git pull -q --rebase origin main; then git push -q origin HEAD:main && { ok=1; break; }
+                  else git rebase --abort 2>/dev/null || true; fi; sleep 5; done
+                [ $ok = 1 ] || echo "::warning::Hochladen fehlgeschlagen (Runde $runde) – nächste Runde startet vom neuesten Stand"
               else echo "keine Änderungen"; fi
             else echo "Sammeln-Fehler – nächste Runde"; fi
             [ $(( $(date +%s) - start + 600 )) -gt "$DAUER_SEK" ] && break

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T20:33Z",
+ "stand": "2026-12-11T20:46Z",
  "namespace": "dynamic-forever-eu",
  "rulesets": [
   {
@@ -20,7 +20,875 @@
   }
  ],
  "ruleset_gewaehlt": 1,
- "haeuser": [],
+ "haeuser": [
+  {
+   "id": 110,
+   "name": "Auktionshaus der Allianz",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/110?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 376757,
+   "items": 7461,
+   "stueck": 4455760,
+   "item_felder": {
+    "anzahl": 223263,
+    "item": {
+     "id": 223263,
+     "bonus_lists": 65381,
+     "context": 67156,
+     "modifiers": 51674
+    },
+    "auktion": {
+     "id": 223263,
+     "item": 223263,
+     "buyout": 223258,
+     "quantity": 223263,
+     "time_left": 223263,
+     "bid": 1393
+    },
+    "beispiele": [
+     {
+      "id": 558210199,
+      "item": {
+       "id": 8178,
+       "bonus_lists": [
+        12731
+       ]
+      },
+      "buyout": 569,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558210214,
+      "item": {
+       "id": 10094,
+       "bonus_lists": [
+        12731
+       ]
+      },
+      "buyout": 9000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558212830,
+      "item": {
+       "id": 15230,
+       "bonus_lists": [
+        12731
+       ]
+      },
+      "buyout": 2849,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558214326,
+      "item": {
+       "id": 10122,
+       "bonus_lists": [
+        12750
+       ]
+      },
+      "buyout": 14800,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558214901,
+      "item": {
+       "id": 866,
+       "context": 1,
+       "bonus_lists": [
+        12721
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 6326
+        }
+       ]
+      },
+      "buyout": 19030,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558214955,
+      "item": {
+       "id": 15623,
+       "bonus_lists": [
+        12760
+       ]
+      },
+      "buyout": 19799,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558215047,
+      "item": {
+       "id": 16705,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5248
+        }
+       ]
+      },
+      "buyout": 105000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558215629,
+      "item": {
+       "id": 8138,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5252
+        }
+       ]
+      },
+      "buyout": 17998,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558217988,
+      "item": {
+       "id": 3193,
+       "context": 1,
+       "bonus_lists": [
+        12722
+       ]
+      },
+      "buyout": 15000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558218552,
+      "item": {
+       "id": 15268,
+       "bonus_lists": [
+        12730
+       ]
+      },
+      "buyout": 1089,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  },
+  {
+   "id": 111,
+   "name": "Auktionshaus der Allianz",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/111?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 399437,
+   "items": 7450,
+   "stueck": 4174313,
+   "item_felder": {
+    "anzahl": 235973,
+    "item": {
+     "id": 235973,
+     "context": 66752,
+     "modifiers": 52395,
+     "bonus_lists": 75132
+    },
+    "auktion": {
+     "id": 235973,
+     "item": 235973,
+     "buyout": 235961,
+     "quantity": 235973,
+     "time_left": 235973,
+     "bid": 904
+    },
+    "beispiele": [
+     {
+      "id": 558210792,
+      "item": {
+       "id": 11081,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5250
+        }
+       ]
+      },
+      "buyout": 650,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558212893,
+      "item": {
+       "id": 15161,
+       "bonus_lists": [
+        12731
+       ]
+      },
+      "buyout": 8090,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558213063,
+      "item": {
+       "id": 10094,
+       "bonus_lists": [
+        12719
+       ]
+      },
+      "buyout": 6995,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558213265,
+      "item": {
+       "id": 15284,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5242
+        }
+       ]
+      },
+      "buyout": 4250,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558215309,
+      "item": {
+       "id": 2072,
+       "bonus_lists": [
+        12727
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 6874
+        }
+       ]
+      },
+      "buyout": 24399,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558216528,
+      "item": {
+       "id": 15494,
+       "bonus_lists": [
+        12745
+       ]
+      },
+      "buyout": 5300,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558217016,
+      "item": {
+       "id": 4576,
+       "context": 1
+      },
+      "buyout": 6060,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558217620,
+      "item": {
+       "id": 15479,
+       "bonus_lists": [
+        12729
+       ]
+      },
+      "buyout": 850,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558218300,
+      "item": {
+       "id": 1411,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5841
+        }
+       ]
+      },
+      "buyout": 71,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558219055,
+      "item": {
+       "id": 7443,
+       "context": 1,
+       "bonus_lists": [
+        12734
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5247
+        }
+       ]
+      },
+      "buyout": 6749,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  },
+  {
+   "id": 113,
+   "name": "Auktionshaus der Horde",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/113?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 412332,
+   "items": 7404,
+   "stueck": 3708249,
+   "item_felder": {
+    "anzahl": 243895,
+    "item": {
+     "id": 243895,
+     "context": 73377,
+     "bonus_lists": 73363,
+     "modifiers": 57734
+    },
+    "auktion": {
+     "id": 243895,
+     "item": 243895,
+     "buyout": 243890,
+     "quantity": 243895,
+     "time_left": 243895,
+     "bid": 825
+    },
+    "beispiele": [
+     {
+      "id": 558210573,
+      "item": {
+       "id": 9945,
+       "context": 11,
+       "bonus_lists": [
+        12747
+       ]
+      },
+      "buyout": 18900,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558211123,
+      "item": {
+       "id": 7438,
+       "context": 1,
+       "bonus_lists": [
+        12750
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5247
+        }
+       ]
+      },
+      "buyout": 2201,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558211992,
+      "item": {
+       "id": 10122,
+       "bonus_lists": [
+        12748
+       ]
+      },
+      "buyout": 16487,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558212237,
+      "item": {
+       "id": 10138,
+       "context": 1,
+       "bonus_lists": [
+        12757
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5239
+        }
+       ]
+      },
+      "buyout": 73000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558212621,
+      "item": {
+       "id": 15120,
+       "context": 1,
+       "bonus_lists": [
+        12720
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5246
+        }
+       ]
+      },
+      "buyout": 3755,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558213294,
+      "item": {
+       "id": 12022,
+       "context": 1,
+       "bonus_lists": [
+        12733
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 6326
+        }
+       ]
+      },
+      "buyout": 33000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558213689,
+      "item": {
+       "id": 14174,
+       "context": 1,
+       "bonus_lists": [
+        12745
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5249
+        }
+       ]
+      },
+      "buyout": 9500,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558213967,
+      "item": {
+       "id": 15635,
+       "bonus_lists": [
+        12751
+       ]
+      },
+      "buyout": 30000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558215453,
+      "item": {
+       "id": 6379,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5249
+        }
+       ]
+      },
+      "buyout": 1092,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558216132,
+      "item": {
+       "id": 7531,
+       "bonus_lists": [
+        12735
+       ]
+      },
+      "buyout": 19598,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  },
+  {
+   "id": 114,
+   "name": "Auktionshaus der Horde",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/114?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 394418,
+   "items": 7367,
+   "stueck": 3675653,
+   "item_felder": {
+    "anzahl": 232949,
+    "item": {
+     "id": 232949,
+     "bonus_lists": 63299,
+     "context": 61940,
+     "modifiers": 48614
+    },
+    "auktion": {
+     "id": 232949,
+     "item": 232949,
+     "buyout": 232932,
+     "quantity": 232949,
+     "time_left": 232949,
+     "bid": 1340
+    },
+    "beispiele": [
+     {
+      "id": 558211016,
+      "item": {
+       "id": 14194,
+       "bonus_lists": [
+        12743
+       ]
+      },
+      "buyout": 1899,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558212134,
+      "item": {
+       "id": 3069,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 4549
+        }
+       ]
+      },
+      "buyout": 1998,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558215104,
+      "item": {
+       "id": 6614,
+       "context": 1,
+       "bonus_lists": [
+        12751
+       ]
+      },
+      "buyout": 10000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558217674,
+      "item": {
+       "id": 15496,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5254
+        }
+       ]
+      },
+      "buyout": 3550,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558218499,
+      "item": {
+       "id": 7455,
+       "bonus_lists": [
+        12759
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5253
+        }
+       ]
+      },
+      "buyout": 60000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558219063,
+      "item": {
+       "id": 10244,
+       "context": 1,
+       "bonus_lists": [
+        12744
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5238
+        }
+       ]
+      },
+      "buyout": 24000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558219331,
+      "item": {
+       "id": 4064,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 4512
+        }
+       ]
+      },
+      "buyout": 3500,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558219363,
+      "item": {
+       "id": 10633,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5252
+        }
+       ]
+      },
+      "buyout": 672000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558221140,
+      "item": {
+       "id": 9827,
+       "context": 1,
+       "bonus_lists": [
+        12755
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5242
+        }
+       ]
+      },
+      "buyout": 9999,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558221808,
+      "item": {
+       "id": 9848,
+       "bonus_lists": [
+        12731
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5253
+        }
+       ]
+      },
+      "buyout": 3900,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  },
+  {
+   "id": 116,
+   "name": "Auktionshaus der Schwarzmeerräuber",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/116?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 63167,
+   "items": 5083,
+   "stueck": 1039853,
+   "item_felder": {
+    "anzahl": 26968,
+    "item": {
+     "id": 26968,
+     "bonus_lists": 5394,
+     "context": 5878,
+     "modifiers": 3713
+    },
+    "auktion": {
+     "id": 26968,
+     "item": 26968,
+     "buyout": 26966,
+     "quantity": 26968,
+     "time_left": 26968,
+     "bid": 43
+    },
+    "beispiele": [
+     {
+      "id": 558226493,
+      "item": {
+       "id": 15232,
+       "bonus_lists": [
+        12752
+       ]
+      },
+      "buyout": 13030,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558259323,
+      "item": {
+       "id": 4298,
+       "context": 1
+      },
+      "buyout": 60000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558271977,
+      "item": {
+       "id": 254104,
+       "context": 1,
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5255
+        }
+       ]
+      },
+      "buyout": 6098,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558275964,
+      "item": {
+       "id": 12958,
+       "context": 14
+      },
+      "buyout": 72800,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558289615,
+      "item": {
+       "id": 7413,
+       "bonus_lists": [
+        12742
+       ]
+      },
+      "buyout": 6000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558292675,
+      "item": {
+       "id": 5640,
+       "context": 14
+      },
+      "buyout": 5500,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558292840,
+      "item": {
+       "id": 5640,
+       "context": 14
+      },
+      "buyout": 5500,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558299291,
+      "item": {
+       "id": 12011,
+       "bonus_lists": [
+        12719
+       ]
+      },
+      "buyout": 5999,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558302709,
+      "item": {
+       "id": 8390,
+       "context": 11
+      },
+      "buyout": 1899,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 558344080,
+      "item": {
+       "id": 9940,
+       "context": 1,
+       "bonus_lists": [
+        12729
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 5238
+        }
+       ]
+      },
+      "buyout": 22100,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  }
+ ],
  "alle_haeuser": [
   {
    "id": 110,

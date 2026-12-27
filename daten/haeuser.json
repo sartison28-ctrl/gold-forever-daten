@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T20:08Z",
+ "stand": "2026-12-27T20:14Z",
  "namespace": "dynamic-forever-eu",
  "rulesets": [
   {
@@ -20,7 +20,154 @@
   }
  ],
  "ruleset_gewaehlt": 1,
- "haeuser": [],
+ "haeuser": [
+  {
+   "id": 116,
+   "name": "Auktionshaus der Schwarzmeerräuber",
+   "key": {
+    "href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/116?namespace=dynamic-forever-eu"
+   },
+   "auktionen": 51260,
+   "items": 4961,
+   "stueck": 769520,
+   "item_felder": {
+    "anzahl": 20077,
+    "item": {
+     "id": 20077,
+     "context": 5396,
+     "bonus_lists": 3789,
+     "modifiers": 3379
+    },
+    "auktion": {
+     "id": 20077,
+     "item": 20077,
+     "buyout": 20073,
+     "quantity": 20077,
+     "time_left": 20077,
+     "bid": 56
+    },
+    "beispiele": [
+     {
+      "id": 834369384,
+      "item": {
+       "id": 11986,
+       "context": 1,
+       "bonus_lists": [
+        12719
+       ],
+       "modifiers": [
+        {
+         "type": 28,
+         "value": 4522
+        }
+       ]
+      },
+      "buyout": 3500,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834369591,
+      "item": {
+       "id": 15214,
+       "bonus_lists": [
+        12917
+       ]
+      },
+      "buyout": 19200,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834372665,
+      "item": {
+       "id": 7533,
+       "bonus_lists": [
+        12732
+       ]
+      },
+      "buyout": 8200,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834384343,
+      "item": {
+       "id": 9287,
+       "bonus_lists": [
+        12752
+       ]
+      },
+      "buyout": 8000,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834399355,
+      "item": {
+       "id": 8178,
+       "bonus_lists": [
+        12740
+       ]
+      },
+      "buyout": 2322,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834404829,
+      "item": {
+       "id": 3427,
+       "context": 14
+      },
+      "buyout": 9700,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834405128,
+      "item": {
+       "id": 3427,
+       "context": 14
+      },
+      "buyout": 9700,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834405281,
+      "item": {
+       "id": 3427,
+       "context": 14
+      },
+      "buyout": 9700,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834405379,
+      "item": {
+       "id": 3427,
+       "context": 14
+      },
+      "buyout": 9700,
+      "quantity": 1,
+      "time_left": "SHORT"
+     },
+     {
+      "id": 834405578,
+      "item": {
+       "id": 3427,
+       "context": 14
+      },
+      "buyout": 9700,
+      "quantity": 1,
+      "time_left": "SHORT"
+     }
+    ]
+   }
+  }
+ ],
  "alle_haeuser": [
   {
    "id": 110,
